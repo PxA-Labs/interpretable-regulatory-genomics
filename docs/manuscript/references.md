@@ -83,7 +83,7 @@ from file metadata; the production laboratories of each signal experiment were n
 
 ## Counts
 
-- `[CITE: ...]` placeholders in the manuscript text at start: 13 (introduction 6, methods 7; the README and the intro header line only describe the convention). Filled: 11 (introduction 5, methods 6). Partly filled and still open: 1 (RepeatMasker: UCSC paper added, RepeatMasker itself open, O3). Open: 1 (GC-confound literature, O4). The 11 filled placeholders cite 18 distinct references (including the ENCODE ones, which are added to the Data paragraph). Flagged: F1, F2, F3.
+- `[CITE: ...]` placeholders in the manuscript text at start: 13 (introduction 6, methods 7; the README and the intro header line only describe the convention). Filled: 11 (introduction 5, methods 6). Partly filled and still open: 1 (RepeatMasker: UCSC paper added, RepeatMasker itself open, O3). Open: 1 (GC-confound literature, O4). The 11 filled placeholders cite 19 distinct references (including the ENCODE ones, which are added to the Data paragraph). Flagged: F1, F2, F3.
 - TODO placeholders: 2 (intro related-work paragraph: authors' decision, left; methods repository names/DOIs/licences: authors' decision, left). Neither depends on results files.
 
 ## Flags and open items

@@ -53,7 +53,7 @@ from scipy.stats import kendalltau, rankdata, spearmanr
 
 warnings.filterwarnings("ignore")
 T0 = time.time()
-FORCE_SMOKE = True  # v1 smoke run (3,000 test windows per biosample, 20 bootstrap replicates); set to False for the full run
+FORCE_SMOKE = False  # versions 1-2 were smoke runs (3,000 test windows per biosample, 20 bootstrap replicates); set to False for the full run
 SMOKE = FORCE_SMOKE or os.environ.get("IRG_SMOKE") == "1"
 B_BOOT = 20 if SMOKE else 500
 BIOS = ["tcell", "k562", "gm12878"]

@@ -1,0 +1,7 @@
+ranked_by,pair,tau_4_families
+auroc_matched,tcell-k562,0.0
+auroc_matched,tcell-gm12878,0.3333333333333334
+auroc_matched,k562-gm12878,-0.6666666666666669
+srs,tcell-k562,-0.3333333333333334
+srs,tcell-gm12878,0.3333333333333334
+srs,k562-gm12878,-0.3333333333333334

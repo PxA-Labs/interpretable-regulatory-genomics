@@ -22,7 +22,9 @@
 #     H1 (functional signal beyond composition): G_CD above 0.05 AND the lower CI bound above 0 (DNase is always in the conditioning set, so G_C alone never decides).
 #     H0: otherwise (point estimate at or below 0.05, or the interval includes 0). G_C is reported without a rule.
 #     Sensitivity: activity replaced by log2(outputCount/inputCount) from the same file; also the Spearman between the two (printed; if far from 1 the column meaning is unconfirmed).
-#  B. Unit: tested element-gene pairs whose element overlaps a K562 cCRE, chromosomes chr19-22. Predictors: model score (per family), minus distanceToTSS, DHS.RPM (benchmark column).
+#  B. Unit: tested element-gene pairs whose element overlaps a K562 cCRE, chromosomes chr19-22.
+#     Amendment made after the smoke run and before the full run: ENCFF464BRU is the whole registry with K562-specific class labels, so "K562 cCRE" is defined as class containing
+#     PLS, pELS or dELS (PRIMARY); sensitivity: any class except Low-DNase. The decision rule below applies to the primary set only. Predictors: model score (per family), minus distanceToTSS, DHS.RPM (benchmark column).
 #     Metric: AUPRC (primary). 95% CI: cluster bootstrap over elements (1000 draws). Reported with the prevalence (AUPRC of a random ranking).
 #     H1 (model adds ranking information over the simple baselines): for a family, AUPRC(model) minus max(AUPRC(distance), AUPRC(DHS.RPM)) has a lower CI bound above 0
 #        (the max is re-selected inside each bootstrap draw, a conservative choice).
@@ -110,15 +112,19 @@ if SMOKE:
 cc = pd.read_csv(fetch(URL_CCRE, "k562_ccre_ENCFF464BRU.bed.gz"), sep="\t", header=None)
 print("cCRE head\n", cc.head(3).to_string(), "\nncol", cc.shape[1], "rows", len(cc), flush=True)
 cc = cc.rename(columns={0: "chrom", 1: "start", 2: "end"})
-cls_col = next((c for c in cc.columns[3:] if cc[c].astype(str).str.contains("PLS|dELS|pELS|CTCF", regex=True).mean() > 0.5), None)
-print("cCRE class column", cls_col, cc[cls_col].astype(str).str.split(",").str[0].value_counts().head(8).to_dict() if cls_col is not None else None, flush=True)
+# The file is the whole registry (about 926k rows) with K562-specific class labels in column 9 (seen in the smoke run: DNase-only, Low-DNase, PLS,CTCF-bound, ...).
+# "K562 cCRE" therefore needs a class rule. Primary: class contains PLS, pELS or dELS (promoter/enhancer-like, the classes of the training positives plus pELS).
+# Sensitivity: any class except Low-DNase.
+print("cCRE K562 class counts", cc[9].astype(str).str.split(",").str[0].value_counts().head(10).to_dict(), flush=True)
+CC_SETS = {"ccre": cc[cc[9].astype(str).str.contains("PLS|pELS|dELS", regex=True)], "ccre_any": cc[~cc[9].astype(str).str.startswith("Low-DNase")]}
+print({k: len(v) for k, v in CC_SETS.items()}, flush=True)
 
 
-def overlaps(chrom, s, e):
-    """True where [s,e) overlaps any cCRE interval on the same chromosome."""
+def overlaps(chrom, s, e, cset):
+    """True where [s,e) overlaps any interval of cset on the same chromosome."""
     res = np.zeros(len(s), dtype=bool)
     for ch in np.unique(chrom):
-        g = cc[cc.chrom == ch].sort_values("start")
+        g = cset[cset.chrom == ch].sort_values("start")
         starts, ends = g.start.values, np.maximum.accumulate(g.end.values)
         m = chrom == ch
         i = np.searchsorted(starts, e[m], side="left")
@@ -140,7 +146,8 @@ W = pd.concat([el, sw0], ignore_index=True)
 mid = (W.start.values + W.end.values) // 2
 W["ws"] = mid - 500
 W["we"] = W.ws + 1000
-W["ccre"] = overlaps(W.chrom.values, W.start.values, W.end.values)
+for _k, _v in CC_SETS.items():
+    W[_k] = overlaps(W.chrom.values, W.start.values, W.end.values, _v)
 
 fa = {}
 for c in TEST_CHROMS:
@@ -356,51 +363,53 @@ print("raw Spearman with activity", raw, flush=True)
 # ## Analysis B: CRISPRi hits among cCRE-overlapping tested elements
 
 # %%
-cb = cr.rename(columns={"chromStart": "start", "chromEnd": "end"}).merge(
-    W[W.kind == "crispr"][["chrom", "start", "end", "ccre", "gc", "cpg_oe", "dnase"] + [f"score_{f}" for f in FAMS]].drop_duplicates(["chrom", "start", "end"]),
+cb_all = cr.rename(columns={"chromStart": "start", "chromEnd": "end"}).merge(
+    W[W.kind == "crispr"][["chrom", "start", "end", "ccre", "ccre_any", "gc", "cpg_oe", "dnase"] + [f"score_{f}" for f in FAMS]].drop_duplicates(["chrom", "start", "end"]),
     on=["chrom", "start", "end"], how="inner")
-cb = cb[cb.ccre].reset_index(drop=True)
-cb["eid"] = cb.chrom + ":" + cb.start.astype(str) + "-" + cb.end.astype(str)
-cb["neg_dist"] = -cb.distanceToTSS.abs()
-y = cb.hit.values
-PRED = {**{f: cb[f"score_{f}"].values for f in FAMS}, "neg_distance_to_TSS": cb.neg_dist.values, "DHS_RPM": cb["DHS.RPM"].values,
-        "dnase_window_bigwig": cb.dnase.values, "gc": cb.gc.values, "cpg_oe": cb.cpg_oe.values}
-print("B pairs", len(cb), "hits", int(y.sum()), "elements", cb.eid.nunique(), "prevalence", round(float(y.mean()), 4), flush=True)
-groups = {e: np.where(cb.eid.values == e)[0] for e in cb.eid.unique()}
-ge = list(groups)
-rngb = np.random.default_rng(1)
-BS = []
-for _ in range(B_BOOT):
-    pick = rngb.choice(len(ge), len(ge), replace=True)
-    BS.append(np.concatenate([groups[ge[i]] for i in pick]))
+cb_all["eid"] = cb_all.chrom + ":" + cb_all.start.astype(str) + "-" + cb_all.end.astype(str)
+cb_all["neg_dist"] = -cb_all.distanceToTSS.abs()
+SUMMARY_B = {}
+PRIMARY_B = None
+for tag, flag in (("primary_PLS_pELS_dELS", "ccre"), ("sensitivity_nonLowDNase", "ccre_any")):
+    cb = cb_all[cb_all[flag]].reset_index(drop=True)
+    y = cb.hit.values
+    PRED = {**{f: cb[f"score_{f}"].values for f in FAMS}, "neg_distance_to_TSS": cb.neg_dist.values, "DHS_RPM": cb["DHS.RPM"].values,
+            "dnase_window_bigwig": cb.dnase.values, "gc": cb.gc.values, "cpg_oe": cb.cpg_oe.values}
+    print(f"B [{tag}] pairs", len(cb), "hits", int(y.sum()), "elements", cb.eid.nunique(), "prevalence", round(float(y.mean()), 4), flush=True)
+    groups = {e: np.where(cb.eid.values == e)[0] for e in cb.eid.unique()}
+    ge = list(groups)
+    rngb = np.random.default_rng(1)
+    BS = []
+    for _ in range(B_BOOT):
+        pick = rngb.choice(len(ge), len(ge), replace=True)
+        BS.append(np.concatenate([groups[ge[i]] for i in pick]))
 
+    def ap(p, idx, y=y):
+        yy = y[idx]
+        return average_precision_score(yy, p[idx]) if yy.sum() > 0 else np.nan
 
-def ap(p, idx):
-    yy = y[idx]
-    return average_precision_score(yy, p[idx]) if yy.sum() > 0 else np.nan
+    full = np.arange(len(y))
+    ROWB = []
+    for name, p in PRED.items():
+        bs = np.array([ap(p, ii) for ii in BS])
+        ROWB.append({"predictor": name, "auprc": ap(p, full), "ci_lo": np.nanpercentile(bs, 2.5), "ci_hi": np.nanpercentile(bs, 97.5), "prevalence": float(y.mean()), "n_pairs": len(y), "n_pos": int(y.sum())})
+    B = pd.DataFrame(ROWB)
+    base = np.array([[ap(PRED["neg_distance_to_TSS"], ii), ap(PRED["DHS_RPM"], ii)] for ii in BS])
+    base_pt = max(ap(PRED["neg_distance_to_TSS"], full), ap(PRED["DHS_RPM"], full))
+    DIFF = []
+    for f in FAMS:
+        m = np.array([ap(PRED[f], ii) for ii in BS])
+        d = m - base.max(axis=1)
+        est = ap(PRED[f], full) - base_pt
+        lo, hi = np.nanpercentile(d, [2.5, 97.5])
+        DIFF.append({"family": f, "auprc_minus_best_baseline": est, "ci_lo": lo, "ci_hi": hi, "H1_pass": bool(lo > 0)})
+    D = pd.DataFrame(DIFF)
+    B.to_csv(OUT / f"crispr_auprc_{tag}.csv", index=False)
+    D.to_csv(OUT / f"crispr_auprc_diff_vs_best_baseline_{tag}.csv", index=False)
+    print(B.round(4).to_string(), "\n", D.round(4).to_string(), flush=True)
+    SUMMARY_B[tag] = {"pairs": int(len(cb)), "hits": int(y.sum()), "elements": int(cb.eid.nunique())}
 
-
-full = np.arange(len(y))
-ROWB = []
-for name, p in PRED.items():
-    bs = np.array([ap(p, ii) for ii in BS])
-    ROWB.append({"predictor": name, "auprc": ap(p, full), "ci_lo": np.nanpercentile(bs, 2.5), "ci_hi": np.nanpercentile(bs, 97.5), "prevalence": float(y.mean()), "n_pairs": len(y), "n_pos": int(y.sum())})
-B = pd.DataFrame(ROWB)
-base = np.array([[ap(PRED["neg_distance_to_TSS"], ii), ap(PRED["DHS_RPM"], ii)] for ii in BS])
-base_pt = max(ap(PRED["neg_distance_to_TSS"], full), ap(PRED["DHS_RPM"], full))
-DIFF = []
-for f in FAMS:
-    m = np.array([ap(PRED[f], ii) for ii in BS])
-    d = m - base.max(axis=1)
-    est = ap(PRED[f], full) - base_pt
-    lo, hi = np.nanpercentile(d, [2.5, 97.5])
-    DIFF.append({"family": f, "auprc_minus_best_baseline": est, "ci_lo": lo, "ci_hi": hi, "H1_pass": bool(lo > 0)})
-D = pd.DataFrame(DIFF)
-B.to_csv(OUT / "crispr_auprc.csv", index=False)
-D.to_csv(OUT / "crispr_auprc_diff_vs_best_baseline.csv", index=False)
-print(B.round(4).to_string(), "\n", D.round(4).to_string(), flush=True)
-
-json.dump({"smoke": SMOKE, "seeds": SEEDS, "bootstrap": B_BOOT, "activity_check": ACT_CHECK, "starr_windows_scored": int(len(sw)), "crispr_pairs_in_ccre": int(len(cb)),
-           "crispr_hits_in_ccre": int(y.sum()), "crispr_elements_in_ccre": int(cb.eid.nunique()), "raw_spearman_starr": raw, "runtime_s": round(time.time() - T0), "accelerator": "none (CPU)"},
+json.dump({"smoke": SMOKE, "seeds": SEEDS, "bootstrap": B_BOOT, "activity_check": ACT_CHECK, "starr_windows_scored": int(len(sw)), "crispr_B": SUMMARY_B,
+           "raw_spearman_starr": raw, "runtime_s": round(time.time() - T0), "accelerator": "none (CPU)"},
           open(OUT / "summary.json", "w"), indent=1)
 print(f"done in {time.time()-T0:.0f}s", flush=True)

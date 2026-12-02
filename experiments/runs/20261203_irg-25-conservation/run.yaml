@@ -1,0 +1,17 @@
+run_id: 20261203_irg-25-conservation
+experiment: W3.2 conservation as an independent axis
+status: in progress (smoke runs done; full runs pending)
+kernels:
+  - purvanshj009/irg-25a-fetch-phylop (CPU, internet on): remote pyBigWig queries of UCSC phyloP 100-way, 30-way and 241-way (hg38)
+  - purvanshj009/irg-25-conservation (GPU T4 for the full run): XGBoost with/without conservation features per element class; CNN attribution enrichment at conserved non-CpG bases
+  - purvanshj009/irg-25c-push-conservation-to-hf (needs the HF_TOKEN secret; pushed, not run): copies the cache table and result tables to private HF dataset PxALabs/irg-conservation-phylop
+bigwig_sources_verified:
+  p100: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP100way/hg38.phyloP100way.bw (HTTP 206, 9,870,053,206 bytes)
+  p30: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP30way/hg38.phyloP30way.bw (HTTP 206, 8,400,229,101 bytes)
+  p241: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/cactus241way/cactus241way.phyloP.bw (HTTP 206, 9,644,660,543 bytes)
+smoke_history:
+  25a v1-v3: failed or smoke; cause found: the pyBigWig manylinux wheel for Python 3.13 has remote support disabled (pyBigWig.remote == 0); fixed by building from source against libcurl.
+  25a v4: full run failed after about 30 min (process pool stalled on remote reads, then 'cannot open' errors, no checkpoint). Fixed with a watchdog, fewer processes (8), smaller window design.
+  25a v5 and 25 v2: smoke runs completed (290 s CPU and 69 s CPU). Smoke numbers are not results and are not reported.
+  debug kernel purvanshj009/irg-25x-debug-bw (CPU): diagnosed the pyBigWig remote flag. Can be deleted from Kaggle.
+gpu_hours_used_so_far: 0 (smokes were CPU only)

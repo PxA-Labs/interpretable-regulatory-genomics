@@ -1,0 +1,22 @@
+run_id: 20261203_irg-24-k562-functional
+experiment: W3.1
+kernel: purvanshj009/irg-24-k562-functional
+kernel_version: 2
+notebook: kaggle/kernels/24-k562-functional/24_k562_functional.ipynb
+inputs: [kernel_output:purvanshj009/irg-07-cnn-tuned, kernel_output:purvanshj009/irg-11-xgb-wide, dataset:aliabedimadiseh/grch38-human-genome-dna]
+external_data_downloaded_inside_kaggle: [EngreitzLab/CRISPR_comparison training_K562 GRCh38 tsv.gz, ENCODE ENCFF253GJJ (ENCSR312UQM STARR-seq), ENCODE ENCFF464BRU (cCRE registry), ENCODE ENCFF413AHU and ENCFF936BDN (K562 DNase-seq bigWig, ENCSR000EOT)]
+sources_table: docs/data/w31_sources.md
+cell_type: K562 only
+test_chromosomes: [chr19, chr20, chr21, chr22]
+seeds: [0, 1, 2]
+bootstrap_replicates: 1000 (STARR: 1 Mb genomic blocks; CRISPR: elements)
+accelerator: none (CPU only, internet on)
+gpu_hours: 0
+runtime_s: 584
+runs:
+  - version: 1
+    kind: smoke (800 STARR windows, seed 0, 20 bootstrap draws), runtime_s 284, not a result; it showed that ENCFF464BRU is the whole registry, which led to the class rule in the amended header
+  - version: 2
+    kind: full, runtime_s 584
+results: docs/results/k562_functional.md
+note: the cCRE class rule (PLS, pELS or dELS primary; any class except Low-DNase as sensitivity) was written into the notebook header after the smoke run and before the full run. The activity-column semantics of ENCFF253GJJ remain unconfirmed (see docs/data/w31_sources.md).

@@ -1,0 +1,39 @@
+{
+ "smoke": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "bootstrap": 1000,
+ "activity_check": {
+  "rows_heldout": 10246,
+  "spearman_firstcol_vs_log2_out_over_in": 0.9130788633064935,
+  "median_firstcol": 0.4845,
+  "median_input_col": 0.5145,
+  "median_output_col": 0.088
+ },
+ "starr_windows_scored": 10243,
+ "crispr_B": {
+  "primary_PLS_pELS_dELS": {
+   "pairs": 1292,
+   "hits": 52,
+   "elements": 258
+  },
+  "sensitivity_nonLowDNase": {
+   "pairs": 2132,
+   "hits": 57,
+   "elements": 399
+  }
+ },
+ "raw_spearman_starr": {
+  "xgb_wide": 0.27126364824757426,
+  "shallow_cnn": 0.24876177262499913,
+  "attn_cnn": 0.22376683392104027,
+  "dnase": 0.3096676553078857,
+  "gc": -0.2894113578839369,
+  "cpg_oe": -0.04806906917760916
+ },
+ "runtime_s": 584,
+ "accelerator": "none (CPU)"
+}

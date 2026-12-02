@@ -19,6 +19,12 @@
 #    3 seeds each; AttnCNN (1 seed) only if the GPU budget allows (recorded). Ensemble AUROC (seed-averaged probability) on the full test set.
 #  * Gap = AUROC(chromosome-split test) - AUROC(cluster-split test), 95% bootstrap over clusters (500 replicates; the two test sets are resampled independently).
 #
+# AMENDMENT (after the 26a smoke run, before any full run or any model result): random 1 kb windows already have canonical-8-mer Jaccard of ~0.02-0.03 (compositional
+#  background), so the original tau grid {0.03,0.05,0.10,0.20} is replaced by {0.10,0.15,0.20,0.30,0.50}; ONE common tau for the three biosamples = the lowest grid value with
+#  (i) largest component <= 10% of windows in every biosample and (ii) precision against alignment >= 0.5 (else 0.50, flagged). Alignment tools: BLAST+ blastn (primary,
+#  apt-get inside Kaggle), minimap2 via mappy (secondary; it drops highly repetitive minimizers and so under-reports repeat-family homology) and Biopython Smith-Waterman on a
+#  stratified pair sample. "Supported" = local alignment >= 100 bp at >= 70% identity. H2 and H1/H0 below are unchanged.
+#
 # PRECOMMITTED READING (written before any run)
 #  H1 (the chromosome split was materially optimistic): for BOTH XGBoost-6mer and ShallowCNN the gap is > 0.01 with the 95% interval lower bound > 0 in at least 2 of 3 biosamples.
 #  H0 (not materially optimistic): for BOTH models the interval UPPER bound is <= 0.01 in at least 2 of 3 biosamples.

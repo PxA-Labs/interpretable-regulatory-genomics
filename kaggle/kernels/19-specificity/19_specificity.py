@@ -59,7 +59,7 @@
 #      is reported alongside; the saved notebook-07/11 models were trained on the other chromosomes and are therefore scored on chr19-22 only.
 #      Task floor: at least 60 positives and 60 negatives over all chromosomes; matched sets need at least 10 of each class.
 #   Budget changes: ShallowCNN is trained only for dELS tasks (D1 and PAIR); D2-D4 use one XGBoost seed; D1/PAIR use up to 3 seeds; sensitivity tasks
-#   D2-D4 are dropped (and listed in skipped.csv) if the run passes 90 minutes.
+#   D2-D4 are dropped (and listed in skipped.csv) if the run passes 70 minutes; ShallowCNN uses 2 seeds, at most 15 epochs, patience 3; B = 200 bootstrap replicates.
 
 # %%
 import glob, json, os, time, warnings
@@ -79,9 +79,9 @@ T0 = time.time()
 SMOKE = os.environ.get("IRG_SMOKE") == "1"
 SEEDS = [0] if SMOKE else [0, 1, 2]
 SAVED_SEEDS = [0] if SMOKE else [0, 1, 2, 3, 4]
-B_BOOT = 10 if SMOKE else 300
+B_BOOT = 10 if SMOKE else 200
 R_NULL = 3 if SMOKE else 40
-CNN_EPOCHS = 2 if SMOKE else 20
+CNN_EPOCHS = 2 if SMOKE else 15
 POS_CAP = 15000 if SMOKE else None  # smoke: subsample positives per table
 BIOS = ["tcell", "k562", "gm12878"]
 CLASSES = ["dELS", "PLS", "pELS"]
@@ -277,7 +277,7 @@ def train_cnn(Etr, ytr, Eva, yva, seed, epochs):
             best_state = {k: v.detach().clone() for k, v in m.state_dict().items()}
         else:
             bad += 1
-            if bad >= 4:
+            if bad >= 3:
                 break
     m.load_state_dict(best_state)
     return m
@@ -462,7 +462,7 @@ NF = 5
 MODELS_KEEP = {}  # X -> fold-0 models of D1 dELS (used by the ablation)
 RES, SKIP, PREDS, COUNTS = [], [], [], []
 rng_b = np.random.default_rng(11)
-TIME_GUARD_S = 100000 if SMOKE else 5400  # sensitivity tasks (D2-D4) are dropped, and listed, after this many seconds
+TIME_GUARD_S = 100000 if SMOKE else 4200  # sensitivity tasks (D2-D4) are dropped, and listed, after this many seconds
 
 
 def ci(v):
@@ -493,7 +493,7 @@ def fit_fold(Xk, Ee, y, tr, va, seed_list, need_cnn):
     for s in seed_list:
         xs.append(train_xgb(Xk[tr], y[tr], Xk[va], y[va], s) if have_val else train_xgb(Xk[tr], y[tr], None, None, s))
     if need_cnn:
-        for s in seed_list:
+        for s in seed_list[:2]:
             cn.append(train_cnn(Ee[tr], y[tr], Ee[va] if have_val else None, y[va] if have_val else None, s, CNN_EPOCHS))
     return xs, cn
 
@@ -560,7 +560,7 @@ for t in TASKS:
                 continue
             base = float(y[idx].mean())
             Sm = {m: S[m] for m in models}
-            bt = boot_task(y, Sm, chrom, idx, B_BOOT, rng_b) if sname != "gc_cpg_rep_matched" else None
+            bt = boot_task(y, Sm, chrom, idx, B_BOOT, rng_b) if sname != "gc_cpg_rep_matched" and (scope == "oof_all_chroms" or t["kind"] in ("D1", "PAIR")) else None
             for m in models:
                 au, ap = float(fast_auc(y[idx], S[m][idx])), fast_ap(y[idx], S[m][idx])
                 row = {"task": t["name"], "kind": t["kind"], "cls": t["cls"], "bio": t.get("X", f"{t.get('A')}_vs_{t.get('B')}"), "scope": scope, "set": sname, "model": m,

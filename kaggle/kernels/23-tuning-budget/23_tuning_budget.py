@@ -18,6 +18,7 @@
 # COST CONTROL (budget: 5 GPU-hours for the whole track, smoke + full; this kernel has a hard wall-clock guard TLIM_S = 15,000 s):
 # trials run in the order [xgb_i, cnn_conv_i for i<32], [cnn_attn_i for i<32], [xgb_i, cnn_conv_i for 32<=i<64], [cnn_attn_i for 32<=i<64]; no new trial starts if
 # elapsed + 300 s > TLIM_S. The pool actually reached is therefore decided by the clock and is REPORTED, not hidden; gaps are only reported for N <= the smaller pool of the two families.
+# ESTIMATE from the timed smoke (6 trials, T4, 473 s: xgb about 24 s, cnn_conv about 115 s, cnn_attn about 80 s per trial): 64 trials x 3 families about 14,000 s = 3.9 GPU-h, plus the 0.15 GPU-h smoke, total about 4.1 of the 5 GPU-h ceiling.
 # Per-trial seconds are recorded, so the curves can also be read against compute, not only against trial count.
 #
 # PRECOMMITTED READING (written before any run):

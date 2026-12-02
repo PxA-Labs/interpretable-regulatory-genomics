@@ -18,14 +18,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pyBigWig"], check=True)
+# The manylinux wheel for Python 3.13 is built WITHOUT libcurl (pyBigWig.remote == 0, remote open fails: seen in Kaggle v1/v2 of this kernel),
+# so build from source against the system libcurl headers.
+subprocess.run("apt-get install -y -q libcurl4-openssl-dev > /dev/null 2>&1", shell=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-binary", "pyBigWig", "--force-reinstall", "--no-cache-dir", "pyBigWig"], check=True)
 import pyBigWig  # noqa: E402
+
+assert pyBigWig.remote == 1, "pyBigWig built without remote (libcurl) support"
 
 T0 = time.time()
 SMOKE = os.environ.get("IRG_SMOKE") == "1"
 NTR = 400 if SMOKE else 30000
 SMOKE_TEST_CAP = 300  # per biosample, smoke only
-NPROC = max(2, os.cpu_count() or 2)
+NPROC = 16  # I/O bound (HTTP latency), more processes than cores
 CHUNK = 100
 OUT = Path("/kaggle/working/results")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -45,13 +50,28 @@ print("cpus", NPROC, "smoke", SMOKE, flush=True)
 # %%
 import requests
 
+def open_bw(u):
+    """pyBigWig remote open with retries; falls back from https to http (public reference tracks) because libcurl TLS may fail inside Kaggle."""
+    err = None
+    for url in (u, u.replace("https://", "http://")):
+        for a in range(3):
+            try:
+                h = pyBigWig.open(url)
+                if h is not None:
+                    return h
+            except Exception as e:  # noqa: BLE001
+                err = repr(e)
+                print("open failed", url[:8], a, err, flush=True)
+            time.sleep(2 * (a + 1))
+    raise RuntimeError(f"cannot open {u}: {err}")
+
+
 INFO = {}
 for t, u in TRACKS.items():
     r = requests.get(u, headers={"Range": "bytes=0-15"}, timeout=60)
     assert r.status_code == 206, (t, r.status_code)
     assert r.content[:4] == bytes.fromhex("26fc8f88"), (t, r.content[:4])
-    bw = pyBigWig.open(u)
-    assert bw is not None, t
+    bw = open_bw(u)
     ch = bw.chroms()
     assert "chr1" in ch and "chr22" in ch, (t, list(ch)[:5])
     INFO[t] = {"url": u, "content_range": r.headers.get("Content-Range"), "last_modified": requests.head(u, timeout=60).headers.get("Last-Modified"),
@@ -102,14 +122,7 @@ HANDLES = {}
 
 def _handle(track):
     if track not in HANDLES:
-        for a in range(5):
-            h = pyBigWig.open(TRACKS[track])
-            if h is not None:
-                HANDLES[track] = h
-                break
-            time.sleep(2 * (a + 1))
-        else:
-            raise RuntimeError("cannot open " + track)
+        HANDLES[track] = open_bw(TRACKS[track])
     return HANDLES[track]
 
 
@@ -199,7 +212,13 @@ print("p100 done", len(W), "fetch failures", f_tr + f_te, flush=True)
 SEC = {"p100_train_part": sec_tr, "p100_test_part": sec_te}
 
 FAIL = {"p100": f_tr + f_te}
+NTHR = 200 if SMOKE else 5000  # training-chromosome windows for the label-free threshold of the sensitivity tracks
+TRS = tr_part.sample(min(NTHR, len(tr_part)), random_state=1).reset_index(drop=True)
 for t in ("p30", "p241"):
+    rt, _, ft, sect = run(t, TRS, False)
+    rt.to_parquet(OUT / f"windows_{t}_trainsub.parquet", index=False)
+    FAIL[t + "_trainsub"] = ft
+    SEC[t + "_trainsub"] = sect
     r, bs, f, sec = run(t, T, True)
     r.to_parquet(OUT / f"windows_{t}_test.parquet", index=False)
     np.save(OUT / f"perbase_{t}_test.npy", bs)

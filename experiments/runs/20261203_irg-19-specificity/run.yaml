@@ -1,0 +1,19 @@
+run_id: 20261203_irg-19-specificity
+kernel: purvanshj009/irg-19-specificity
+kernel_version: 3
+notebook: kaggle/kernels/19-specificity/19_specificity.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset, kernel_output:purvanshj009/irg-07-cnn-tuned, kernel_output:purvanshj009/irg-11-xgb-wide, dataset:purvanshj009/irg-repeat-coverage, dataset:purvanshj009/irg-jaspar2024]
+experiment: W2.1 specificity under composition control (docs/research/novelty_and_next_experiments.md)
+definitions: D1 only-in-X vs in-all-3 (primary); D2 loose; D3 vs in-any-other; D4 D1 with any-bp adjacency; PAIR only-in-A vs only-in-B; classes dELS, PLS, pELS
+adjacency_rule: different-accession cCRE of another biosample with window overlap >= 50% is ambiguous (Amendment 1); any-bp rule kept as D4
+evaluation: 5 chromosome folds out of fold (fold 0 = chr19-22), early stopping on the next fold; scopes oof_all_chroms (primary) and chr19_22; sets full, gc_cpg_matched, gc_cpg_rep_matched
+models: composition-only logistic regression (GC, CpG obs/exp, repeat fraction); XGBoost on 6-mer frequencies (seeds 0-2 for D1/PAIR, seed 0 for D2-D4); ShallowCNN (dELS D1/PAIR only, seeds 0-1, <= 15 epochs, patience 3); saved nb11 XGBoost and nb07 ShallowCNN zero-shot (5 seeds, chr19-22 only)
+bootstrap_replicates: 200 (window and chromosome cluster); paired lineage-distance difference 1000 (chromosome); ablation null 40
+ablation_motif_threshold: 0.85 relative PWM score
+accelerator: GPU (Tesla T4)
+runtime_s: 2135
+kaggle_runs: v1 smoke (subsample 3000 positives per table, 37 s, GPU), v2 smoke after Amendment 1 (subsample 15000, 208 s, GPU), v3 full (2135 s, GPU); about 0.7 GPU-hours in total, ceiling 2
+results: docs/results/specificity_w21.md
+verdicts: prediction (a) falsified (0 of 3 biosamples), prediction (b) supported (both differences clear); see results/verdict.json
+per_window_predictions: results/specificity_preds_matched_oof.parquet (Kaggle kernel output only; not downloaded locally; pushed to the private HF run-records dataset by notebook 19b when its HF_TOKEN secret is attached)
+note: versions 1 and 2 were smoke runs on subsamples and are not results. Notebook 19b (push to HF) was pushed but errored without the HF_TOKEN secret, as intended; it has not uploaded anything.

@@ -43,6 +43,23 @@
 #  mean drop; one-sided p). Matching threshold: relative PWM score >= 0.85. The reading "own-lineage motifs carry specificity" needs the own-lineage
 #  drop to exceed the random null and the other lineages' drops, in the same biosample.
 # No pretrained language models. Training uses only train/val chromosomes; test chromosomes are never used for fitting or model selection.
+#
+# AMENDMENT 1 (written after smoke v1 and BEFORE any full run; the smoke run produced membership counts and a code check, no result is used)
+#  Smoke v1 (15% subsample) showed two feasibility problems that make the design above unevaluable as written; both are fixed here, and the original
+#  wording is kept above for the record:
+#   1. Adjacency rule. "Overlaps another biosample's cCRE by at least 1 bp" excluded 57-74% of all elements (about 2,200 of 3,000 T-cell positives), because
+#      1 kb windows around neighbouring registry elements touch. The primary rule is now: an element is adjacent-ambiguous if a different-accession cCRE of
+#      the other biosample has its centre within 500 bp (the two 1 kb windows overlap by at least 50%). The any-bp rule is kept as sensitivity D4.
+#   2. Too few test negatives. The all-3 dELS group is only about 2-3% of dELS (about 230 elements per biosample in total), i.e. about 15-25 on the four
+#      test chromosomes, so the original "30 test elements" floor would skip the primary cells. Evaluation is therefore out-of-fold over ALL chromosomes:
+#      5 chromosome folds (fold 0 = packaged test chr19-22; the other chromosomes split into 4 folds balanced by element count); for fold k the models
+#      train on the other folds, are early-stopped on fold (k+1) mod 5 and score fold k, so every element is scored once by a model that never saw its
+#      chromosome. Chromosome-cluster bootstrap then resamples about 23 chromosomes instead of 4. Predictions (a) and (b) and the decision rule are
+#      unchanged in wording and are evaluated on this out-of-fold pooled scope ("oof_all_chroms"). The packaged-test scope ("chr19_22", fold-0 rows only)
+#      is reported alongside; the saved notebook-07/11 models were trained on the other chromosomes and are therefore scored on chr19-22 only.
+#      Task floor: at least 60 positives and 60 negatives over all chromosomes; matched sets need at least 10 of each class.
+#   Budget changes: ShallowCNN is trained only for dELS tasks (D1 and PAIR); D2-D4 use one XGBoost seed; D1/PAIR use up to 3 seeds; sensitivity tasks
+#   D2-D4 are dropped (and listed in skipped.csv) if the run passes 90 minutes.
 
 # %%
 import glob, json, os, time, warnings
@@ -65,10 +82,10 @@ SAVED_SEEDS = [0] if SMOKE else [0, 1, 2, 3, 4]
 B_BOOT = 10 if SMOKE else 300
 R_NULL = 3 if SMOKE else 40
 CNN_EPOCHS = 2 if SMOKE else 20
-POS_CAP = 3000 if SMOKE else None  # smoke: subsample positives per table
+POS_CAP = 15000 if SMOKE else None  # smoke: subsample positives per table
 BIOS = ["tcell", "k562", "gm12878"]
 CLASSES = ["dELS", "PLS", "pELS"]
-MIN_TEST, MIN_TRAIN = 30, 50
+MIN_TOTAL = 60  # a task needs at least this many positives and negatives over all chromosomes
 OUT = Path("/kaggle/working/results")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -223,9 +240,13 @@ XDEV = _xdev()
 
 def train_xgb(Xtr, ytr, Xva, yva, seed):
     w = np.where(ytr == 1, len(ytr) / (2 * max(ytr.sum(), 1)), len(ytr) / (2 * max(len(ytr) - ytr.sum(), 1)))
+    if Xva is None:  # validation fold too small for early stopping: fixed number of trees
+        clf = xgb.XGBClassifier(n_estimators=200, learning_rate=0.08, max_depth=6, subsample=0.8, colsample_bytree=0.5, tree_method="hist", device=XDEV,
+                                n_jobs=-1, random_state=seed)
+        return clf.fit(Xtr, ytr, sample_weight=w, verbose=False)
     wv = np.where(yva == 1, len(yva) / (2 * max(yva.sum(), 1)), len(yva) / (2 * max(len(yva) - yva.sum(), 1)))
-    clf = xgb.XGBClassifier(n_estimators=600, learning_rate=0.05, max_depth=6, subsample=0.8, colsample_bytree=0.5, tree_method="hist", device=XDEV,
-                            n_jobs=-1, random_state=seed, early_stopping_rounds=40, eval_metric="logloss")
+    clf = xgb.XGBClassifier(n_estimators=400, learning_rate=0.08, max_depth=6, subsample=0.8, colsample_bytree=0.5, tree_method="hist", device=XDEV,
+                            n_jobs=-1, random_state=seed, early_stopping_rounds=30, eval_metric="logloss")
     clf.fit(Xtr, ytr, sample_weight=w, eval_set=[(Xva, yva)], sample_weight_eval_set=[wv], verbose=False)
     return clf
 
@@ -250,7 +271,7 @@ def train_cnn(Etr, ytr, Eva, yva, seed, epochs):
             opt.zero_grad()
             loss.backward()
             opt.step()
-        ap = fast_ap(yva, cnn_predict_enc(m, Eva))
+        ap = fast_ap(yva, cnn_predict_enc(m, Eva)) if yva is not None else float(ep)
         if ap > best:
             best, bad = ap, 0
             best_state = {k: v.detach().clone() for k, v in m.state_dict().items()}
@@ -282,19 +303,27 @@ for b in BIOS:
     assert T[b].rep_frac.notna().all(), f"repeat fraction missing for {b}"
 
 
-def overlap_any(q, ref):
-    """bool per row of q: window overlaps at least 1 bp of some ref window (all frames have chrom,start,end)."""
+def overlap_any(q, ref, max_center_dist=None):
+    """bool per row of q: some ref window overlaps it. max_center_dist=None: any bp. max_center_dist=500: windows of 1,000 bp overlap by >= 50%
+    (centres within 500 bp). Frames have chrom,start,end; all windows are 1,000 bp."""
     flag = np.zeros(len(q), dtype=bool)
     for c, g in q.groupby("chrom"):
         r = ref[ref.chrom == c].sort_values("start")
         if r.empty:
             continue
-        ps, pe = r.start.values, r.end.values
-        cm = np.maximum.accumulate(pe)
-        hi = np.searchsorted(ps, g.end.values, side="left")  # reference windows starting before the query end
-        ok = hi > 0
         v = np.zeros(len(g), dtype=bool)
-        v[ok] = cm[hi[ok] - 1] > g.start.values[ok]
+        if max_center_dist is None:
+            ps, pe = r.start.values, r.end.values
+            cm = np.maximum.accumulate(pe)
+            hi = np.searchsorted(ps, g.end.values, side="left")  # reference windows starting before the query end
+            ok = hi > 0
+            v[ok] = cm[hi[ok] - 1] > g.start.values[ok]
+        else:
+            rc = np.sort((r.start.values + r.end.values) // 2)
+            qc = (g.start.values + g.end.values) // 2
+            lo = np.searchsorted(rc, qc - max_center_dist, side="left")
+            hi = np.searchsorted(rc, qc + max_center_dist, side="right")
+            v = hi > lo
         flag[q.index.get_indexer(g.index)] = v
     return flag
 
@@ -304,11 +333,11 @@ MEMBER = []
 for X in BIOS:
     P = T[X]
     others = [o for o in BIOS if o != X]
-    inn, absent = {}, {}
+    inn, absent, absent_any = {}, {}, {}
     for o in others:
         inn[o] = P.accession.isin(POSACC[o]).values
-        touch = overlap_any(P, FULLPOS[o])
-        absent[o] = ~inn[o] & ~touch  # clean absence
+        absent[o] = ~inn[o] & ~overlap_any(P, FULLPOS[o], 500)  # clean absence: no different-accession element with >= 50% window overlap
+        absent_any[o] = ~inn[o] & ~overlap_any(P, FULLPOS[o], None)  # sensitivity: no overlap at all
     amb = np.zeros(len(P), dtype=bool)
     for o in others:
         amb |= ~inn[o] & ~absent[o]
@@ -317,12 +346,14 @@ for X in BIOS:
     any_in = np.any([inn[o] for o in others], axis=0)
     P["g_all3"] = all3
     P["g_only"] = only
+    P["g_only_any"] = np.all([absent_any[o] for o in others], axis=0)
     P["g_d2pos"] = np.any([absent[o] for o in others], axis=0) & ~amb & ~all3
     P["g_d3neg"] = any_in & ~amb
     P["g_amb"] = amb
     P["oe"] = cpg_oe(P.sequence.tolist())
-    MEMBER.append({"biosample": X, "n_pos": len(P), "all3": int(all3.sum()), "only": int(only.sum()), "ambiguous_adjacent_excluded": int(amb.sum()),
-                   **{f"{c}_{g}": int((P.classification == c).values[P[g]].sum()) for c in CLASSES for g in ("g_all3", "g_only")}})
+    MEMBER.append({"biosample": X, "n_pos": len(P), "all3": int(all3.sum()), "only": int(only.sum()), "only_anybp_rule": int(P.g_only_any.sum()),
+                   "ambiguous_adjacent_excluded": int(amb.sum()),
+                   **{f"{c}_{g}": int((P.classification == c).values[P[g]].sum()) for c in CLASSES for g in ("g_all3", "g_only", "g_only_any")}})
 pd.DataFrame(MEMBER).to_csv(OUT / "membership_counts.csv", index=False)
 print(pd.DataFrame(MEMBER).to_string())
 FEAT = {b: kmer_features(T[b].sequence.tolist(), 6) for b in BIOS}
@@ -369,8 +400,8 @@ def task_parts(kind, cls, X=None, A=None, B=None):
         return [(A, ia, 1), (B, ib, 0)]
     P = T[X]
     c = (P.classification == cls).values
-    pos = {"D1": P.g_only, "D2": P.g_d2pos, "D3": P.g_only}[kind].values & c
-    neg = {"D1": P.g_all3, "D2": P.g_all3, "D3": P.g_d3neg}[kind].values & c
+    pos = {"D1": P.g_only, "D2": P.g_d2pos, "D3": P.g_only, "D4": P.g_only_any}[kind].values & c
+    neg = {"D1": P.g_all3, "D2": P.g_all3, "D3": P.g_d3neg, "D4": P.g_all3}[kind].values & c
     return [(X, np.where(pos)[0], 1), (X, np.where(neg)[0], 0)]
 
 
@@ -406,15 +437,32 @@ def rows_matrix(b_arr, i_arr, store):
 TASKS = []
 for cls in CLASSES:
     for X in BIOS:
-        for kind in ("D1", "D2", "D3"):
-            TASKS.append({"kind": kind, "cls": cls, "X": X, "name": f"{kind}_{cls}_{X}"})
+        TASKS.append({"kind": "D1", "cls": cls, "X": X, "name": f"D1_{cls}_{X}"})
     for A, B in (("k562", "tcell"), ("gm12878", "tcell"), ("k562", "gm12878")):
         TASKS.append({"kind": "PAIR", "cls": cls, "A": A, "B": B, "name": f"PAIR_{cls}_{A}_vs_{B}"})
+for cls in CLASSES:  # sensitivity definitions last, so that the wall-clock guard can only drop these
+    for X in BIOS:
+        for kind in ("D2", "D3", "D4"):
+            TASKS.append({"kind": kind, "cls": cls, "X": X, "name": f"{kind}_{cls}_{X}"})
 
-MODELS_KEEP = {}  # (X) -> models for D1 dELS (used by the ablation)
+# chromosome folds for out-of-fold (OOF) evaluation: fold 0 = the packaged test chromosomes (chr19-22); the other chromosomes are split into 4 folds
+# balanced by positive count. For fold k the models are trained on the other folds, early-stopped on fold (k+1) mod 5 and scored on fold k.
+chrom_n = pd.concat([T[b][["chrom", "split"]] for b in BIOS]).groupby("chrom").agg(n=("split", "size"), split=("split", "first"))
+test_chroms = sorted(chrom_n.index[chrom_n.split == "test"])
+assert test_chroms, "no test chromosomes"
+FOLD_OF = {c: 0 for c in test_chroms}
+load = [0] * 4
+for c in chrom_n.drop(index=test_chroms).sort_values("n", ascending=False).index:
+    k = int(np.argmin(load))
+    load[k] += int(chrom_n.loc[c, "n"])
+    FOLD_OF[c] = k + 1
+print("test chromosomes (fold 0):", test_chroms, "| fold loads:", load)
+NF = 5
+
+MODELS_KEEP = {}  # X -> fold-0 models of D1 dELS (used by the ablation)
 RES, SKIP, PREDS, COUNTS = [], [], [], []
-SETS = ["full", "gc_cpg_matched", "gc_cpg_rep_matched"]
 rng_b = np.random.default_rng(11)
+TIME_GUARD_S = 100000 if SMOKE else 5400  # sensitivity tasks (D2-D4) are dropped, and listed, after this many seconds
 
 
 def ci(v):
@@ -423,7 +471,7 @@ def ci(v):
 
 
 def boot_task(y, S, chrom, idx, B, rng):
-    """Window (stratified by y) and chromosome-cluster bootstrap. Returns {kind: {model: [(auroc, auprc)...]}}."""
+    """Window (stratified by y) and chromosome-cluster bootstrap. Returns {kind: [ {model: (auroc, auprc)} ]}."""
     out = {"window": [], "chrom": []}
     pos, neg = idx[y[idx] == 1], idx[y[idx] == 0]
     chs = np.unique(chrom[idx])
@@ -438,46 +486,58 @@ def boot_task(y, S, chrom, idx, B, rng):
     return out
 
 
+def fit_fold(Xk, Ee, y, tr, va, seed_list, need_cnn):
+    """train the XGBoost (and ShallowCNN) seeds for one fold; returns (xgb list, cnn list)."""
+    have_val = min(int(y[va].sum()), int(len(y[va]) - y[va].sum())) >= 5
+    xs, cn = [], []
+    for s in seed_list:
+        xs.append(train_xgb(Xk[tr], y[tr], Xk[va], y[va], s) if have_val else train_xgb(Xk[tr], y[tr], None, None, s))
+    if need_cnn:
+        for s in seed_list:
+            cn.append(train_cnn(Ee[tr], y[tr], Ee[va] if have_val else None, y[va] if have_val else None, s, CNN_EPOCHS))
+    return xs, cn
+
+
 for t in TASKS:
+    if t["kind"] in ("D2", "D3", "D4") and time.time() - T0 > TIME_GUARD_S:
+        SKIP.append({"task": t["name"], "reason": "wall-clock guard"})
+        continue
     parts = task_parts(t["kind"], t["cls"], t.get("X"), t.get("A"), t.get("B"))
     b_arr, i_arr, y = assemble(parts)
-    split = column(b_arr, i_arr, "split")
     chrom = column(b_arr, i_arr, "chrom")
-    cnt = {s: (int(((split == s) & (y == 1)).sum()), int(((split == s) & (y == 0)).sum())) for s in ("train", "val", "test")}
-    COUNTS.append({"task": t["name"], **{f"{s}_{n}": cnt[s][k] for s in cnt for k, n in enumerate(("pos", "neg"))}})
-    why = None
-    if min(cnt["train"]) < MIN_TRAIN or min(cnt["val"]) < 5:
-        why = f"train/val counts {cnt['train']} {cnt['val']}"
-    elif min(cnt["test"]) < MIN_TEST:
-        why = f"test counts {cnt['test']}"
-    if why:
-        SKIP.append({"task": t["name"], "reason": why})
-        print("skip", t["name"], why)
+    fold = np.array([FOLD_OF[c] for c in chrom])
+    n1, n0 = int(y.sum()), int(len(y) - y.sum())
+    COUNTS.append({"task": t["name"], "n_pos": n1, "n_neg": n0, **{f"fold{k}_{n}": int(((fold == k) & (y == v)).sum()) for k in range(NF) for n, v in (("pos", 1), ("neg", 0))}})
+    if min(n1, n0) < MIN_TOTAL:
+        SKIP.append({"task": t["name"], "reason": f"total pos/neg {n1}/{n0} < {MIN_TOTAL}"})
+        print("skip", t["name"], n1, n0)
         continue
     gc, oe, rep = column(b_arr, i_arr, "gc"), column(b_arr, i_arr, "oe"), column(b_arr, i_arr, "rep_frac")
+    packaged_test = column(b_arr, i_arr, "split") == "test"
     Xk = rows_matrix(b_arr, i_arr, FEAT)
-    tr, va, te = split == "train", split == "val", split == "test"
-    Z = np.c_[gc, oe, rep]
-    sc = StandardScaler().fit(Z[tr])
-    S = {}
-    seeds_p = []
-    lr = LogisticRegression(max_iter=1000, class_weight="balanced").fit(sc.transform(Z[tr]), y[tr])
-    S["comp3_lr"] = np.full(len(y), np.nan)
-    S["comp3_lr"][te] = lr.decision_function(sc.transform(Z[te]))
-    xs = [train_xgb(Xk[tr], y[tr], Xk[va], y[va], s) for s in SEEDS]
-    S["xgb_k6"] = np.full(len(y), np.nan)
-    S["xgb_k6"][te] = logit(np.mean([m.predict_proba(Xk[te])[:, 1] for m in xs], axis=0))
-    cnns = []
-    if t["kind"] in ("D1", "PAIR"):
-        Ee = rows_matrix(b_arr, i_arr, ENCD)
-        cnns = [train_cnn(Ee[tr], y[tr], Ee[va], y[va], s, CNN_EPOCHS) for s in SEEDS]
-        S["shallow_cnn"] = np.full(len(y), np.nan)
-        S["shallow_cnn"][te] = logit(np.mean([cnn_predict_enc(m, Ee[te]) for m in cnns], axis=0))
-    # saved zero-shot scores: positive class = A (PAIR) or X (D*)
+    need_cnn = t["kind"] in ("D1", "PAIR") and t["cls"] == "dELS"
+    Ee = rows_matrix(b_arr, i_arr, ENCD) if need_cnn else None
+    seed_list = SEEDS if t["kind"] in ("D1", "PAIR") else SEEDS[:1]
+    S = {m: np.full(len(y), np.nan) for m in ("comp3_lr", "xgb_k6") + (("shallow_cnn",) if need_cnn else ())}
+    for k in range(NF):
+        te, va = fold == k, fold == (k + 1) % NF
+        tr = ~te & ~va
+        if min(int(y[te].sum()), int(len(y[te]) - y[te].sum())) == 0 or min(int(y[tr].sum()), int(len(y[tr]) - y[tr].sum())) < 5:
+            continue
+        Z = np.c_[gc, oe, rep]
+        sc = StandardScaler().fit(Z[tr])
+        S["comp3_lr"][te] = LogisticRegression(max_iter=1000, class_weight="balanced").fit(sc.transform(Z[tr]), y[tr]).decision_function(sc.transform(Z[te]))
+        xs, cn = fit_fold(Xk, Ee, y, tr, va, seed_list, need_cnn)
+        S["xgb_k6"][te] = logit(np.mean([m.predict_proba(Xk[te])[:, 1] for m in xs], axis=0))
+        if need_cnn:
+            S["shallow_cnn"][te] = logit(np.mean([cnn_predict_enc(m, Ee[te]) for m in cn], axis=0))
+        if k == 0 and t["kind"] == "D1" and t["cls"] == "dELS":
+            MODELS_KEEP[t["X"]] = {"xgb": xs, "cnn": cn}
+    # saved zero-shot scores exist only on the packaged test chromosomes (the saved models were trained on the other chromosomes)
     for fam in ("xgb", "cnn"):
         v = np.full(len(y), np.nan)
         for b in BIOS:
-            mk = (b_arr == b) & te
+            mk = (b_arr == b) & packaged_test
             if not mk.any():
                 continue
             if t["kind"] == "PAIR":
@@ -485,42 +545,47 @@ for t in TASKS:
             else:
                 v[mk] = SAV[(t["X"], b)][fam][i_arr[mk]]
         S[f"saved_{fam}"] = v
-    if t["kind"] == "D1" and t["cls"] == "dELS":
-        MODELS_KEEP[t["X"]] = {"xgb": xs, "cnn": cnns}
-    ti = np.where(te)[0]
-    yt = y[ti]
-    sets = {"full": np.ones(len(ti), dtype=bool), "gc_cpg_matched": matched_mask([gc[ti], oe[ti]], yt, 8),
-            "gc_cpg_rep_matched": matched_mask3(gc[ti], oe[ti], rep[ti], yt)}
-    for sname, mk in sets.items():
-        idx = ti[mk]
-        if min(int(y[idx].sum()), int(len(idx) - y[idx].sum())) < 10:
-            SKIP.append({"task": t["name"], "reason": f"set {sname} has {int(y[idx].sum())} pos / {int(len(idx)-y[idx].sum())} neg"})
+    trained = [m for m in S if not m.startswith("saved_")]
+    for scope, pool, models in (("oof_all_chroms", np.where(~np.isnan(S["xgb_k6"]))[0], trained),
+                                ("chr19_22", np.where(packaged_test & ~np.isnan(S["xgb_k6"]))[0], list(S))):
+        if len(pool) == 0:
             continue
-        base = float(y[idx].mean())
-        bt = boot_task(y, S, chrom, idx, B_BOOT, rng_b) if sname != "gc_cpg_rep_matched" else None
-        for m in S:
-            au, ap = float(fast_auc(y[idx], S[m][idx])), fast_ap(y[idx], S[m][idx])
-            row = {"task": t["name"], "kind": t["kind"], "cls": t["cls"], "bio": t.get("X", f"{t.get('A')}_vs_{t.get('B')}"), "set": sname, "model": m, "n": len(idx),
-                   "n_pos": int(y[idx].sum()), "n_chrom": int(len(np.unique(chrom[idx]))), "base_rate": base, "auroc": au, "auprc": ap, "auprc_minus_base": ap - base}
-            if bt:
-                for kind in ("window", "chrom"):
-                    for k, name in ((0, "auroc"), (1, "auprc")):
-                        lo, hi = ci([r[m][k] for r in bt[kind]])
-                        row[f"{name}_{kind}_lo"], row[f"{name}_{kind}_hi"] = lo, hi
-                    if m != "comp3_lr":
+        yp = y[pool]
+        sets = {"full": np.ones(len(pool), dtype=bool), "gc_cpg_matched": matched_mask([gc[pool], oe[pool]], yp, 8),
+                "gc_cpg_rep_matched": matched_mask3(gc[pool], oe[pool], rep[pool], yp)}
+        for sname, mk in sets.items():
+            idx = pool[mk]
+            if min(int(y[idx].sum()), int(len(idx) - y[idx].sum())) < 10:
+                SKIP.append({"task": t["name"], "reason": f"scope {scope} set {sname} has {int(y[idx].sum())} pos / {int(len(idx)-y[idx].sum())} neg"})
+                continue
+            base = float(y[idx].mean())
+            Sm = {m: S[m] for m in models}
+            bt = boot_task(y, Sm, chrom, idx, B_BOOT, rng_b) if sname != "gc_cpg_rep_matched" else None
+            for m in models:
+                au, ap = float(fast_auc(y[idx], S[m][idx])), fast_ap(y[idx], S[m][idx])
+                row = {"task": t["name"], "kind": t["kind"], "cls": t["cls"], "bio": t.get("X", f"{t.get('A')}_vs_{t.get('B')}"), "scope": scope, "set": sname, "model": m,
+                       "n": len(idx), "n_pos": int(y[idx].sum()), "n_chrom": int(len(np.unique(chrom[idx]))), "base_rate": base, "auroc": au, "auprc": ap, "auprc_minus_base": ap - base}
+                if bt:
+                    for kind in ("window", "chrom"):
                         for k, name in ((0, "auroc"), (1, "auprc")):
-                            lo, hi = ci([r[m][k] - r["comp3_lr"][k] for r in bt[kind]])
-                            row[f"d{name}_vs_comp3_{kind}_lo"], row[f"d{name}_vs_comp3_{kind}_hi"] = lo, hi
+                            lo, hi = ci([r[m][k] for r in bt[kind]])
+                            row[f"{name}_{kind}_lo"], row[f"{name}_{kind}_hi"] = lo, hi
+                            if m != "comp3_lr":
+                                lo, hi = ci([r[m][k] - r["comp3_lr"][k] for r in bt[kind]])
+                                row[f"d{name}_vs_comp3_{kind}_lo"], row[f"d{name}_vs_comp3_{kind}_hi"] = lo, hi
                     row["dauroc_vs_comp3"] = au - float(fast_auc(y[idx], S["comp3_lr"][idx]))
                     row["dauprc_vs_comp3"] = ap - fast_ap(y[idx], S["comp3_lr"][idx])
-            RES.append(row)
-        if sname == "gc_cpg_matched":
-            PREDS.append(pd.DataFrame({"task": t["name"], "id": column(b_arr, i_arr, "id")[idx], "y": y[idx], **{m: S[m][idx] for m in S}}))
-    print(f"[{time.time()-T0:.0f}s] {t['name']}: test {cnt['test']} | " + ", ".join(f"{m} {fast_auc(yt, S[m][ti]):.3f}" for m in S), flush=True)
+                RES.append(row)
+            if sname == "gc_cpg_matched" and scope == "oof_all_chroms":
+                PREDS.append(pd.DataFrame({"task": t["name"], "id": column(b_arr, i_arr, "id")[idx], "chrom": chrom[idx], "y": y[idx], **{m: S[m][idx] for m in S}}))
+    ok_ = ~np.isnan(S["xgb_k6"])
+    print(f"[{time.time()-T0:.0f}s] {t['name']}: n {n1}/{n0} | OOF AUROC " + ", ".join(f"{m} {fast_auc(y[ok_], S[m][ok_]):.3f}" for m in trained), flush=True)
     pd.DataFrame(RES).to_csv(OUT / "specificity_metrics.csv", index=False)
     pd.DataFrame(COUNTS).to_csv(OUT / "task_counts.csv", index=False)
     pd.DataFrame(SKIP).to_csv(OUT / "skipped.csv", index=False)
-    pd.concat(PREDS).to_parquet(OUT / "specificity_preds_matched.parquet", index=False)
+    if PREDS:
+        pd.concat(PREDS).to_parquet(OUT / "specificity_preds_matched_oof.parquet", index=False)
+
 RES = pd.DataFrame(RES)
 RES.to_csv(OUT / "specificity_metrics.csv", index=False)
 pd.DataFrame(COUNTS).to_csv(OUT / "task_counts.csv", index=False)
@@ -530,55 +595,64 @@ pd.DataFrame(SKIP).to_csv(OUT / "skipped.csv", index=False)
 # ## Precommitted verdicts
 
 # %%
-def get(task, model, sset="gc_cpg_matched"):
-    r = RES[(RES.task == task) & (RES.model == model) & (RES.set == sset)]
+def get(task, model, scope, sset="gc_cpg_matched"):
+    r = RES[(RES.task == task) & (RES.model == model) & (RES.set == sset) & (RES.scope == scope)]
     return r.iloc[0] if len(r) else None
 
 
-verdict = {"smoke": SMOKE, "a_cells": [], "b_cells": []}
-na = 0
-for X in BIOS:
-    r = get(f"D1_dELS_{X}", "xgb_k6")
-    if r is None:
-        verdict["a_cells"].append({"biosample": X, "status": "skipped"})
-        continue
-    ok = bool(r.dauprc_vs_comp3 >= 0.03 and r.dauprc_vs_comp3_chrom_lo > 0)
-    na += ok
-    verdict["a_cells"].append({"biosample": X, "dauprc_vs_comp3": float(r.dauprc_vs_comp3), "chrom_ci": [float(r.dauprc_vs_comp3_chrom_lo), float(r.dauprc_vs_comp3_chrom_hi)],
-                               "xgb_auprc": float(r.auprc), "comp3_auprc": float(get(f"D1_dELS_{X}", "comp3_lr").auprc), "base_rate": float(r.base_rate), "passes": ok})
-verdict["a_n_pass"] = int(na)
-verdict["a_verdict"] = "supported" if na >= 2 else "mixed" if na == 1 else "falsified"
-# (b): paired chromosome-bootstrap differences between pairwise tasks (shared chromosome draw across the tasks)
-pair_names = {"K562_T": "PAIR_dELS_k562_vs_tcell", "GM_T": "PAIR_dELS_gm12878_vs_tcell", "K562_GM": "PAIR_dELS_k562_vs_gm12878"}
-pr = {k: get(v, "xgb_k6") for k, v in pair_names.items()}
-verdict["b_cells"] = {k: (None if r is None else float(r.auroc)) for k, r in pr.items()}
-nb = 0
-if all(r is not None for r in pr.values()):
-    P = {k: PREDS_df for k, PREDS_df in ((k, pd.concat(PREDS)[lambda d: d.task == v]) for k, v in pair_names.items())}
-    chrom_of = {}
-    for b in BIOS:
-        chrom_of.update(dict(zip(T[b].id, T[b].chrom)))
-    rngb = np.random.default_rng(5)
-    B2 = 100 if SMOKE else 1000
-    pc = {k: (P[k].y.values, P[k].xgb_k6.values, np.array([chrom_of[i] for i in P[k].id])) for k in P}
-    chs = sorted(set(np.concatenate([np.unique(v[2]) for v in pc.values()])))
-    d1, d2 = [], []
-    for _ in range(B2):
-        cc = rngb.choice(chs, len(chs))
-        a = {}
-        for k, (yy, ss, ch) in pc.items():
-            j = np.concatenate([np.where(ch == c)[0] for c in cc])
-            a[k] = fast_auc(yy[j], ss[j]) if 0 < yy[j].sum() < len(j) else np.nan
-        d1.append(a["K562_T"] - a["GM_T"])
-        d2.append(a["K562_GM"] - a["GM_T"])
-    c1, c2 = ci(d1), ci(d2)
-    diff1, diff2 = verdict["b_cells"]["K562_T"] - verdict["b_cells"]["GM_T"], verdict["b_cells"]["K562_GM"] - verdict["b_cells"]["GM_T"]
-    ok1, ok2 = bool(diff1 > 0 and c1[0] > 0), bool(diff2 > 0 and c2[0] > 0)
-    nb = int(ok1) + int(ok2)
-    verdict["b_diffs"] = {"K562_T_minus_GM_T": {"diff": float(diff1), "chrom_ci": list(c1), "passes": ok1}, "K562_GM_minus_GM_T": {"diff": float(diff2), "chrom_ci": list(c2), "passes": ok2}}
-    verdict["b_verdict"] = "supported" if nb == 2 else "partial" if nb == 1 else "falsified"
-else:
-    verdict["b_verdict"] = "not evaluable (a pairwise dELS task was skipped)"
+PRED_ALL = pd.concat(PREDS) if PREDS else pd.DataFrame(columns=["task", "id", "chrom", "y", "xgb_k6"])
+
+
+def verdict_for(scope):
+    v = {"scope": scope, "a_cells": [], "b_cells": {}}
+    na, n_eval = 0, 0
+    for X in BIOS:
+        r = get(f"D1_dELS_{X}", "xgb_k6", scope)
+        if r is None:
+            v["a_cells"].append({"biosample": X, "status": "skipped"})
+            continue
+        n_eval += 1
+        ok = bool(r.dauprc_vs_comp3 >= 0.03 and r.dauprc_vs_comp3_chrom_lo > 0)
+        na += ok
+        v["a_cells"].append({"biosample": X, "dauprc_vs_comp3": float(r.dauprc_vs_comp3), "chrom_ci": [float(r.dauprc_vs_comp3_chrom_lo), float(r.dauprc_vs_comp3_chrom_hi)],
+                             "xgb_auprc": float(r.auprc), "comp3_auprc": float(get(f"D1_dELS_{X}", "comp3_lr", scope).auprc), "base_rate": float(r.base_rate),
+                             "n_pos": int(r.n_pos), "n_chrom": int(r.n_chrom), "passes": ok})
+    v["a_n_pass"], v["a_n_evaluable"] = int(na), n_eval
+    v["a_verdict"] = ("not evaluable" if n_eval < 3 else "supported" if na >= 2 else "mixed" if na == 1 else "falsified")
+    # (b): paired chromosome-bootstrap differences between pairwise tasks (shared chromosome draw across the tasks)
+    names = {"K562_T": "PAIR_dELS_k562_vs_tcell", "GM_T": "PAIR_dELS_gm12878_vs_tcell", "K562_GM": "PAIR_dELS_k562_vs_gm12878"}
+    pr = {k: get(n, "xgb_k6", scope) for k, n in names.items()}
+    v["b_cells"] = {k: (None if r is None else float(r.auroc)) for k, r in pr.items()}
+    if all(r is not None for r in pr.values()):
+        pc = {}
+        for k, n in names.items():
+            d = PRED_ALL[PRED_ALL.task == n]
+            if scope == "chr19_22":
+                d = d[d.chrom.isin(test_chroms)]
+            pc[k] = (d.y.values, d.xgb_k6.values, d.chrom.values)
+        chs = sorted(set(np.concatenate([np.unique(x[2]) for x in pc.values()])))
+        rngb = np.random.default_rng(5)
+        d1, d2 = [], []
+        for _ in range(100 if SMOKE else 1000):
+            cc = rngb.choice(chs, len(chs))
+            a = {}
+            for k, (yy, ss, ch) in pc.items():
+                j = np.concatenate([np.where(ch == c)[0] for c in cc])
+                a[k] = fast_auc(yy[j], ss[j]) if len(j) and 0 < yy[j].sum() < len(j) else np.nan
+            d1.append(a["K562_T"] - a["GM_T"])
+            d2.append(a["K562_GM"] - a["GM_T"])
+        c1, c2 = ci(d1), ci(d2)
+        f1, f2 = v["b_cells"]["K562_T"] - v["b_cells"]["GM_T"], v["b_cells"]["K562_GM"] - v["b_cells"]["GM_T"]
+        ok1, ok2 = bool(f1 > 0 and c1[0] > 0), bool(f2 > 0 and c2[0] > 0)
+        v["b_diffs"] = {"K562_T_minus_GM_T": {"diff": float(f1), "chrom_ci": list(c1), "passes": ok1},
+                        "K562_GM_minus_GM_T": {"diff": float(f2), "chrom_ci": list(c2), "passes": ok2}}
+        v["b_verdict"] = "supported" if ok1 and ok2 else "partial" if ok1 or ok2 else "falsified"
+    else:
+        v["b_verdict"] = "not evaluable (a pairwise dELS task was skipped)"
+    return v
+
+
+verdict = {"smoke": SMOKE, "primary_scope": "oof_all_chroms", "primary": verdict_for("oof_all_chroms"), "sensitivity_chr19_22": verdict_for("chr19_22")}
 (OUT / "verdict.json").write_text(json.dumps(verdict, indent=1))
 print(json.dumps(verdict, indent=1))
 
@@ -678,7 +752,7 @@ for X in BIOS:
     if X not in MODELS_KEEP:
         continue
     P = T[X]
-    te = ((P.split == "test") & (P.classification == "dELS") & P.g_only).values
+    te = ((P.split == "test") & (P.classification == "dELS") & P.g_only).values  # fold 0 = chr19-22: the models in MODELS_KEEP never saw these
     E = ENCD[X][te]
     if len(E) > 1500:
         E = E[rng_a.choice(len(E), 1500, replace=False)]
@@ -714,5 +788,5 @@ for X in BIOS:
 pd.DataFrame(ABL).to_csv(OUT / "lineage_ablation.csv", index=False)
 (OUT / "protocol.json").write_text(json.dumps({"smoke": SMOKE, "seeds": SEEDS, "saved_seeds": SAVED_SEEDS, "B_boot": B_BOOT, "R_null": R_NULL, "cnn_epochs": CNN_EPOCHS,
                                                "motif_threshold": THR, "device": DEV, "xgb_device": XDEV, "runtime_s": round(time.time() - T0),
-                                               "min_test": MIN_TEST, "min_train": MIN_TRAIN, "torch": torch.__version__, "xgboost": xgb.__version__}, indent=1))
+                                               "min_total": MIN_TOTAL, "folds": NF, "test_chroms": test_chroms, "torch": torch.__version__, "xgboost": xgb.__version__}, indent=1))
 print("done", round(time.time() - T0), "s")

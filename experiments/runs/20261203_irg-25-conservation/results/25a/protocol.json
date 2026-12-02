@@ -1,0 +1,67 @@
+{
+ "tracks": {
+  "p100": {
+   "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP100way/hg38.phyloP100way.bw",
+   "content_range": "bytes 0-15/9870053206",
+   "last_modified": "Fri, 08 May 2015 22:37:42 GMT",
+   "bigwig_type_is_bigwig": true,
+   "chr1_len": 248956422
+  },
+  "p30": {
+   "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP30way/hg38.phyloP30way.bw",
+   "content_range": "bytes 0-15/8400229101",
+   "last_modified": "Mon, 06 Nov 2017 21:42:47 GMT",
+   "bigwig_type_is_bigwig": true,
+   "chr1_len": 248956422
+  },
+  "p241": {
+   "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/cactus241way/cactus241way.phyloP.bw",
+   "content_range": "bytes 0-15/9644660543",
+   "last_modified": "Mon, 10 May 2021 19:28:33 GMT",
+   "bigwig_type_is_bigwig": true,
+   "chr1_len": 248956422
+  }
+ },
+ "ntr_per_biosample": 15000,
+ "nva_per_biosample": 5000,
+ "nattr_per_label_per_biosample": 4000,
+ "nthr": 5000,
+ "smoke": false,
+ "n_windows": 81212,
+ "n_test_windows": 27322,
+ "n_attr_windows": 18328,
+ "hist_edges": [
+  -20.0,
+  10.0,
+  0.5
+ ],
+ "cpg_definition": "C and G of any reference CG dinucleotide in the window sequence",
+ "fetch_failures": {
+  "p100": 0,
+  "p30_trainsub": 0,
+  "p30_attr": 0,
+  "p241_trainsub": 0,
+  "p241_attr": 0
+ },
+ "seconds": {
+  "p100_train_val_part": 592,
+  "p100_test_part": 101,
+  "p30_trainsub": 240,
+  "p30_attr": 81,
+  "p241_trainsub": 240,
+  "p241_attr": 86
+ },
+ "checks": {
+  "frac_windows_fetch_ok_p100": 1.0,
+  "median_na_frac_p100": 0.0,
+  "mean_phyloP_noncpg_median_over_windows": 0.027617109939455986,
+  "mean_phyloP_cpg_median_over_windows": -0.5134999752044678,
+  "perbase_vs_summary_na_frac_absdiff": 0.0,
+  "spearman_window_mean_noncpg_p30_vs_p100": 0.7928814899189225,
+  "median_na_frac_p30": 0.0,
+  "spearman_window_mean_noncpg_p241_vs_p100": 0.7946090452611156,
+  "median_na_frac_p241": 0.0
+ },
+ "n_proc": 8,
+ "runtime_s": 1361
+}

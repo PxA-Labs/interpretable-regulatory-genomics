@@ -3,12 +3,13 @@
 #
 # Inputs. Notebook 25a (kernel irg-25a-fetch-phylop) queried UCSC phyloP bigWigs remotely (never downloaded) for each 1 kb window (hg38 = GRCh38 coordinates):
 #   phyloP 100-way vertebrates (primary, all fetched windows), phyloP 30-way and Zoonomia 241-way mammals (test-chromosome windows only; sensitivity).
-# Fetched windows: every validation and test window (chr15-22) plus a seeded random subsample of training windows per biosample (size in 25a's protocol.json).
+# Fetched windows: every test window (chr19-22) plus seeded random subsamples of validation and training windows per biosample (sizes in 25a's protocol.json).
+# phyloP 30-way and 241-way exist only for the seeded attribution sample drawn in 25a (balanced by label), so Q2 uses those windows for all three tracks.
 # Everything here is trained on that SAME training subsample (so the k-mer baseline is weaker than in notebooks 07-15; only paired differences are interpreted).
 # Sign of phyloP is kept (positive = constraint, negative = faster than neutral). Conservation is NEVER a label: it is a feature (Q1) or an evaluation covariate (Q2).
 # Thresholds ("conserved") are fitted on TRAINING-chromosome windows only, from the pooled non-CpG base distribution, without using labels.
 #
-# Q1 (does constraint add to k-mers?). XGBoost, 3 seeds (0-2), notebook-11 selected configuration per biosample, validation early stopping, cap 2,000 trees:
+# Q1 (does constraint add to k-mers?). XGBoost, 3 seeds (0-2), notebook-11 selected configuration per biosample, validation early stopping, cap 1,500 trees:
 #   A = 6-mer frequencies (4,096)                      B = A + conservation summaries (phyloP 100-way; listed in the code)
 #   C = composition (GC, CpG o/e, repeat fraction)     D = C + the same conservation summaries (does constraint add to composition?)
 #   E = A + alignment NaN fraction + repeat fraction (no phyloP values; control for alignment coverage and repeat content)
@@ -25,7 +26,7 @@
 #  Interpretive guard: a positive gain shows that constraint carries information the k-mer model lacks within these matched sets; it does not show causal function.
 #     The labels (DNase and histone marks) are not independent of repeat content and mappability, so part of any gain may be an alignment or repeat signal (E controls).
 #
-# Q2 (is attribution mass enriched at conserved non-CpG bases?). Saved notebook-07 ShallowCNN and AttnCNN (seeds 0-2), test windows of chr19-22 with a valid
+# Q2 (is attribution mass enriched at conserved non-CpG bases?). Saved notebook-07 ShallowCNN and AttnCNN (seeds 0-2), the attribution sample of test windows (chr19-22) with a valid
 #   fetch. Per-base attribution = |gradient x input| summed over the 4 channels, strand-averaged (reverse-complement attribution mapped back to forward
 #   coordinates), normalised to sum 1 within the window. Conserved non-CpG base := phyloP100 >= T and not in a reference CG dinucleotide, with
 #   T = 90th percentile of the pooled non-CpG phyloP100 distribution over training-subsample windows (label-free). Statistic per window:
@@ -56,8 +57,7 @@ T0 = time.time()
 SMOKE = os.environ.get("IRG_SMOKE") == "1"
 SEEDS = [0] if SMOKE else [0, 1, 2]
 B_BOOT = 20 if SMOKE else 500
-CAP, ES = (30, 5) if SMOKE else (2000, 50)
-NATTR = 300 if SMOKE else 4000  # max windows per label per biosample for attribution
+CAP, ES = (30, 5) if SMOKE else (1500, 50)
 BIOS = ["tcell", "k562", "gm12878"]
 CLASSES = ["PLS", "pELS", "dELS"]
 OUT = Path("/kaggle/working/results")
@@ -235,10 +235,18 @@ def fit(cfg, seed, Xtr, ytr, Xva, yva):
     return clf.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)
 
 
+# Variants C and D have 3 and 13 features; the notebook-11 colsample_bytree of 0.1-0.3 (chosen for 4,096 features) would leave one feature per tree, so they use
+# colsample_bytree = 1.0 (changed after the smoke run showed D below C; the k-mer variants keep the notebook-11 setting, which gives the 10 conservation columns of B
+# only a ~10-30% chance of being offered to each tree: a handicap to B that makes the B-A gain conservative; D-C is not affected).
+SMALL = {"C_comp", "D_comp_cons"}
+GPU_GUARD_S = 1500  # if the first biosample takes longer than this, later biosamples use 2 seeds (GPU budget of this track is 1.5 h)
 VARIANTS = ["A_k6", "B_k6_cons", "C_comp", "D_comp_cons", "E_k6_align_rep", "Bp_k6_cons_noncpg"]
 COMPARE = [("B_k6_cons", "A_k6"), ("D_comp_cons", "C_comp"), ("B_k6_cons", "E_k6_align_rep"), ("Bp_k6_cons_noncpg", "A_k6")]
 FITS, AUC, GAIN, DIFF, DESC = [], [], [], [], []
-for b in BIOS:
+for bi, b in enumerate(BIOS):
+    if bi == 1 and time.time() - T0 > GPU_GUARD_S and len(SEEDS) > 2:
+        SEEDS = SEEDS[:2]
+        print("time guard: using seeds", SEEDS, "for the remaining biosamples", flush=True)
     d = pd.read_parquet(DATA / f"{b}_gc_matched.parquet", columns=["id", "chrom", "start", "end", "split", "classification", "sequence", "gc", "label_binary"])
     d["key"] = d.chrom.map(chrom_name) + ":" + d.start.astype(str) + "-" + d.end.astype(str)
     d = d.merge(W[["key"] + CONS + ["n_noncpg"]], on="key", how="inner", validate="m:1").merge(REP[REP.biosample == b][["id", "rep_frac"]], on="id", how="left", validate="1:1")
@@ -263,7 +271,7 @@ for b in BIOS:
         X = FEATS[v]
         for s in SEEDS:
             t1 = time.time()
-            clf = fit(SEL[b], s, X[tr], y[tr], X[va], y[va])
+            clf = fit({**SEL[b], "colsample_bytree": 1.0} if v in SMALL else SEL[b], s, X[tr], y[tr], X[va], y[va])
             P[(v, s)] = clf.predict_proba(X[te])[:, 1]
             FITS.append({"biosample": b, "variant": v, "seed": s, "auroc_val": float(clf.best_score), "best_iteration": int(clf.best_iteration), "seconds": round(time.time() - t1),
                          "hit_cap": int(clf.best_iteration) >= CAP - 5})
@@ -341,7 +349,9 @@ def thr_track(name):
 
 
 KEYS = pd.read_parquet(find("test_windows_keys.parquet"))
-PB = {t: np.load(find(f"perbase_{t}_test.npy"), mmap_mode="r") for t in ("p100", "p30", "p241")}
+AK = pd.read_parquet(find("attr_windows_keys.parquet"))
+AIDX = {k: i for i, k in enumerate(AK.key)}
+PB = {"p100": np.load(find("perbase_p100_test.npy"), mmap_mode="r"), "p30": np.load(find("perbase_p30_attr.npy"), mmap_mode="r"), "p241": np.load(find("perbase_p241_attr.npy"), mmap_mode="r")}
 THR = {"p100": THR100, "p30": thr_track("windows_p30_trainsub.parquet")[1], "p241": thr_track("windows_p241_trainsub.parquet")[1]}
 print("thresholds (90th percentile of non-CpG values on training-chromosome windows):", THR, flush=True)
 KIDX = {k: i for i, k in enumerate(KEYS.key)}
@@ -394,13 +404,8 @@ for b in BIOS:
     d = pd.read_parquet(DATA / f"{b}_gc_matched.parquet", columns=["chrom", "start", "end", "split", "sequence", "label_binary"])
     d = d[d.split == "test"].copy()
     d["key"] = d.chrom.map(chrom_name) + ":" + d.start.astype(str) + "-" + d.end.astype(str)
-    d = d[d.key.isin(KIDX) & d.key.isin(VALID)]
-    sel = []
-    for lab in (1, 0):
-        g = d[d.label_binary == lab]
-        sel.append(g.sample(min(len(g), NATTR), random_state=0))
-    d = pd.concat(sel).reset_index(drop=True)
-    pos_i = np.array([KIDX[k] for k in d.key])
+    d = d[d.key.isin(set(AK[AK.biosample == b].key)) & d.key.isin(KIDX) & d.key.isin(VALID)].reset_index(drop=True)  # attribution sample drawn in 25a (seeded, balanced by label)
+    idx_of = {"p100": np.array([KIDX[k] for k in d.key]), "p30": np.array([AIDX[k] for k in d.key]), "p241": np.array([AIDX[k] for k in d.key])}
     X = torch.from_numpy(np.stack([ENC[np.frombuffer(s.encode(), dtype=np.uint8)] for s in d.sequence]))
     a_cpg = np.stack([cpg_mask(s) for s in d.sequence])
     ATT = {}
@@ -413,7 +418,7 @@ for b in BIOS:
         ATT[name] = acc / len(SEEDS)
     print(f"[{time.time()-T0:.0f}s] {b}: attribution computed for {len(d)} windows", flush=True)
     for track in ("p100", "p30", "p241"):
-        V = np.stack([np.asarray(PB[track][i], dtype=np.float32) for i in pos_i])
+        V = np.stack([np.asarray(PB[track][i], dtype=np.float32) for i in idx_of[track]])
         ok = ~np.isnan(V)
         for mname, mk in {"conserved_noncpg": (V >= THR[track]) & ~a_cpg & ok, "conserved_cpg": (V >= THR[track]) & a_cpg & ok}.items():
             for lab, lname in ((1, "positives"), (0, "negatives")):
@@ -435,6 +440,6 @@ Q2_VERDICT = "H1q2" if ok_b >= 2 else "H0q2"
 print("Q2 verdict:", Q2_VERDICT, f"({ok_b}/3 biosamples with both CNNs R>1 and CI excluding 1)", flush=True)
 
 json.dump({"q1_verdict": Q1_VERDICT, "q2_verdict": Q2_VERDICT, "thresholds_p90_noncpg_train": THR, "cons_features": CONS, "variants": VARIANTS, "seeds": SEEDS, "cap": CAP, "early_stopping": ES,
-           "configs": SEL, "bootstrap": B_BOOT, "n_attr_per_label_per_biosample": NATTR, "smoke": SMOKE, "xgboost": xgb.__version__, "torch": torch.__version__, "runtime_s": round(time.time() - T0)},
+           "configs": SEL, "bootstrap": B_BOOT, "smoke": SMOKE, "xgboost": xgb.__version__, "torch": torch.__version__, "runtime_s": round(time.time() - T0)},
           open(OUT / "protocol.json", "w"), indent=1)
 print("done", round(time.time() - T0), "s")

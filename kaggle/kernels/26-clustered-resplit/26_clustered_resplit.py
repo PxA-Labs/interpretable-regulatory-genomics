@@ -24,6 +24,8 @@
 #  (i) largest component <= 10% of windows in every biosample and (ii) precision against alignment >= 0.5 (else 0.50, flagged). Alignment tools: BLAST+ blastn (primary,
 #  apt-get inside Kaggle), minimap2 via mappy (secondary; it drops highly repetitive minimizers and so under-reports repeat-family homology) and Biopython Smith-Waterman on a
 #  stratified pair sample. "Supported" = local alignment >= 100 bp at >= 70% identity. H2 and H1/H0 below are unchanged.
+# BUDGET AMENDMENT (after timing the 26 smoke run on the full tables, before the full run; the tables hold 85k-129k windows, not the ~50k assumed): XGBoost cap 1,000 trees
+#  (patience 50) and CNNs at most 20 epochs (patience 5) instead of 1,500 and 30; AttnCNN 1 seed, ShallowCNN and XGBoost 3 seeds, as designed. Same settings in both splits.
 #
 # PRECOMMITTED READING (written before any run)
 #  H1 (the chromosome split was materially optimistic): for BOTH XGBoost-6mer and ShallowCNN the gap is > 0.01 with the 95% interval lower bound > 0 in at least 2 of 3 biosamples.
@@ -59,8 +61,8 @@ SMOKE = os.environ.get("IRG_SMOKE") == "1"
 SEEDS = [0] if SMOKE else [0, 1, 2]
 ATTN_SEEDS = [0] if (SMOKE or os.environ.get("IRG_ATTN", "1") == "1") else []
 B_BOOT = 20 if SMOKE else 500
-XCAP, XES = (30, 5) if SMOKE else (1500, 50)
-MAX_EPOCHS, PATIENCE, BS, LR = (1, 1, 256, 1e-3) if SMOKE else (30, 5, 256, 1e-3)
+XCAP, XES = (30, 5) if SMOKE else (1000, 50)
+MAX_EPOCHS, PATIENCE, BS, LR = (1, 1, 256, 1e-3) if SMOKE else (20, 5, 256, 1e-3)
 BIOS = ["tcell", "k562", "gm12878"]
 SCHEMES = ["chromosome", "cluster"]
 OUT = Path("/kaggle/working/results")
@@ -261,8 +263,7 @@ for b in BIOS:
     d = d.merge(base[["id", "sequence", "gc"]], on="id", how="left", validate="1:1")
     d = d.merge(REP[REP.biosample == b][["id", "rep_frac"]], on="id", how="left", validate="1:1")
     assert d.sequence.notna().all()
-    if SMOKE:
-        d = d.sample(min(len(d), 6000), random_state=0).reset_index(drop=True)
+    # smoke mode keeps the full tables (1 epoch / 30 trees / 1 seed) so that it measures the real per-epoch cost
     tau = float(d.primary_tau.iloc[0])
     ccol = f"cluster_tau{tau:g}" if f"cluster_tau{tau:g}" in d.columns else f"cluster_tau{tau}"
     seqs = d.sequence.tolist()
@@ -326,12 +327,15 @@ for b in BIOS:
         dec = np.digitize(gte, np.quantile(gte, np.linspace(0, 1, 11)[1:-1]))
         for f in FAMS:
             p = ens[f]
-            CALIB.append({"biosample": b, "scheme": scheme, "family": f, "gc_decile": "all", "n": len(yt), "mean_pred": float(p.mean()), "pos_rate": float(yt.mean()), "ece": ece(yt, p),
-                          "brier": float(np.mean((p - yt) ** 2))})
-            for q in range(10):
-                s_ = dec == q
-                CALIB.append({"biosample": b, "scheme": scheme, "family": f, "gc_decile": q + 1, "gc_lo": float(gte[s_].min()), "gc_hi": float(gte[s_].max()), "n": int(s_.sum()),
-                              "mean_pred": float(p[s_].mean()), "pos_rate": float(yt[s_].mean()), "ece": ece(yt[s_], p[s_]), "brier": float(np.mean((p[s_] - yt[s_]) ** 2))})
+            for sname, sset in (("full", np.ones(len(yt), dtype=bool)), ("gc_cpg_matched", mk)):
+                CALIB.append({"biosample": b, "scheme": scheme, "family": f, "set": sname, "gc_decile": "all", "n": int(sset.sum()), "mean_pred": float(p[sset].mean()),
+                              "pos_rate": float(yt[sset].mean()), "ece": ece(yt[sset], p[sset]), "brier": float(np.mean((p[sset] - yt[sset]) ** 2))})
+                for q in range(10):
+                    s_ = (dec == q) & sset
+                    if s_.sum() < 20:
+                        continue
+                    CALIB.append({"biosample": b, "scheme": scheme, "family": f, "set": sname, "gc_decile": q + 1, "gc_lo": float(gte[s_].min()), "gc_hi": float(gte[s_].max()), "n": int(s_.sum()),
+                                  "mean_pred": float(p[s_].mean()), "pos_rate": float(yt[s_].mean()), "ece": ece(yt[s_], p[s_]), "brier": float(np.mean((p[s_] - yt[s_]) ** 2))})
         # dose-response (chromosome split): AUROC by max Jaccard to any train window
         if scheme == "chromosome":
             mj = d["maxJ_to_train_chr"].values[te]

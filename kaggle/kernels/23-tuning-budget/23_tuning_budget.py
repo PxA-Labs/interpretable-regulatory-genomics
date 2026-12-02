@@ -147,8 +147,8 @@ SETS = {"full": np.ones(te.sum(), dtype=bool), "gc_cpg_matched": MK}
 print(f"train {tr.sum()} val {va.sum()} test {te.sum()} matched {MK.sum()}; seq length {XI.shape[1]}", flush=True)
 KM = kmer_features(XI, 6)
 dtr = xgb.QuantileDMatrix(KM[tr], Y[tr], max_bin=128)
-dva = xgb.QuantileDMatrix(KM[va], Y[va], ref=dtr)
-dte = xgb.QuantileDMatrix(KM[te], ref=dtr)
+dva = xgb.QuantileDMatrix(KM[va], Y[va], ref=dtr, max_bin=128)
+dte = xgb.QuantileDMatrix(KM[te], ref=dtr, max_bin=128)
 del KM
 Xtr_t = torch.from_numpy(XI[tr]).to(DEV)
 Xva_t = torch.from_numpy(XI[va]).to(DEV)

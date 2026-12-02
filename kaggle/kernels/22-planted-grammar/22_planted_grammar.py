@@ -12,8 +12,11 @@
 #  * Negative arms, each built on the SAME background as its positive (paired; fresh random position):
 #      spacing     : same A and B, same strand, gap drawn uniformly from [0,120] with |gap-g| >= 2 (same motif content; only spacing differs),
 #      orientation : same A, B replaced by its reverse complement at gap g (grammar = orientation; k-mer content of the insert differs, caveat),
+#      order       : same A and B, same strand, same gap g, order swapped (B then A): identical insert content, so only order/arrangement differs.
+#                    ADDED AFTER THE SMOKE RUN (v1) and before the full run: smoke showed the orientation arm is trivially solved by k-mer presence
+#                    (XGBoost 1.000 because reverse-complement B has different k-mers), so it cannot test grammar; the order arm can. No rule depends on it.
 #      presence    : motifs absent (control: all models must reach ~1, otherwise the models/pipeline are broken).
-#  * Grid: spacing arm g in {0,2,4,6,8,12,16,24,32,64,100} x n_train pairs in {500, 3000}; orientation arm g in {0,6,12,32,100} (n=3000);
+#  * Grid: spacing arm g in {0,2,4,6,8,12,16,24,32,64,100} x n_train pairs in {500, 3000}; orientation and order arms g in {0,6,12,32,100} (n=3000);
 #    presence arm (n=3000). Val 1000 pairs, test 2000 pairs per cell, backgrounds from the matching split (train/val/test chromosomes).
 #  * Models (fixed hyper-parameters, no search; unequal tuning is a stated limitation): ShallowCNN (nb07 architecture; one conv layer, global max pool),
 #    AttnCNN (nb07), DilatedCNN (new: 7 residual dilated conv blocks, dilations 1..64), XGBoost on 6-mer frequencies ("xgb_k6"),
@@ -125,11 +128,14 @@ def plant(bg, arm, g, rng):
                 if abs(g2 - g) >= 2:
                     break
             Bn = B_
+        elif arm == "order":  # same motifs, same strand, same gap, order swapped: B then A (identical k-mer content of the insert)
+            g2, Bn = g, B_
         else:
             g2, Bn = g, Brc_
         p2 = int(rng.integers(0, L - (16 + g2) + 1))
-        neg[i, p2 : p2 + 8] = A_
-        neg[i, p2 + 8 + g2 : p2 + 16 + g2] = Bn
+        first, second = (B_, A_) if arm == "order" else (A_, Bn)
+        neg[i, p2 : p2 + 8] = first
+        neg[i, p2 + 8 + g2 : p2 + 16 + g2] = second
     return np.concatenate([pos, neg]).astype(np.uint8), np.r_[np.ones(N), np.zeros(N)].astype(int)
 
 
@@ -153,6 +159,8 @@ for r in _X[:40]:
 assert set(_gaps) == {12}, _gaps
 _Xo, _ = plant(_bg, "orientation", 12, _r)
 assert (count_motif(_Xo[40:], Brc_) == 1).all() and (count_motif(_Xo[40:], B_) == 0).all()
+_Xd, _ = plant(_bg, "order", 12, _r)
+assert (count_motif(_Xd, A_) == 1).all() and (count_motif(_Xd, B_) == 1).all()
 _Xp, _ = plant(_bg, "presence", 12, _r)
 assert (count_motif(_Xp[40:], A_) == 0).all()
 print("planting tests passed")
@@ -308,7 +316,7 @@ def fit_xgb(seed, Ftr, ytr, Fva, yva):
 # %%
 SP_G = [0, 2, 4, 6, 8, 12, 16, 24, 32, 64, 100]
 OR_G = [0, 6, 12, 32, 100]
-CELLS = [("spacing", g, NTR_BIG) for g in SP_G] + [("presence", 0, NTR_BIG)] + [("orientation", g, NTR_BIG) for g in OR_G] + [("spacing", g, NTR_SMALL) for g in SP_G]
+CELLS = [("spacing", g, NTR_BIG) for g in SP_G] + [("presence", 0, NTR_BIG)] + [("orientation", g, NTR_BIG) for g in OR_G] + [("order", g, NTR_BIG) for g in OR_G] + [("spacing", g, NTR_SMALL) for g in SP_G]
 if SMOKE:
     CELLS = [("spacing", 12, NTR_BIG), ("presence", 0, NTR_BIG), ("orientation", 12, NTR_BIG)]
 ROWS, MAP, SKIPPED, TIMES = [], [], [], []

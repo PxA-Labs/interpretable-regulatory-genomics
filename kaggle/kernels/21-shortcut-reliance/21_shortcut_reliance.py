@@ -124,8 +124,24 @@ try:
     except ImportError:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pyBigWig"], check=True)
         import pyBigWig
-    bw = pyBigWig.open(MAP_URL)
-    assert bw is not None, "could not open the bigWig"
+    try:
+        bw = pyBigWig.open(MAP_URL)  # remote range requests (needs a libcurl build of pyBigWig)
+        assert bw is not None
+        MAP_MODE = "remote range requests"
+    except Exception as ex_remote:
+        print("remote open failed:", ex_remote, "- downloading the file inside the kernel to /tmp (not to the output folder)", flush=True)
+        import requests
+
+        with requests.get(MAP_URL, stream=True, timeout=120) as r:
+            r.raise_for_status()
+            with open("/tmp/k24.bw", "wb") as fh:
+                for chunk in r.iter_content(1 << 22):
+                    fh.write(chunk)
+        print("downloaded", os.path.getsize("/tmp/k24.bw"), "bytes", flush=True)
+        bw = pyBigWig.open("/tmp/k24.bw")
+        assert bw is not None, "could not open the bigWig"
+        MAP_MODE = "downloaded to /tmp inside the kernel"
+    print("mappability mode:", MAP_MODE)
     chroms = bw.chroms()
     rows = []
     for b in BIOS:
@@ -315,7 +331,7 @@ for nm, d in (("rank_stability_by_spec", R1), ("rank_stability_primary", R1P), (
 fm = FAM.set_index(["biosample", "set", "family"])
 V1_detail = {b: {s: float(fm.loc[(b, s, REF), "resid_comp3_auroc"]) for s in ("full", "gccpg_8", "gccpgrep_8")} for b in BIOS}
 V1 = all(v["full"] > v["gccpg_8"] > v["gccpgrep_8"] for v in V1_detail.values())
-prim_sparse = bool(SETS[SETS["set"].isin([PRIMARY, CTRL_PRIMARY])].sparse.any())
+prim_sparse = bool(SETS[SETS["set"].isin([PRIMARY, CTRL_PRIMARY])]["sparse"].any())
 R1_pass = bool((R1P[R1P.ranked_by == "auroc_matched"].tau >= 0.7).all())
 R2_pass = bool((R2P.spearman >= 0.7).all())
 verdict = {"V1_pass": bool(V1), "V1_detail": V1_detail, "R1_pass": R1_pass, "R1_taus_matched_auroc": R1P[R1P.ranked_by == "auroc_matched"].set_index("pair").tau.to_dict(),
@@ -342,7 +358,7 @@ for ax, b in zip(axes, BIOS):
         g = d[(d.family == f) & d["set"].isin(["full"] + list(SPECS))].sort_values("resid_comp3_auroc")
         ax.plot(g.resid_comp3_auroc, g.auroc_matched, "-", color=colors[f], lw=1, alpha=0.6)
         for _, r in g.iterrows():
-            ax.plot(r.resid_comp3_auroc, r.auroc_matched, "x" if r["set"] == "full" else ("^" if r.sparse else "o"), color=colors[f], ms=5)
+            ax.plot(r.resid_comp3_auroc, r.auroc_matched, "x" if r["set"] == "full" else ("^" if r["sparse"] else "o"), color=colors[f], ms=5)
         ax.plot([], [], "o-", color=colors[f], label=f)
     ax.axvline(0.5, color="grey", ls=":")
     ax.set_title(b)
@@ -355,5 +371,5 @@ fig.savefig(OUT / "strictness_curve.png", dpi=110)
 
 print(FAM[FAM["set"] == PRIMARY][["biosample", "family", "auroc_random", "auroc_matched", "srs", "ci_lo", "ci_hi", "n_pairs"]].round(4).to_string())
 json.dump({"smoke": SMOKE, "bootstrap_B": B_BOOT, "matching_seeds": MATCH_SEEDS, "min_pairs": MIN_PAIRS, "mappability_source": MAP_URL if MAP_OK else None,
-           "mappability_note": MAP_NOTE, "accelerator": "none (CPU)", "runtime_s": round(time.time() - T0)}, open(OUT / "protocol.json", "w"), indent=1)
+           "mappability_note": MAP_NOTE, "mappability_mode": globals().get("MAP_MODE"), "accelerator": "none (CPU)", "runtime_s": round(time.time() - T0)}, open(OUT / "protocol.json", "w"), indent=1)
 print("done", round(time.time() - T0), "s")

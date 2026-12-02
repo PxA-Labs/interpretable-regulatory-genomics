@@ -156,9 +156,11 @@ def match_q(key, C, nwin):
 # ## Load kernel-20 output, build families
 
 # %%
-NPZ = np.load(find("filter_pfm_counts.npz"))
+_z = np.load(find("filter_pfm_counts.npz"))
+NPZ = {k: _z[k] for k in _z.files}  # plain dict: the lazy NpzFile handle cannot be pickled for joblib workers
+_z.close()
 META = json.load(open(find("models_meta.json")))
-print(len(META), "models;", len(NPZ.files), "arrays")
+print(len(META), "models;", len(NPZ), "arrays")
 if SMOKE:
     META = META[:2]
 

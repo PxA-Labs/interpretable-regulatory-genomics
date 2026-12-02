@@ -1,0 +1,26 @@
+{
+ "k_shuffles": 3,
+ "min_windows": 30,
+ "pseudocount": 1.0,
+ "width_edges": [
+  0,
+  8,
+  10,
+  12,
+  15,
+  20,
+  1000
+ ],
+ "family_threshold": 0.8,
+ "levels": [
+  0.01,
+  0.05,
+  0.1,
+  0.2
+ ],
+ "n_motifs": 200,
+ "n_models": 2,
+ "smoke": true,
+ "verdict": "CNN did not learn (mean val AUROC 0.536 < 0.60); rule not evaluable",
+ "runtime_s": 4
+}

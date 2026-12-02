@@ -1,0 +1,2 @@
+condition,rate,strength,n_pairs,mean_val_auroc,recovery_family_q0.01,recovery_exact_q0.01,recovery_family_q0.05,recovery_exact_q0.05,recovery_family_q0.1,recovery_exact_q0.1,recovery_family_q0.2,recovery_exact_q0.2
+r20_s1.0,0.2,1.0,10,0.535688888888889,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,152 @@
+{
+ "smoke": false,
+ "primary_scope": "oof_all_chroms",
+ "primary": {
+  "scope": "oof_all_chroms",
+  "a_cells": [
+   {
+    "biosample": "tcell",
+    "dauprc_vs_comp3": -0.01990909567611676,
+    "chrom_ci": [
+     -0.07064708605311518,
+     0.06030860715299755
+    ],
+    "xgb_auprc": 0.553541907222316,
+    "comp3_auprc": 0.5734510028984328,
+    "base_rate": 0.5,
+    "n_pos": 229,
+    "n_chrom": 23,
+    "passes": false
+   },
+   {
+    "biosample": "k562",
+    "dauprc_vs_comp3": -0.07908316976671692,
+    "chrom_ci": [
+     -0.12548736107799485,
+     -0.03095624018054409
+    ],
+    "xgb_auprc": 0.5416322110019991,
+    "comp3_auprc": 0.620715380768716,
+    "base_rate": 0.5,
+    "n_pos": 267,
+    "n_chrom": 23,
+    "passes": false
+   },
+   {
+    "biosample": "gm12878",
+    "dauprc_vs_comp3": -0.02895764978438442,
+    "chrom_ci": [
+     -0.08163043550353875,
+     0.034581833422733
+    ],
+    "xgb_auprc": 0.5919043239710744,
+    "comp3_auprc": 0.6208619737554588,
+    "base_rate": 0.5,
+    "n_pos": 267,
+    "n_chrom": 23,
+    "passes": false
+   }
+  ],
+  "b_cells": {
+   "K562_T": 0.7202588364069007,
+   "GM_T": 0.6021327236555426,
+   "K562_GM": 0.7240486871487096
+  },
+  "a_n_pass": 0,
+  "a_n_evaluable": 3,
+  "a_verdict": "falsified",
+  "b_diffs": {
+   "K562_T_minus_GM_T": {
+    "diff": 0.11812611275135809,
+    "chrom_ci": [
+     0.09906640640344073,
+     0.137408309040559
+    ],
+    "passes": true
+   },
+   "K562_GM_minus_GM_T": {
+    "diff": 0.12191596349316702,
+    "chrom_ci": [
+     0.10090925237619228,
+     0.1431097231009507
+    ],
+    "passes": true
+   }
+  },
+  "b_verdict": "supported"
+ },
+ "sensitivity_chr19_22": {
+  "scope": "chr19_22",
+  "a_cells": [
+   {
+    "biosample": "tcell",
+    "dauprc_vs_comp3": -0.08992049700820687,
+    "chrom_ci": [
+     -0.16316164951177173,
+     0.1706866294645054
+    ],
+    "xgb_auprc": 0.4899924297118156,
+    "comp3_auprc": 0.5799129267200225,
+    "base_rate": 0.5,
+    "n_pos": 40,
+    "n_chrom": 4,
+    "passes": false
+   },
+   {
+    "biosample": "k562",
+    "dauprc_vs_comp3": -0.09058236009048504,
+    "chrom_ci": [
+     -0.12590469038837737,
+     -0.04040265285850764
+    ],
+    "xgb_auprc": 0.5813935622111905,
+    "comp3_auprc": 0.6719759223016756,
+    "base_rate": 0.5,
+    "n_pos": 45,
+    "n_chrom": 4,
+    "passes": false
+   },
+   {
+    "biosample": "gm12878",
+    "dauprc_vs_comp3": 0.005809852638539503,
+    "chrom_ci": [
+     -0.027498138572007447,
+     0.025574683086665773
+    ],
+    "xgb_auprc": 0.6491818263102738,
+    "comp3_auprc": 0.6433719736717343,
+    "base_rate": 0.5,
+    "n_pos": 45,
+    "n_chrom": 4,
+    "passes": false
+   }
+  ],
+  "b_cells": {
+   "K562_T": 0.7410737974676399,
+   "GM_T": 0.601081529696394,
+   "K562_GM": 0.724906182965876
+  },
+  "a_n_pass": 0,
+  "a_n_evaluable": 3,
+  "a_verdict": "falsified",
+  "b_diffs": {
+   "K562_T_minus_GM_T": {
+    "diff": 0.13999226777124596,
+    "chrom_ci": [
+     0.04429450828987247,
+     0.17132781465976787
+    ],
+    "passes": true
+   },
+   "K562_GM_minus_GM_T": {
+    "diff": 0.123824653269482,
+    "chrom_ci": [
+     0.08769422405645869,
+     0.15818552289336985
+    ],
+    "passes": true
+   }
+  },
+  "b_verdict": "supported"
+ }
+}

@@ -1,0 +1,97 @@
+[{"stream_name":"stderr","time":7.452039974,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.452098901,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.511244034,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.511277833,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.511284075,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.511288538,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.234857801,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.234895568,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.234901779,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.234906099,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.689302705,"data":"smoke False xgboost 3.4.1\n"}
+,{"stream_name":"stdout","time":17.342931676,"data":"CRISPR pairs 10356 hits 471\n"}
+,{"stream_name":"stdout","time":17.35608485,"data":"held-out pairs 2517 hits 62 elements 487\n"}
+,{"stream_name":"stdout","time":19.567434126,"data":"STARR rows 87667\n"}
+,{"stream_name":"stdout","time":19.582943911,"data":"activity semantics check {'rows_heldout': 10246, 'spearman_firstcol_vs_log2_out_over_in': 0.9130788633064935, 'median_firstcol': 0.4845, 'median_input_col': 0.5145, 'median_output_col': 0.088}\n"}
+,{"stream_name":"stdout","time":24.361555853,"data":"cCRE head\n"}
+,{"stream_name":"stdout","time":24.361595145,"data":"      0       1       2             3   4  5       6       7            8               9                             10\n"}
+,{"stream_name":"stdout","time":24.361601654,"data":"0  chr1  181251  181601  EH38E1310153   0  .  181251  181601    6,218,147      DNase-only  All-data/Full-classification\n"}
+,{"stream_name":"stdout","time":24.361605993,"data":"1  chr1  190865  191071  EH38E1310154   0  .  190865  191071  225,225,225       Low-DNase  All-data/Full-classification\n"}
+,{"stream_name":"stdout","time":24.36161035,"data":"2  chr1  778562  778912  EH38E1310158   0  .  778562  778912      255,0,0  PLS,CTCF-bound  All-data/Full-classification \n"}
+,{"stream_name":"stdout","time":24.361614645,"data":"ncol 11 rows 926535\n"}
+,{"stream_name":"stdout","time":25.856170179,"data":"cCRE K562 class counts {'Low-DNase': 830150, 'pELS': 30575, 'dELS': 19532, 'PLS': 17868, 'CTCF-only': 13353, 'DNase-only': 8235, 'DNase-H3K4me3': 6822}\n"}
+,{"stream_name":"stdout","time":26.365388717,"data":"{'ccre': 67975, 'ccre_any': 96385}\n"}
+,{"stream_name":"stdout","time":27.949857736,"data":"chr19 58617616\n"}
+,{"stream_name":"stdout","time":29.060369954,"data":"chr20 64444167\n"}
+,{"stream_name":"stdout","time":29.869223771,"data":"chr21 46709983\n"}
+,{"stream_name":"stdout","time":30.736600189,"data":"chr22 50818468\n"}
+,{"stream_name":"stdout","time":30.786596747,"data":"windows {'starr': 10243, 'crispr': 487} crispr windows in cCRE 258\n"}
+,{"stream_name":"stdout","time":127.718728853,"data":"[111s] seed 0 scored\n"}
+,{"stream_name":"stdout","time":235.819331557,"data":"[219s] seed 1 scored\n"}
+,{"stream_name":"stdout","time":359.662280125,"data":"[343s] seed 2 scored\n"}
+,{"stream_name":"stdout","time":359.673952661,"data":"       score_xgb_wide  score_shallow_cnn  score_attn_cnn\n"}
+,{"stream_name":"stdout","time":359.673985041,"data":"count       10730.000          10730.000       10730.000\n"}
+,{"stream_name":"stdout","time":359.673989212,"data":"mean            0.487              0.510           0.486\n"}
+,{"stream_name":"stdout","time":359.673992498,"data":"std             0.315              0.289           0.291\n"}
+,{"stream_name":"stdout","time":359.673995739,"data":"min             0.000              0.004           0.001\n"}
+,{"stream_name":"stdout","time":359.673998859,"data":"25%             0.194              0.257           0.232\n"}
+,{"stream_name":"stdout","time":359.674001796,"data":"50%             0.470              0.501           0.451\n"}
+,{"stream_name":"stdout","time":359.674004739,"data":"75%             0.783              0.769           0.745\n"}
+,{"stream_name":"stdout","time":359.674008925,"data":"max             0.999              0.998           0.995\n"}
+,{"stream_name":"stdout","time":457.26910496,"data":"dnase missing 0 median 0.22948638981390965\n"}
+,{"stream_name":"stdout","time":518.32581624,"data":"[502s] A done for act\n"}
+,{"stream_name":"stdout","time":578.726770536,"data":"[562s] A done for act_ratio\n"}
+,{"stream_name":"stdout","time":578.735650053,"data":"     activity    predictor  gain  estimate   ci_lo   ci_hi      n  H1_pass\n"}
+,{"stream_name":"stdout","time":578.735683525,"data":"0         act     xgb_wide   G_C    0.2893  0.2635  0.3141  10243    False\n"}
+,{"stream_name":"stdout","time":578.735689497,"data":"1         act     xgb_wide  G_CD    0.1351  0.1149  0.1568  10243     True\n"}
+,{"stream_name":"stdout","time":578.735694742,"data":"2         act  shallow_cnn   G_C    0.2782  0.2519  0.3034  10243    False\n"}
+,{"stream_name":"stdout","time":578.735699821,"data":"3         act  shallow_cnn  G_CD    0.1155  0.0942  0.1388  10243     True\n"}
+,{"stream_name":"stdout","time":578.735705269,"data":"4         act     attn_cnn   G_C    0.2202  0.1889  0.2519  10243    False\n"}
+,{"stream_name":"stdout","time":578.735710145,"data":"5         act     attn_cnn  G_CD    0.0464  0.0255  0.0697  10243    False\n"}
+,{"stream_name":"stdout","time":578.735715372,"data":"6         act   dnase_only   G_C    0.3934  0.3505  0.4365  10243    False\n"}
+,{"stream_name":"stdout","time":578.735720294,"data":"7   act_ratio     xgb_wide   G_C    0.2737  0.2457  0.2989  10243    False\n"}
+,{"stream_name":"stdout","time":578.735725169,"data":"8   act_ratio     xgb_wide  G_CD    0.1316  0.1108  0.1527  10243     True\n"}
+,{"stream_name":"stdout","time":578.735729863,"data":"9   act_ratio  shallow_cnn   G_C    0.2592  0.2307  0.2840  10243    False\n"}
+,{"stream_name":"stdout","time":578.735734713,"data":"10  act_ratio  shallow_cnn  G_CD    0.1084  0.0863  0.1314  10243     True\n"}
+,{"stream_name":"stdout","time":578.735739436,"data":"11  act_ratio     attn_cnn   G_C    0.2048  0.1727  0.2350  10243    False\n"}
+,{"stream_name":"stdout","time":578.735744142,"data":"12  act_ratio     attn_cnn  G_CD    0.0447  0.0225  0.0697  10243    False\n"}
+,{"stream_name":"stdout","time":578.735748947,"data":"13  act_ratio   dnase_only   G_C    0.3623  0.3213  0.4049  10243    False\n"}
+,{"stream_name":"stdout","time":578.758672114,"data":"raw Spearman with activity {'xgb_wide': 0.27126364824757426, 'shallow_cnn': 0.24876177262499913, 'attn_cnn': 0.22376683392104027, 'dnase': 0.3096676553078857, 'gc': -0.2894113578839369, 'cpg_oe': -0.04806906917760916}\n"}
+,{"stream_name":"stdout","time":578.816123143,"data":"B [primary_PLS_pELS_dELS] pairs 1292 hits 52 elements 258 prevalence 0.0402\n"}
+,{"stream_name":"stdout","time":589.157613259,"data":"             predictor   auprc   ci_lo   ci_hi  prevalence  n_pairs  n_pos\n"}
+,{"stream_name":"stdout","time":589.157655881,"data":"0             xgb_wide  0.0360  0.0261  0.0559      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.157661054,"data":"1          shallow_cnn  0.0363  0.0265  0.0513      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.157664918,"data":"2             attn_cnn  0.0326  0.0246  0.0447      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.15766862,"data":"3  neg_distance_to_TSS  0.5081  0.3734  0.6527      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.157672211,"data":"4              DHS_RPM  0.0547  0.0379  0.1020      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.157676293,"data":"5  dnase_window_bigwig  0.0576  0.0388  0.1066      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.157679959,"data":"6                   gc  0.0432  0.0305  0.0642      0.0402     1292     52\n"}
+,{"stream_name":"stdout","time":589.157684483,"data":"7               cpg_oe  0.0348  0.0247  0.0540      0.0402     1292     52 \n"}
+,{"stream_name":"stdout","time":589.15768832,"data":"         family  auprc_minus_best_baseline   ci_lo   ci_hi  H1_pass\n"}
+,{"stream_name":"stdout","time":589.157692011,"data":"0     xgb_wide                    -0.4721 -0.6179 -0.3381    False\n"}
+,{"stream_name":"stdout","time":589.157696067,"data":"1  shallow_cnn                    -0.4718 -0.6167 -0.3390    False\n"}
+,{"stream_name":"stdout","time":589.157700196,"data":"2     attn_cnn                    -0.4756 -0.6226 -0.3435    False\n"}
+,{"stream_name":"stdout","time":589.164159526,"data":"B [sensitivity_nonLowDNase] pairs 2132 hits 57 elements 399 prevalence 0.0267\n"}
+,{"stream_name":"stdout","time":600.622802476,"data":"             predictor   auprc   ci_lo   ci_hi  prevalence  n_pairs  n_pos\n"}
+,{"stream_name":"stdout","time":600.622839603,"data":"0             xgb_wide  0.0297  0.0204  0.0491      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622845663,"data":"1          shallow_cnn  0.0298  0.0205  0.0441      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622849739,"data":"2             attn_cnn  0.0255  0.0182  0.0361      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622853889,"data":"3  neg_distance_to_TSS  0.4335  0.3063  0.5717      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622857746,"data":"4              DHS_RPM  0.0521  0.0343  0.1022      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622861472,"data":"5  dnase_window_bigwig  0.0549  0.0353  0.1053      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622865722,"data":"6                   gc  0.0338  0.0214  0.0538      0.0267     2132     57\n"}
+,{"stream_name":"stdout","time":600.622869479,"data":"7               cpg_oe  0.0272  0.0177  0.0457      0.0267     2132     57 \n"}
+,{"stream_name":"stdout","time":600.622873405,"data":"         family  auprc_minus_best_baseline   ci_lo   ci_hi  H1_pass\n"}
+,{"stream_name":"stdout","time":600.622876996,"data":"0     xgb_wide                    -0.4038 -0.5430 -0.2781    False\n"}
+,{"stream_name":"stdout","time":600.622880592,"data":"1  shallow_cnn                    -0.4037 -0.5412 -0.2785    False\n"}
+,{"stream_name":"stdout","time":600.622884494,"data":"2     attn_cnn                    -0.4080 -0.5457 -0.2816    False\n"}
+,{"stream_name":"stdout","time":600.624811744,"data":"done in 584s\n"}
+,{"stream_name":"stderr","time":604.809732799,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":604.809771575,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":604.993043833,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":604.993072569,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":605.871637287,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":605.974826693,"data":"[NbConvertApp] Writing 38596 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":609.17143032,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":609.917833542,"data":"[NbConvertApp] Writing 404795 bytes to __results__.html\n"}
+]

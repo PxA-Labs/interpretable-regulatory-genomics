@@ -1,0 +1,18 @@
+run_id: 20261203_irg-29-learning-curves
+kernel: purvanshj009/irg-29-learning-curves
+kernel_version: 2
+notebook: kaggle/kernels/29-learning-curves/29_learning_curves.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset, kernel_output:purvanshj009/irg-11-xgb-wide (protocol.json only, for the selected GM12878 configuration)]
+biosample: gm12878
+training_fractions: [0.01, 0.03, 0.1, 0.3, 1.0] (class-stratified, nested per seed; 918 / 2,752 / 9,172 / 27,515 / 91,717 windows)
+models: ShallowCNN 8/32/128/256 filters, AttnCNN 128 filters, XGBoost on 6-mer frequencies
+seeds: [0, 1, 2]
+cnn_protocol: lr 0.003 fixed, batch 256, AdamW wd 1e-2, ReduceLROnPlateau on val AUROC, patience 8 pseudo-epochs, cap 60, at least 25 steps per pseudo-epoch
+xgb_protocol: C0 (notebook-11 GM12878 config) vs Csmall chosen on validation AUROC with seed 0 per size; C0 won at every size; cap 6000, patience 100
+accelerator: GPU (Tesla T4 per kernel metadata; torch cuda, XGBoost device=cuda)
+runtime_s: 7255
+smoke_runtime_s: 817 (kernel version 1, run 20261203_irg-29-learning-curves-smoke)
+gpu_hours: 2.24 (7,255 s + 817 s script wall-clock; Kaggle start-up and notebook conversion add a few minutes not included)
+budget_stop: none (all 3 seeds completed)
+results: docs/results/learning_curves.md
+note: version 1 was a smoke/timing run and is not a result. Hypotheses and the decision rule are in the notebook header, written before any run; only the seed count (5 to 3) and the budget guard value were changed after the smoke run, and that is documented in the header.

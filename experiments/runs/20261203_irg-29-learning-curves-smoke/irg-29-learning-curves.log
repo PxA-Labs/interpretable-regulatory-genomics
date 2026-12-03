@@ -1,0 +1,55 @@
+[{"stream_name":"stderr","time":6.164371519,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.164417859,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.002938632,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.002979088,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.002984721,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.002988719,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.581037159,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.581066268,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.58107133,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.581075707,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.50283219,"data":"device cuda smoke True torch 2.11.0+cu130 xgboost 3.4.1\n"}
+,{"stream_name":"stdout","time":17.715176209,"data":"xgb configs {'C0': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 1.0, 'colsample_bytree': 0.3, 'min_child_weight': 1, 'reg_lambda': 20.0}, 'Csmall': {'max_depth': 4, 'learning_rate': 0.05, 'subsample': 0.8, 'colsample_bytree': 0.3, 'min_child_weight': 5, 'reg_lambda': 50.0}}\n"}
+,{"stream_name":"stdout","time":19.200013756,"data":"[2s] gm12878: train 91717 (pos 45861) val 20528 test 16600\n"}
+,{"stream_name":"stdout","time":20.668782379,"data":"test sets: {'full': 16600, 'gc_cpg_matched': 11274}\n"}
+,{"stream_name":"stdout","time":36.998798713,"data":"[20s] 6-mer features (128845, 4096)\n"}
+,{"stream_name":"stdout","time":44.261660229,"data":"[27s] seed0 f=0.01 xgb C0: val 0.7345 matched 0.6079 full 0.7322 (5s)\n"}
+,{"stream_name":"stdout","time":54.790462836,"data":"[38s] seed0 f=0.01 shallow_cnn-8: val 0.6415 matched 0.5447 full 0.6515 (10 pe, 250 steps, 11s)\n"}
+,{"stream_name":"stdout","time":90.581401511,"data":"[74s] seed0 f=0.01 shallow_cnn-256: val 0.7662 matched 0.6281 full 0.7671 (25 pe, 625 steps, 36s)\n"}
+,{"stream_name":"stdout","time":136.344832044,"data":"[120s] seed0 f=0.01 attn_cnn-128: val 0.5336 matched 0.5170 full 0.5295 (15 pe, 375 steps, 46s)\n"}
+,{"stream_name":"stdout","time":145.88302667,"data":"[129s] seed0 f=0.1 xgb C0: val 0.7889 matched 0.6633 full 0.7904 (9s)\n"}
+,{"stream_name":"stdout","time":154.164736066,"data":"[137s] seed0 f=0.1 shallow_cnn-8: val 0.7180 matched 0.5842 full 0.7212 (42 pe, 1512 steps, 8s)\n"}
+,{"stream_name":"stdout","time":249.935839278,"data":"[233s] seed0 f=0.1 shallow_cnn-256: val 0.8239 matched 0.7231 full 0.8239 (52 pe, 1872 steps, 96s)\n"}
+,{"stream_name":"stdout","time":397.779917214,"data":"[381s] seed0 f=0.1 attn_cnn-128: val 0.7523 matched 0.6169 full 0.7561 (40 pe, 1440 steps, 148s)\n"}
+,{"stream_name":"stdout","time":415.255672844,"data":"[398s] seed0 f=0.3 xgb C0: val 0.8004 matched 0.6758 full 0.7980 (16s)\n"}
+,{"stream_name":"stdout","time":427.889909651,"data":"[411s] seed0 f=0.3 shallow_cnn-8: val 0.7480 matched 0.6230 full 0.7506 (33 pe, 3564 steps, 13s)\n"}
+,{"stream_name":"stdout","time":566.611273085,"data":"[550s] seed0 f=0.3 shallow_cnn-256: val 0.8427 matched 0.7550 full 0.8401 (40 pe, 4320 steps, 139s)\n"}
+,{"stream_name":"stdout","time":833.551362094,"data":"[817s] seed0 f=0.3 attn_cnn-128: val 0.8081 matched 0.7035 full 0.8118 (43 pe, 4644 steps, 267s)\n"}
+,{"stream_name":"stdout","time":833.566934141,"data":"[817s] seed 0 round took 795s\n"}
+,{"stream_name":"stdout","time":833.654639571,"data":"          model  frac  n_seeds  n_train  matched  matched_min  matched_max   full    val  seconds\n"}
+,{"stream_name":"stdout","time":833.654662899,"data":"   attn_cnn_128  0.01        1    918.0   0.5170       0.5170       0.5170 0.5295 0.5336       46\n"}
+,{"stream_name":"stdout","time":833.654669434,"data":"   attn_cnn_128  0.10        1   9172.0   0.6169       0.6169       0.6169 0.7561 0.7523      148\n"}
+,{"stream_name":"stdout","time":833.654674697,"data":"   attn_cnn_128  0.30        1  27515.0   0.7035       0.7035       0.7035 0.8118 0.8081      267\n"}
+,{"stream_name":"stdout","time":833.654679691,"data":"shallow_cnn_256  0.01        1    918.0   0.6281       0.6281       0.6281 0.7671 0.7662       36\n"}
+,{"stream_name":"stdout","time":833.654684467,"data":"shallow_cnn_256  0.10        1   9172.0   0.7231       0.7231       0.7231 0.8239 0.8239       96\n"}
+,{"stream_name":"stdout","time":833.654688911,"data":"shallow_cnn_256  0.30        1  27515.0   0.7550       0.7550       0.7550 0.8401 0.8427      139\n"}
+,{"stream_name":"stdout","time":833.654693397,"data":"  shallow_cnn_8  0.01        1    918.0   0.5447       0.5447       0.5447 0.6515 0.6415       11\n"}
+,{"stream_name":"stdout","time":833.654698432,"data":"  shallow_cnn_8  0.10        1   9172.0   0.5842       0.5842       0.5842 0.7212 0.7180        8\n"}
+,{"stream_name":"stdout","time":833.654703311,"data":"  shallow_cnn_8  0.30        1  27515.0   0.6230       0.6230       0.6230 0.7506 0.7480       13\n"}
+,{"stream_name":"stdout","time":833.654708105,"data":"       xgb_6mer  0.01        1    918.0   0.6079       0.6079       0.6079 0.7322 0.7345        5\n"}
+,{"stream_name":"stdout","time":833.654712778,"data":"       xgb_6mer  0.10        1   9172.0   0.6633       0.6633       0.6633 0.7904 0.7889        9\n"}
+,{"stream_name":"stdout","time":833.654717514,"data":"       xgb_6mer  0.30        1  27515.0   0.6758       0.6758       0.6758 0.7980 0.8004       16\n"}
+,{"stream_name":"stdout","time":833.654722077,"data":"shallow_cnn_8 -\u003e H0a (not CNN ahead at 100%) | crossover from frac None | {0.01: (-0.0631, 'k-mer ahead'), 0.1: (-0.0791, 'k-mer ahead'), 0.3: (-0.0529, 'k-mer ahead')}\n"}
+,{"stream_name":"stdout","time":833.68237129,"data":"shallow_cnn_256 -\u003e H0a (not CNN ahead at 100%) | crossover from frac 0.01 | {0.01: (0.0202, 'CNN ahead'), 0.1: (0.0598, 'CNN ahead'), 0.3: (0.0792, 'CNN ahead')}\n"}
+,{"stream_name":"stdout","time":833.686818383,"data":"attn_cnn_128 -\u003e H0a (not CNN ahead at 100%) | crossover from frac 0.3 | {0.01: (-0.0909, 'k-mer ahead'), 0.1: (-0.0464, 'k-mer ahead'), 0.3: (0.0277, 'CNN ahead')}\n"}
+,{"stream_name":"stdout","time":833.689023928,"data":"matched AUROC gain 30% -\u003e 100%: {}\n"}
+,{"stream_name":"stdout","time":833.689040207,"data":"done 817 s\n"}
+,{"stream_name":"stderr","time":839.615024943,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":839.615056549,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":839.754478486,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":839.754509772,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":840.477980821,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":840.553549851,"data":"[NbConvertApp] Writing 33001 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":843.033504006,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":843.607306622,"data":"[NbConvertApp] Writing 394898 bytes to __results__.html\n"}
+]

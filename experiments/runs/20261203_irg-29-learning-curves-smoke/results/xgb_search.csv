@@ -1,0 +1,7 @@
+seed,frac,config,auroc_val,best_iteration,hit_cap,seconds
+0,0.01,C0,0.7345194924389672,99,False,3
+0,0.01,Csmall,0.7151514107373543,99,False,2
+0,0.1,C0,0.7888907651797188,99,False,5
+0,0.1,Csmall,0.7675478082779452,99,False,4
+0,0.3,C0,0.8004289001501144,99,False,9
+0,0.3,Csmall,0.773441147598956,99,False,7

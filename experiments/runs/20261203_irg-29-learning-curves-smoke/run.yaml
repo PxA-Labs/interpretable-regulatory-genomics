@@ -1,0 +1,10 @@
+run_id: 20261203_irg-29-learning-curves-smoke
+kernel: purvanshj009/irg-29-learning-curves
+kernel_version: 1
+notebook: kaggle/kernels/29-learning-curves/29_learning_curves.py (SMOKE = True)
+purpose: timing run, not a result
+grid: GM12878, seed 0, fractions 0.01/0.1/0.3, ShallowCNN 8 and 256 filters, AttnCNN 128, XGBoost capped at 100 trees (so the XGBoost numbers are not comparable)
+accelerator: GPU (Tesla T4, torch cuda), internet off
+runtime_s: 817
+gpu_hours: 0.23 (script wall-clock 817 s; kernel start-up and conversion add some minutes; counted as 0.23 h)
+note: used only to extrapolate the cost of the full run; none of its AUROCs are reported as findings.

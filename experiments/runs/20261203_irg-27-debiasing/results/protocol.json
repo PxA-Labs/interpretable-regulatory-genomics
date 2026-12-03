@@ -1,0 +1,49 @@
+{
+ "biosamples": [
+  "k562",
+  "gm12878"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "smoke": false,
+ "cnn": {
+  "lr": 0.001,
+  "max_epochs": 30,
+  "patience": 5,
+  "batch": 256,
+  "grl_lambda_ramp_epochs": 3
+ },
+ "xgb": {
+  "cap": 3000,
+  "early_stopping": 50,
+  "max_bin": 64,
+  "configs": {
+   "k562": {
+    "max_depth": 8,
+    "learning_rate": 0.05,
+    "subsample": 0.6,
+    "colsample_bytree": 0.1,
+    "min_child_weight": 5,
+    "reg_lambda": 100.0
+   },
+   "gm12878": {
+    "max_depth": 8,
+    "learning_rate": 0.05,
+    "subsample": 1.0,
+    "colsample_bytree": 0.3,
+    "min_child_weight": 1,
+    "reg_lambda": 20.0
+   }
+  }
+ },
+ "bins": 8,
+ "weight_clip": 20.0,
+ "bootstrap": 500,
+ "checkpoint_selection": "AUROC on GC+CpG-matched validation subset (all arms, both families)",
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "runtime_s": 4414
+}

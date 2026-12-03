@@ -1,0 +1,17 @@
+{
+ "smoke": false,
+ "bootstrap_B": 500,
+ "matching_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "min_pairs": 1000,
+ "mappability_source": "https://hgdownload.soe.ucsc.edu/gbdb/hg38/hoffmanMappability/k24.Umap.MultiTrackMappability.bw",
+ "mappability_note": "",
+ "mappability_mode": "downloaded to /tmp inside the kernel",
+ "accelerator": "none (CPU)",
+ "runtime_s": 428
+}

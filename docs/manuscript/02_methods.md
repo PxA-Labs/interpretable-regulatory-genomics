@@ -5,8 +5,12 @@
 
 ## 2.1 Data
 
-**Elements.** Candidate cis-regulatory elements from the ENCODE SCREEN registry, version 4 [CITE: SCREEN / ENCODE cCRE registry], GRCh38, in the
-classes promoter-like (PLS), proximal enhancer-like (pELS) and distal enhancer-like (dELS). CTCF-only and CTCF-bound classes are not included.
+**Elements.** Candidate cis-regulatory elements from the ENCODE SCREEN registry [Moore2020], GRCh38, obtained from the ENCODE portal [ENCODE2012; Luo2020; Kagda2025; Hitz2023], in the
+classes promoter-like (PLS), proximal enhancer-like (pELS) and distal enhancer-like (dELS) (class definitions in [Moore2020]). The ENCODE portal
+metadata (checked 2026-12-03) labels the T-cell annotation (ENCSR787LLJ) "ENCODE v4" but the K562 (ENCSR301FDP) and GM12878 (ENCSR820WFY)
+annotations "ENCODE v2"; an earlier draft said "version 4" for all three, which the portal metadata does not support (`references.md`, flag F1).
+[TODO for authors: decide whether to describe the mixed registry versions as a limitation or re-derive K562 and GM12878 from a v4 annotation.]
+CTCF-only and CTCF-bound classes are not included.
 Three biosamples were used, identified from ENCODE file metadata: naive CD8+ alpha-beta T cell (file ENCFF726XBE), K562 (ENCFF464BRU) and
 GM12878 (ENCFF590IMH). Each element is represented by the 1,000 bp window centred on it (`docs/data/DATA_CARD.md`).
 An earlier project dataset that was labelled K562 was found to be built from the T-cell file and is not used.
@@ -27,14 +31,14 @@ flagged (about 0.4-2.3% of evaluation rows); results are reported with and witho
 Besides the full test set, models are evaluated on (a) the test set without homology-flagged rows; (b) a **GC+CpG-matched** subset: positives and
 negatives are binned by GC content and CpG observed/expected ratio (8 x 8 quantile bins) and an equal number of each is kept per bin;
 (c) a **GC+CpG+repeat-matched** subset adding the fraction of the window covered by repeats (6 x 6 x 6 bins), where repeat coverage is computed from
-the UCSC RepeatMasker track for hg38 [CITE: RepeatMasker / UCSC genome browser]. Composition-only reference models (logistic regression on GC and CpG
+the UCSC RepeatMasker track for hg38 [Nassar2023; CITE still open for RepeatMasker itself, see `references.md`]. Composition-only reference models (logistic regression on GC and CpG
 o/e, with and without repeat fractions) quantify how much a model could achieve from these features alone. Matched subsets are sub-populations and
 their AUROCs are not comparable with full-task AUROCs. For the four-class analysis each element class is compared with background on its own matched
 subset.
 
 ## 2.3 Models
 
-**Classical.** Logistic regression, random forest and gradient-boosted trees (XGBoost) [CITE: XGBoost] on k-mer frequency vectors (k = 3-6).
+**Classical.** Logistic regression, random forest and gradient-boosted trees (XGBoost) [Chen2016] on k-mer frequency vectors (k = 3-6).
 
 **Convolutional.** Two networks trained from scratch on one-hot sequence with reverse-complement augmentation and strand-averaged prediction:
 *ShallowCNN* (one convolution layer of 128 filters of width 15, global max pooling, linear output; 7,937 parameters) and *AttnCNN* (two convolutions,
@@ -56,13 +60,13 @@ hypothesis tests are used; differences smaller than a few seed standard deviatio
 
 **Filter-to-motif matching.** For each first-layer filter of each trained CNN, a position-frequency matrix was built from the windows where the
 filter's activation exceeded 0.7 of its maximum over the validation sequences (filters with fewer than 30 windows were dropped). Each matrix was compared
-with all 879 motifs of JASPAR 2024 CORE vertebrates non-redundant [CITE: JASPAR 2024] using the mean Pearson correlation over overlapping columns (at
+with all 879 motifs of JASPAR 2024 CORE vertebrates non-redundant [Rauluseviciute2024] using the mean Pearson correlation over overlapping columns (at
 least min(6, motif width) columns), maximised over strands and offsets. The null distribution comes from 200 column-shuffled versions of every motif,
-pooled within motif-width bins; p-values are empirical and Benjamini-Hochberg false discovery rate control [CITE: Benjamini-Hochberg] is applied over
-all filter-by-motif tests of a model. This is not TOMTOM [CITE: TOMTOM]. The procedure was validated on planted motifs (9 of 10 recovered, 0 of 118 random
+pooled within motif-width bins; p-values are empirical and Benjamini-Hochberg false discovery rate control [Benjamini1995] is applied over
+all filter-by-motif tests of a model. This is not TOMTOM [Gupta2007]. The procedure was validated on planted motifs (9 of 10 recovered, 0 of 118 random
 filters flagged) and stability across five seeds was assessed.
 
-**Feature attributions.** For the four-class task, XGBoost's built-in TreeSHAP [CITE: TreeSHAP] was computed on a stratified sample of test rows for
+**Feature attributions.** For the four-class task, XGBoost's built-in TreeSHAP [Lundberg2020] was computed on a stratified sample of test rows for
 4-mer frequency features; for each class we report the share of mean absolute SHAP on CG-containing 4-mers, the stability of the top-20 features across
 seeds and their overlap between biosamples.
 

@@ -1,0 +1,32 @@
+{
+ "smoke": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "saved_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "B_boot": 200,
+ "R_null": 40,
+ "cnn_epochs": 15,
+ "motif_threshold": 0.85,
+ "device": "cuda",
+ "xgb_device": "cuda",
+ "runtime_s": 2135,
+ "min_total": 60,
+ "folds": 5,
+ "test_chroms": [
+  "chr19",
+  "chr20",
+  "chr21",
+  "chr22"
+ ],
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1"
+}

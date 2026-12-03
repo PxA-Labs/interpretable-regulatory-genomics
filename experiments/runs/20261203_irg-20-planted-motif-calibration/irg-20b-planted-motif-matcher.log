@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":7.146447812,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.146500744,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.158337462,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.15837733,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.158381987,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.158385082,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.875963958,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.876003869,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.876008913,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.876030459999999,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.740350626,"data":"879 motifs\n"}
+,{"stream_name":"stdout","time":12.388825649,"data":"21 models; 222 arrays\n"}
+,{"stream_name":"stdout","time":16.760188832,"data":"family sizes (median) 14\n"}
+,{"stream_name":"stdout","time":2939.485339298,"data":"[2928s] CNN-filter matching done\n"}
+,{"stream_name":"stdout","time":3111.595200369,"data":"[3100s] oracle done\n"}
+,{"stream_name":"stdout","time":3111.711998706,"data":"condition  rate  strength  n_pairs  mean_val_auroc  recovery_family_q0.01  recovery_exact_q0.01  recovery_family_q0.05  recovery_exact_q0.05  recovery_family_q0.1  recovery_exact_q0.1  recovery_family_q0.2  recovery_exact_q0.2\n"}
+,{"stream_name":"stdout","time":3111.712029342,"data":"  r1_s0.5  0.01       0.5       30           0.502                  0.000                 0.000                  0.000                 0.000                 0.000                0.000                 0.000                0.000\n"}
+,{"stream_name":"stdout","time":3111.712036946,"data":"  r1_s1.0  0.01       1.0       30           0.495                  0.000                 0.000                  0.000                 0.000                 0.000                0.000                 0.000                0.000\n"}
+,{"stream_name":"stdout","time":3111.712044352,"data":"  r5_s0.5  0.05       0.5       30           0.512                  0.000                 0.000                  0.000                 0.000                 0.000                0.000                 0.000                0.000\n"}
+,{"stream_name":"stdout","time":3111.712050862,"data":"  r5_s1.0  0.05       1.0       30           0.555                  0.100                 0.000                  0.133                 0.100                 0.267                0.167                 0.333                0.233\n"}
+,{"stream_name":"stdout","time":3111.71205659,"data":" r20_s0.5  0.20       0.5       30           0.631                  0.067                 0.033                  0.133                 0.067                 0.233                0.167                 0.300                0.200\n"}
+,{"stream_name":"stdout","time":3111.712062138,"data":" r20_s1.0  0.20       1.0       30           0.822                  0.167                 0.067                  0.667                 0.567                 0.867                0.833                 0.933                0.867\n"}
+,{"stream_name":"stdout","time":3111.712082852,"data":"           n_models  mean_val_auroc  filters  filters_q05  filters_q01  in_family  off_target  frac_q05\n"}
+,{"stream_name":"stdout","time":3111.712088184,"data":"condition                                                                                              \n"}
+,{"stream_name":"stdout","time":3111.712092663,"data":"null              3           0.498      384            0            0          0           0     0.000\n"}
+,{"stream_name":"stdout","time":3111.712096902,"data":"r1_s0.5           3           0.502      384            0            0          0           0     0.000\n"}
+,{"stream_name":"stdout","time":3111.712101967,"data":"r1_s1.0           3           0.495      381            0            0          0           0     0.000\n"}
+,{"stream_name":"stdout","time":3111.712106129,"data":"r20_s0.5          3           0.631      347           12            3         11           1     0.035\n"}
+,{"stream_name":"stdout","time":3111.712110385,"data":"r20_s1.0          3           0.822      367           94           11         85           9     0.256\n"}
+,{"stream_name":"stdout","time":3111.712114445,"data":"r5_s0.5           3           0.512      375            0            0          0           0     0.000\n"}
+,{"stream_name":"stdout","time":3111.712118766,"data":"r5_s1.0           3           0.555      354           10            2          8           2     0.028\n"}
+,{"stream_name":"stdout","time":3111.712122969,"data":"           n  rec_family_q05  rec_exact_q05\n"}
+,{"stream_name":"stdout","time":3111.712127176,"data":"strength                                   \n"}
+,{"stream_name":"stdout","time":3111.712131017,"data":"0.5       30             0.8            0.8\n"}
+,{"stream_name":"stdout","time":3111.712135056,"data":"1.0       30             1.0            1.0\n"}
+,{"stream_name":"stdout","time":3111.712145517,"data":"RULE: recovery(20%,1.0,q\u003c0.05)=0.667, null filter FP=0.0000 -\u003e H1\n"}
+,{"stream_name":"stdout","time":3111.712149338,"data":"done in 3101s\n"}
+,{"stream_name":"stderr","time":3117.337331254,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3117.337373366,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3117.515095118,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3117.515123521,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3118.427828602,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3118.525241626,"data":"[NbConvertApp] Writing 24198 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3121.73241598,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3122.447128575,"data":"[NbConvertApp] Writing 354256 bytes to __results__.html\n"}
+]

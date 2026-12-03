@@ -3,14 +3,13 @@
 > Draft status: see `README.md`. `[CITE: ...]` = citation still to be added and verified against the primary source.
 
 Candidate cis-regulatory elements (cCREs) mark the non-coding sequences that control when and where genes are active, and cataloguing them
-across cell types is a central output of large consortium projects [CITE: ENCODE registry of cCREs / SCREEN: the consortium paper describing the
-cCRE classes promoter-like (PLS), proximal enhancer-like (pELS) and distal enhancer-like (dELS)]. A long line of work asks whether the DNA
+across cell types is a central output of large consortium projects [Moore2020; ENCODE2012]. A long line of work asks whether the DNA
 sequence alone predicts such elements, first with k-mer and motif features and then with convolutional and attention-based neural networks
-[CITE: early sequence-based CNN predictors of regulatory activity from DNA, e.g. DeepSEA / Basset / DeepBind class of models] and, more recently,
-with large pretrained genomic language models [CITE: DNABERT / DNABERT-2 / Nucleotide Transformer / HyenaDNA; state which are cited for what]. Because
+[Alipanahi2015; Zhou2015; Kelley2016] and, more recently,
+with large pretrained genomic language models [Ji2021; Zhou2023; DallaTorre2025; Nguyen2023]. Because
 these models are opaque, interpretation is usually added after the fact: first-layer convolutional filters are converted to position weight
-matrices and compared with transcription-factor motif databases [CITE: TOMTOM; JASPAR release used], and per-feature attributions are computed
-[CITE: SHAP / TreeSHAP; integrated gradients if used].
+matrices and compared with transcription-factor motif databases [Gupta2007; Rauluseviciute2024], and per-feature attributions are computed
+[Lundberg2017; Lundberg2020].
 
 Three practical problems make reported results in this area hard to interpret.
 

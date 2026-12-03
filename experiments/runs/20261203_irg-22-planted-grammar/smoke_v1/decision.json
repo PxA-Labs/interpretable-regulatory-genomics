@@ -1,0 +1,9 @@
+{
+ "smoke": true,
+ "n_cells_beyond6": 1,
+ "cells_cnn_wins": 0,
+ "cells_gap_below_0.05": 1,
+ "gate_a_comp_within_0.03_all_spacing_cells": false,
+ "gate_b_presence_ge_0.95": true,
+ "verdict": "not evaluable (fewer than 7 primary cells; smoke or time guard)"
+}

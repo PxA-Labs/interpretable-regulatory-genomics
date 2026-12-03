@@ -1,0 +1,21 @@
+run_id: 20261203_irg-20-planted-motif-calibration
+experiment: W1.3 (planted-motif calibration of the notebook-10 filter-to-JASPAR matcher)
+kernels:
+  - kernel: purvanshj009/irg-20-planted-motif-calibration
+    kernel_version: 2
+    notebook: kaggle/kernels/20-planted-motif-calibration/20_planted_motif_calibration.ipynb
+    inputs: [kernel_output:purvanshj009/irg-02-package-dataset (tcell_gc_matched.parquet), dataset:purvanshj009/irg-jaspar2024]
+    accelerator: GPU (Tesla T4)
+    runtime_s: 524
+    gpu_hours_note: 0.15 h of script time for v2 plus a 12 s smoke script (v1); Kaggle session start-up not included, well below the 2 h track ceiling
+  - kernel: purvanshj009/irg-20b-planted-motif-matcher
+    kernel_version: 3
+    notebook: kaggle/kernels/20b-planted-motif-matcher/20b_planted_motif_matcher.ipynb
+    inputs: [kernel_output:purvanshj009/irg-20-planted-motif-calibration, dataset:purvanshj009/irg-jaspar2024]
+    accelerator: none (CPU only)
+    runtime_s: 3101
+seeds: [0, 1, 2]
+design: 21 ShallowCNN (128 filters, k=15) models = (null + rate {1,5,20}% x strength {1.0, 0.5}) x 3 seeds; 10 planted JASPAR motifs per seed (width 8-16, pairwise matcher score < 0.6); 20,000 train / 6,000 validation windows of 1,000 bp from label-0 T-cell windows of the GC-matched table; up to 25 epochs, patience 4
+matcher: notebook-10 statistic, 200 column shuffles per motif, width-bin pooled null, BH; family threshold 0.8
+note: version 1 of each kernel was a smoke run (kernel 20: 1,000 windows, 2 epochs, 2 models; kernel 20b v1 failed on pickling an NpzFile handle, v2 fixed it, v3 is the full run). Smoke outputs are in smoke/ and are not results. The filter PFM / oracle count archive (filter_pfm_counts.npz) stays in the Kaggle kernel output and was not downloaded.
+results: docs/results/planted_motif_w13.md

@@ -1,0 +1,33 @@
+{
+ "mode": "full",
+ "biosample": "gm12878",
+ "gpu": "Tesla T4",
+ "device": "cuda",
+ "tlim_s": 15000,
+ "pool": {
+  "xgb": 64,
+  "cnn_conv": 64,
+  "cnn_attn": 36
+ },
+ "stage_n": [
+  32,
+  64
+ ],
+ "cnn_epochs": 12,
+ "cnn_patience": 3,
+ "xgb_cap": 1500,
+ "xgb_patience": 40,
+ "orders": 2000,
+ "bootstrap": 500,
+ "verdict": {
+  "rule_outcome": "H0",
+  "note": "precommitted rule, GC+CpG-matched test AUROC, GM12878"
+ },
+ "search_end_s": 14711,
+ "runtime_s": 14720,
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "n_train": 91717,
+ "n_val": 20528,
+ "n_test": 16600
+}

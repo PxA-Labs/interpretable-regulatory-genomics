@@ -1,0 +1,66 @@
+[{"stream_name":"stderr","time":6.003793532,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.003828889,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.788070746,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.788102325,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.788106494,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.788109039,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.328405809,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.328441793,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.328445669,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.328448243,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.314875488,"data":"device cuda smoke False data /kaggle/input/notebooks/purvanshj009/irg-02-package-dataset/irg_curated\n"}
+,{"stream_name":"stdout","time":16.500549231,"data":"879 motifs; 635 candidates for the planting library (width 8-16)\n"}
+,{"stream_name":"stdout","time":17.893236346,"data":"window length 1000 pool sizes {'train': 29780, 'val': 6594}\n"}
+,{"stream_name":"stdout","time":36.380832041,"data":"[21s] null__s0: val AUROC 0.499 epochs 7 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":45.562385749,"data":"[30s] r1_s1.0__s0: val AUROC 0.504 epochs 6 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":53.485776346,"data":"[38s] r1_s0.5__s0: val AUROC 0.507 epochs 5 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":89.231236198,"data":"[74s] r5_s1.0__s0: val AUROC 0.549 epochs 25 filters\u003e=30 windows 116\n"}
+,{"stream_name":"stdout","time":116.392651348,"data":"[101s] r5_s0.5__s0: val AUROC 0.519 epochs 18 filters\u003e=30 windows 124\n"}
+,{"stream_name":"stdout","time":158.33915041,"data":"[143s] r20_s1.0__s0: val AUROC 0.828 epochs 25 filters\u003e=30 windows 125\n"}
+,{"stream_name":"stdout","time":199.741463288,"data":"[184s] r20_s0.5__s0: val AUROC 0.653 epochs 25 filters\u003e=30 windows 114\n"}
+,{"stream_name":"stdout","time":207.596182927,"data":"[192s] null__s1: val AUROC 0.493 epochs 5 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":225.326551351,"data":"[210s] r1_s1.0__s1: val AUROC 0.496 epochs 12 filters\u003e=30 windows 125\n"}
+,{"stream_name":"stdout","time":233.465253433,"data":"[218s] r1_s0.5__s1: val AUROC 0.492 epochs 5 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":269.943267573,"data":"[254s] r5_s1.0__s1: val AUROC 0.535 epochs 25 filters\u003e=30 windows 119\n"}
+,{"stream_name":"stdout","time":280.827140316,"data":"[265s] r5_s0.5__s1: val AUROC 0.502 epochs 6 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":322.108366431,"data":"[306s] r20_s1.0__s1: val AUROC 0.800 epochs 25 filters\u003e=30 windows 122\n"}
+,{"stream_name":"stdout","time":363.334050496,"data":"[348s] r20_s0.5__s1: val AUROC 0.577 epochs 25 filters\u003e=30 windows 114\n"}
+,{"stream_name":"stdout","time":371.007750317,"data":"[355s] null__s2: val AUROC 0.503 epochs 5 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":379.188282399,"data":"[363s] r1_s1.0__s2: val AUROC 0.484 epochs 5 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":392.729662113,"data":"[377s] r1_s0.5__s2: val AUROC 0.507 epochs 9 filters\u003e=30 windows 128\n"}
+,{"stream_name":"stdout","time":428.073912357,"data":"[412s] r5_s1.0__s2: val AUROC 0.581 epochs 24 filters\u003e=30 windows 119\n"}
+,{"stream_name":"stdout","time":456.560738991,"data":"[441s] r5_s0.5__s2: val AUROC 0.517 epochs 19 filters\u003e=30 windows 123\n"}
+,{"stream_name":"stdout","time":498.014868533,"data":"[482s] r20_s1.0__s2: val AUROC 0.838 epochs 25 filters\u003e=30 windows 120\n"}
+,{"stream_name":"stdout","time":539.238396322,"data":"[524s] r20_s0.5__s2: val AUROC 0.662 epochs 25 filters\u003e=30 windows 119\n"}
+,{"stream_name":"stdout","time":539.359925529,"data":"         key condition  rate  strength  seed  val_auroc  epochs_run  n_filters_ge_min_windows  gc_pos  gc_neg  cpg_oe_pos  cpg_oe_neg\n"}
+,{"stream_name":"stdout","time":539.359948575,"data":"    null__s0      null  0.00       1.0     0      0.499           7                       128   0.598   0.602       0.391       0.402\n"}
+,{"stream_name":"stdout","time":539.359954825,"data":" r1_s1.0__s0   r1_s1.0  0.01       1.0     0      0.504           6                       128   0.600   0.599       0.395       0.399\n"}
+,{"stream_name":"stdout","time":539.359959772,"data":" r1_s0.5__s0   r1_s0.5  0.01       0.5     0      0.507           5                       128   0.598   0.601       0.394       0.400\n"}
+,{"stream_name":"stdout","time":539.359965282,"data":" r5_s1.0__s0   r5_s1.0  0.05       1.0     0      0.549          25                       116   0.600   0.599       0.396       0.397\n"}
+,{"stream_name":"stdout","time":539.359970093,"data":" r5_s0.5__s0   r5_s0.5  0.05       0.5     0      0.519          18                       124   0.599   0.601       0.403       0.394\n"}
+,{"stream_name":"stdout","time":539.359975,"data":"r20_s1.0__s0  r20_s1.0  0.20       1.0     0      0.828          25                       125   0.597   0.601       0.403       0.401\n"}
+,{"stream_name":"stdout","time":539.359980059,"data":"r20_s0.5__s0  r20_s0.5  0.20       0.5     0      0.653          25                       114   0.597   0.600       0.403       0.400\n"}
+,{"stream_name":"stdout","time":539.359984712,"data":"    null__s1      null  0.00       1.0     1      0.493           5                       128   0.600   0.599       0.395       0.397\n"}
+,{"stream_name":"stdout","time":539.359989573,"data":" r1_s1.0__s1   r1_s1.0  0.01       1.0     1      0.496          12                       125   0.599   0.600       0.400       0.393\n"}
+,{"stream_name":"stdout","time":539.359994203,"data":" r1_s0.5__s1   r1_s0.5  0.01       0.5     1      0.492           5                       128   0.602   0.599       0.400       0.395\n"}
+,{"stream_name":"stdout","time":539.359998963,"data":" r5_s1.0__s1   r5_s1.0  0.05       1.0     1      0.535          25                       119   0.600   0.600       0.398       0.399\n"}
+,{"stream_name":"stdout","time":539.360003524,"data":" r5_s0.5__s1   r5_s0.5  0.05       0.5     1      0.502           6                       128   0.599   0.599       0.397       0.399\n"}
+,{"stream_name":"stdout","time":539.360008895,"data":"r20_s1.0__s1  r20_s1.0  0.20       1.0     1      0.800          25                       122   0.597   0.601       0.407       0.396\n"}
+,{"stream_name":"stdout","time":539.360013467,"data":"r20_s0.5__s1  r20_s0.5  0.20       0.5     1      0.577          25                       114   0.598   0.600       0.405       0.398\n"}
+,{"stream_name":"stdout","time":539.360029537,"data":"    null__s2      null  0.00       1.0     2      0.503           5                       128   0.602   0.599       0.401       0.397\n"}
+,{"stream_name":"stdout","time":539.360033767,"data":" r1_s1.0__s2   r1_s1.0  0.01       1.0     2      0.484           5                       128   0.598   0.601       0.390       0.404\n"}
+,{"stream_name":"stdout","time":539.360037567,"data":" r1_s0.5__s2   r1_s0.5  0.01       0.5     2      0.507           9                       128   0.599   0.601       0.395       0.401\n"}
+,{"stream_name":"stdout","time":539.360040923,"data":" r5_s1.0__s2   r5_s1.0  0.05       1.0     2      0.581          24                       119   0.599   0.600       0.401       0.396\n"}
+,{"stream_name":"stdout","time":539.360044511,"data":" r5_s0.5__s2   r5_s0.5  0.05       0.5     2      0.517          19                       123   0.599   0.600       0.398       0.398\n"}
+,{"stream_name":"stdout","time":539.360048022,"data":"r20_s1.0__s2  r20_s1.0  0.20       1.0     2      0.838          25                       120   0.597   0.600       0.403       0.395\n"}
+,{"stream_name":"stdout","time":539.360051703,"data":"r20_s0.5__s2  r20_s0.5  0.20       0.5     2      0.662          25                       119   0.596   0.601       0.407       0.395\n"}
+,{"stream_name":"stdout","time":539.360056694,"data":"done in 524s\n"}
+,{"stream_name":"stderr","time":545.223868114,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":545.223902717,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":545.356259513,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":545.356282494,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":546.059538178,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":546.134287632,"data":"[NbConvertApp] Writing 29096 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":548.578359638,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":549.120933355,"data":"[NbConvertApp] Writing 362660 bytes to __results__.html\n"}
+]

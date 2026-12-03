@@ -1,0 +1,38 @@
+{
+ "V1_pass": true,
+ "V1_detail": {
+  "tcell": {
+   "full": 0.8218261180161892,
+   "gccpg_8": 0.5750475417298695,
+   "gccpgrep_8": 0.5263248386850028
+  },
+  "k562": {
+   "full": 0.7632424864277897,
+   "gccpg_8": 0.56296527656887,
+   "gccpgrep_8": 0.5159425962789006
+  },
+  "gm12878": {
+   "full": 0.7402385542168675,
+   "gccpg_8": 0.5931615848541698,
+   "gccpgrep_8": 0.5162771233850466
+  }
+ },
+ "R1_pass": false,
+ "R1_taus_matched_auroc": {
+  "tcell-k562": 0.10526315789473685,
+  "tcell-gm12878": -0.09473684210526316,
+  "k562-gm12878": -0.06315789473684211
+ },
+ "R2_pass": false,
+ "R2_spearman": {
+  "tcell": 0.09172932330827067,
+  "k562": 0.17293233082706763,
+  "gm12878": 0.8105263157894737
+ },
+ "primary_or_control_set_sparse": false,
+ "control_used": "ctrl_map8",
+ "mappability_available": true,
+ "mappability_note": "",
+ "H1_all_pass": false,
+ "smoke": false
+}

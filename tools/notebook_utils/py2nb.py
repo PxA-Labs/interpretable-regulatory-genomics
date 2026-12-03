@@ -1,23 +1,43 @@
-"""Build a Kaggle notebook (.ipynb) from a '# %%' / '# %% [markdown]' cell-marked .py source.
-
-usage: python tools/notebook_utils/py2nb.py SRC.py OUT.ipynb
-"""
+"""Convert a '# %%' / '# %% [markdown]' percent-format .py file to a .ipynb (nbformat 4.5). Usage: py2nb.py in.py out.ipynb"""
 import json
-import re
 import sys
+import uuid
 
-src = open(sys.argv[1]).read()
-parts = re.split(r"^# %%(?: \[markdown\])?\n", src, flags=re.M)
-marks = re.findall(r"^# %%( \[markdown\])?\n", src, flags=re.M)
-cells = []
-for body, mk in zip(parts[1:], marks):
-    if mk:
-        txt = "\n".join(l[2:] if l.startswith("# ") else l.lstrip("#") for l in body.rstrip("\n").split("\n"))
-        cells.append({"cell_type": "markdown", "metadata": {}, "source": txt.splitlines(True)})
-    else:
-        cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": body.rstrip("\n").splitlines(True)})
-nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}},
-      "nbformat": 4, "nbformat_minor": 5}
-if len(sys.argv) > 3 and sys.argv[3] == "smoke":  # prepend a cell that switches the notebook to its smoke-test mode
-    nb["cells"].insert(0, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": ["import os\n", 'os.environ["IRG_SMOKE"] = "1"']})
-json.dump(nb, open(sys.argv[2], "w"), indent=1)
+
+def convert(src: str) -> dict:
+    cells, cur, kind = [], [], None
+
+    def flush():
+        if kind is None:
+            return
+        lines = list(cur)
+        while lines and not lines[-1].strip():
+            lines.pop()
+        if kind == "markdown":
+            lines = [l[2:] if l.startswith("# ") else l.lstrip("#") for l in lines]
+        if not lines:
+            return
+        text = [l + "\n" for l in lines[:-1]] + [lines[-1]]
+        cell = {"cell_type": kind, "id": uuid.uuid4().hex[:8], "metadata": {}, "source": text}
+        if kind == "code":
+            cell.update(execution_count=None, outputs=[])
+        cells.append(cell)
+
+    for line in src.splitlines():
+        if line.startswith("# %%"):
+            flush()
+            cur, kind = [], ("markdown" if "[markdown]" in line else "code")
+        else:
+            cur.append(line)
+    flush()
+    return {
+        "cells": cells,
+        "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}},
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+
+
+if __name__ == "__main__":
+    with open(sys.argv[2], "w") as f:
+        json.dump(convert(open(sys.argv[1]).read()), f, indent=1)

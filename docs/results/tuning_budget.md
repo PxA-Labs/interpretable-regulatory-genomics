@@ -2,6 +2,8 @@
 
 Run `20261203_irg-23-tuning-budget` (Kaggle v4, GPU Tesla T4, 14,720 s). Random search for three families on the GM12878 table (91,717 train / 20,528 val / 16,600 test windows, same split as notebooks 07-15): **xgb** (6-mer frequencies, 8 hyper-parameters), **cnn_conv** (conv stack: depth 1-3, filters 32-256, kernel 7-31, dilation 1-4, pooling, batchnorm, dropout, lr, weight decay) and **cnn_attn** (conv, dilated conv, 1-2 self-attention blocks). One training run per trial; CNN at most 12 epochs (patience 3); XGBoost cap 1,500 trees (patience 40, `max_bin` 128). Trials are selected on validation AUROC only; the test chromosomes were scored once, after the search, for all trials, and only validation-selected trials enter the gaps. Budget curves resample 2,000 search orders from each pool. The search order was run under a wall-clock guard: pools reached are **64 (xgb), 64 (cnn_conv), 36 (cnn_attn)**; for cnn_attn the reportable budgets stop at N = 32. The hypothesis and rule are in the notebook header (one amendment, made before any run: the N = 1 comparison uses absolute gap size).
 
+*Amendment note (2026-12-03, added after audit; the precommitted text is unchanged).* A second change was made before any run and was not listed as an amendment at the time: the header committed in f5f6084 gave the cnn_attn pooling choices as {2, 4, 8}; the source commit 27bf65c (before any Kaggle run) changed them to {4, 8}, which is what the final header and the run use. It is a search-space change, not a change to the decision rule, and the H0 outcome here is stated for the {4, 8} space.
+
 ## Precommitted rule applied
 Primary metric: GC+CpG-matched test AUROC, gap = CNN minus XGBoost at N_MAX, 95% test-window bootstrap (500 replicates) for the trials chosen by validation among the first N_MAX in observed order.
 
@@ -29,8 +31,8 @@ Expected best **validation** AUROC: XGBoost 0.841 (N=1) to 0.849 (N=64); cnn_con
 Seconds in the observed order: 64 XGBoost trials 2,852 s; 64 cnn_conv trials 6,642 s; 32 cnn_attn trials 4,349 s (median per trial 43 s, 73 s and 109 s). The CNN curve at N = 16 (cnn_conv, 2,018 s) already exceeds the XGBoost curve at N = 64 (2,852 s) on test and validation, so the conclusion does not rest on trial count alone. Not measured: the same wall-clock budget on different hardware (XGBoost ran on the same GPU).
 
 ## What this shows
-- Under a properly specified architecture search (which closes the "no architecture search" limitation of notebooks 07-15 for single-seed models), the GM12878 CNN advantage over a tuned 6-mer XGBoost does not shrink with budget; the best validation-selected CNN is +0.051 (conv) or +0.025 (attention) AUROC above the best validation-selected XGBoost on the GC+CpG-matched test set, with intervals from test-window resampling only.
-- Selected conv configuration (depth 3, 128 filters, kernel 15, dilation 4, pool 4, batchnorm, dropout 0.28, lr 0.004, weight decay 0.08) was not in the notebook-07 family (which has no depth-3 stack, dilation or batchnorm), so the earlier CNNs were probably under-specified.
+- Under a properly specified architecture search (which addresses, for single-seed models on this one biosample, the "no architecture search" limitation of notebooks 07-15, without removing it for the other biosamples or for ensembles), the GM12878 CNN advantage over a tuned 6-mer XGBoost does not shrink with budget; the best validation-selected CNN is +0.051 (conv) or +0.025 (attention) AUROC above the best validation-selected XGBoost on the GC+CpG-matched test set, with intervals from test-window resampling only.
+- Selected conv configuration (depth 3, 128 filters, kernel 15, dilation 4, pool 4, batchnorm, dropout 0.28, lr 0.004, weight decay 0.08) was not in the notebook-07 family (which has no depth-3 stack, dilation or batchnorm), so the earlier CNNs may have been under-specified; this is a hypothesis, since the selected configuration was not ablated and the cause of the gain was not tested (see below).
 
 ## What this does not show
 - **One biosample (GM12878).** Nothing here for T cell or K562.
@@ -42,4 +44,6 @@ Seconds in the observed order: 64 XGBoost trials 2,852 s; 64 cnn_conv trials 6,6
 - Seconds were measured on a shared Kaggle GPU; they are indicative.
 
 ## Files
-`budget_curves.csv`, `gap_curves.csv`, `final_gap.csv`, `trials.csv` (per-trial validation and test AUROC, epochs, seconds, configuration) and `protocol.json` in `experiments/runs/20261203_irg-23-tuning-budget/results/`. Per-family best models (validation-selected over the whole pool) are in the Kaggle kernel output; publishing them to the private HF repo `PxALabs/irg-tuning-budget` needs kernel `irg-23b-push-tuning-budget-to-hf` run with the HF_TOKEN secret.
+`budget_curves.csv`, `gap_curves.csv`, `final_gap.csv`, `trials.csv` (per-trial validation and test AUROC, epochs, seconds, configuration) and `protocol.json` in `experiments/runs/20261203_irg-23-tuning-budget/results/`. Per-family best models (validation-selected over the whole pool) were pushed from the Kaggle kernel output by kernel `irg-23b-push-tuning-budget-to-hf`, run by the user on 2026-12-03; the kernel completed on Kaggle and the files landed and were listed on the private HF repo `PxALabs/irg-tuning-budget`.
+
+GPU hours: about 4.2 is wall-clock accounting by the builder (14,720 s + 473 s plus session start-up), not the Kaggle quota page figure.

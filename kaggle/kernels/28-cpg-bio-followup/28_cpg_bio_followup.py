@@ -64,7 +64,7 @@ OUT = Path("/kaggle/working/results")
 OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path("/tmp/w43")
 TMP.mkdir(parents=True, exist_ok=True)
-ENCODE = "https://www.encodeproject.org/files/{a}/@@download/{a}.{e}"
+ENCODE = "https://www.encodeproject.org/files/{a}/@@download/{a}.{e}.gz"
 # Verified through the ENCODE API (docs/data/w43_sources.md). md5 = ENCODE's value for the .gz file.
 WGBS = {
     "k562": [("ENCFF660IHA", "b942bcb20f7c8f969f57d5f6c4ea8ac3"), ("ENCFF328NMN", "4675320ae32ea166ad4de06b37220542")],

@@ -39,3 +39,362 @@
 #   fixed CNN learning rate, 2-configuration XGBoost search per size, nested class-stratified subsampling, favourable full validation set at small sizes. A failure of H1 does not say CNNs
 #   cannot beat k-mers at some data size; a pass does not say why. No claim about motifs or about other biosamples.
 # No pretrained language models.
+
+# %%
+import glob, json, math, os, time, warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import xgboost as xgb
+from scipy.stats import rankdata
+
+warnings.filterwarnings("ignore")
+T0 = time.time()
+SMOKE = True  # v1 (timing run) is pushed with SMOKE = True; v2 with False
+BIO = "gm12878"
+if SMOKE:
+    SEEDS, FRACS, FILTERS, ATTN_FILTERS = [0], [0.01, 0.1, 0.3], [8, 256], [128]
+else:
+    SEEDS, FRACS, FILTERS, ATTN_FILTERS = [0, 1, 2, 3, 4], [0.01, 0.03, 0.1, 0.3, 1.0], [8, 32, 128, 256], [128]
+BUDGET_S = 13000  # do not start a seed round that would end past this (3.6 h of the 4 GPU-hour ceiling, margin for loading)
+LR, BS, PATIENCE, MAX_PE, MIN_STEPS = 3e-3, 256, 8, 60, 25
+XCAP, XES = 6000, 100
+OUT = Path("/kaggle/working/results")
+OUT.mkdir(parents=True, exist_ok=True)
+m = glob.glob("/kaggle/input/**/gm12878_gc_matched.parquet", recursive=True)
+assert m, os.listdir("/kaggle/input")
+DATA = Path(m[0]).parent
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+print("device", DEV, "smoke", SMOKE, "torch", torch.__version__, "xgboost", xgb.__version__, flush=True)
+
+PROTO = glob.glob("/kaggle/input/**/protocol.json", recursive=True)
+SEL = None
+for p in PROTO:
+    j = json.load(open(p))
+    if "selected" in j and "gm12878" in j["selected"]:
+        SEL = j["selected"]["gm12878"]["params"]
+assert SEL, "notebook-11 protocol.json (selected configs) not found; attach kernel irg-11-xgb-wide"
+CSMALL = {"max_depth": 4, "learning_rate": 0.05, "subsample": 0.8, "colsample_bytree": 0.3, "min_child_weight": 5, "reg_lambda": 50.0}
+XCFG = {"C0": SEL, "Csmall": CSMALL}
+print("xgb configs", XCFG, flush=True)
+
+# %% [markdown]
+# ## Data, features, models
+
+# %%
+LUT = np.full(256, 4, dtype=np.uint8)
+for i, c in enumerate("ACGT"):
+    LUT[ord(c)] = i
+
+
+def encode(seqs):
+    return np.stack([LUT[np.frombuffer(s.encode(), dtype=np.uint8)] for s in seqs])
+
+
+def kmer_features(seqs, k=6):
+    X = np.zeros((len(seqs), 4**k), dtype=np.float32)
+    for r, s in enumerate(seqs):
+        a = LUT[np.frombuffer(s.encode(), dtype=np.uint8)].astype(np.int64)
+        n = len(a) - k + 1
+        idx, ok = np.zeros(n, dtype=np.int64), np.ones(n, dtype=bool)
+        for j in range(k):
+            seg = a[j : j + n]
+            ok &= seg < 4
+            idx = idx * 4 + np.where(seg < 4, seg, 0)
+        c = np.bincount(idx[ok], minlength=4**k).astype(np.float32)
+        X[r] = c / max(c.sum(), 1.0)
+    return X
+
+
+def cpg_oe(seqs):
+    out = np.zeros(len(seqs), dtype=np.float32)
+    for i, s in enumerate(seqs):
+        L = len(s)
+        c, g, cg = s.count("C"), s.count("G"), s.count("CG")
+        out[i] = (cg / L) / (max(c, 1) / L * max(g, 1) / L)
+    return out
+
+
+def matched_mask(gc, oe, y, nb=8, seed=0):  # identical to notebooks 05/07
+    rng = np.random.default_rng(seed)
+    gb = np.digitize(gc, np.quantile(gc, np.linspace(0, 1, nb + 1)[1:-1]))
+    ob = np.digitize(oe, np.quantile(oe, np.linspace(0, 1, nb + 1)[1:-1]))
+    keep = np.zeros(len(y), dtype=bool)
+    for g in range(nb):
+        for o in range(nb):
+            cell = (gb == g) & (ob == o)
+            pi, ni = np.where(cell & (y == 1))[0], np.where(cell & (y == 0))[0]
+            n = min(len(pi), len(ni))
+            if n:
+                keep[rng.choice(pi, n, replace=False)] = True
+                keep[rng.choice(ni, n, replace=False)] = True
+    return keep
+
+
+def fast_auc(y, p):
+    n1 = int(y.sum())
+    n0 = len(y) - n1
+    r = rankdata(p)
+    return float((r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+
+
+def onehot_batch(idx):
+    return F.one_hot(idx.clamp(max=4), 5)[..., :4].float().permute(0, 2, 1)
+
+
+def revcomp(idx):
+    return torch.where(idx < 4, 3 - idx, idx).flip(-1)
+
+
+class ShallowCNN(nn.Module):
+    def __init__(self, n_filters=128, k=15):
+        super().__init__()
+        self.conv = nn.Conv1d(4, n_filters, k, padding=k // 2)
+        self.drop = nn.Dropout(0.3)
+        self.fc = nn.Linear(n_filters, 1)
+
+    def forward(self, x):
+        return self.fc(self.drop(F.relu(self.conv(x)).amax(-1))).squeeze(-1)
+
+
+class AttnCNN(nn.Module):
+    def __init__(self, n_filters=128, k=15, heads=4):
+        super().__init__()
+        self.conv1 = nn.Conv1d(4, n_filters, k, padding=k // 2)
+        self.pool = nn.MaxPool1d(4)
+        self.conv2 = nn.Conv1d(n_filters, n_filters, 7, padding=3)
+        self.attn = nn.MultiheadAttention(n_filters, heads, batch_first=True)
+        self.norm = nn.LayerNorm(n_filters)
+        self.drop = nn.Dropout(0.3)
+        self.fc = nn.Linear(n_filters * 2, 1)
+
+    def forward(self, x):
+        h = self.pool(F.relu(self.conv1(x)))
+        h = F.relu(self.conv2(h)).permute(0, 2, 1)
+        a, _ = self.attn(h, h, h, need_weights=False)
+        h = self.norm(h + a)
+        return self.fc(self.drop(torch.cat([h.mean(1), h.amax(1)], -1))).squeeze(-1)
+
+
+@torch.no_grad()
+def predict(model, X):
+    model.eval()
+    ps = []
+    for i in range(0, len(X), 1024):
+        xb = X[i : i + 1024].long()
+        with torch.autocast("cuda", enabled=DEV == "cuda"):
+            p = (torch.sigmoid(model(onehot_batch(xb))) + torch.sigmoid(model(onehot_batch(revcomp(xb))))) / 2
+        ps.append(p.float().cpu())
+    return torch.cat(ps).numpy()
+
+
+def train_cnn(make, Xtr, ytr, Xva, yva, seed):
+    """Xtr/Xva uint8 tensors already on DEV. Returns (model, best val AUROC, pseudo-epochs, optimiser steps)."""
+    torch.manual_seed(seed)
+    model = make().to(DEV)
+    opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-2)
+    sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="max", factor=0.5, patience=2)
+    scaler = torch.cuda.amp.GradScaler(enabled=DEV == "cuda")
+    n = len(Xtr)
+    steps_pe = max(math.ceil(n / BS), MIN_STEPS)
+    g = torch.Generator().manual_seed(seed)
+    queue, qi = torch.randperm(n, generator=g), 0
+    best, best_state, bad, steps = -1.0, None, 0, 0
+    for ep in range(MAX_PE):
+        model.train()
+        for _ in range(steps_pe):
+            if qi + BS > len(queue):
+                queue, qi = torch.randperm(n, generator=g), 0
+            b = queue[qi : qi + BS].to(DEV)
+            qi += BS
+            xb = Xtr[b].long()
+            flip = torch.rand(len(b), device=DEV) < 0.5
+            xb = torch.where(flip[:, None], revcomp(xb), xb)
+            with torch.autocast("cuda", enabled=DEV == "cuda"):
+                loss = F.binary_cross_entropy_with_logits(model(onehot_batch(xb)), ytr[b])
+            opt.zero_grad(set_to_none=True)
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
+            steps += 1
+        auc = fast_auc(yva, predict(model, Xva))
+        sched.step(auc)
+        if auc > best:
+            best, bad = auc, 0
+            best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+        else:
+            bad += 1
+            if bad >= PATIENCE:
+                break
+    model.load_state_dict(best_state)
+    return model, best, ep + 1, steps
+
+
+def fit_xgb(cfg, seed, Xtr, ytr, Xva, yva):
+    clf = xgb.XGBClassifier(n_estimators=100 if SMOKE else XCAP, tree_method="hist", device="cuda" if DEV == "cuda" else "cpu", n_jobs=-1, random_state=seed,
+                            early_stopping_rounds=XES, eval_metric="auc", **cfg)
+    return clf.fit(Xtr, ytr, eval_set=[(Xva, yva)], verbose=False)
+
+
+d = pd.read_parquet(DATA / f"{BIO}_gc_matched.parquet")
+seqs = d.sequence.tolist()
+y = d.label_binary.values.astype(int)
+tr, va, te = [(d.split == s).values for s in ("train", "val", "test")]
+print(f"[{time.time()-T0:.0f}s] {BIO}: train {tr.sum()} (pos {y[tr].sum()}) val {va.sum()} test {te.sum()}", flush=True)
+gc, oe = d.gc.values.astype(np.float64), cpg_oe(seqs)
+yt = y[te]
+SETS = {"full": np.ones(te.sum(), dtype=bool), "gc_cpg_matched": matched_mask(gc[te], oe[te], yt)}
+print("test sets:", {k: int(v.sum()) for k, v in SETS.items()}, flush=True)
+XK = kmer_features(seqs, 6)
+print(f"[{time.time()-T0:.0f}s] 6-mer features {XK.shape}", flush=True)
+ENCX = torch.from_numpy(encode(seqs)).to(DEV)
+tr_idx = np.where(tr)[0]
+va_idx, te_idx = np.where(va)[0], np.where(te)[0]
+Xva_c, Xte_c = ENCX[torch.from_numpy(va_idx).to(DEV)], ENCX[torch.from_numpy(te_idx).to(DEV)]
+yva = y[va_idx]
+ytr_all = y[tr_idx]
+
+
+def subset(seed, frac):
+    """Class-stratified, nested in frac for a given seed: prefix of a seeded permutation of each class."""
+    rng = np.random.default_rng(1000 + seed)
+    out = []
+    for c in (0, 1):
+        ci = np.where(ytr_all == c)[0]
+        out.append(rng.permutation(ci)[: max(2, int(round(frac * len(ci))))])
+    return tr_idx[np.sort(np.concatenate(out))]
+
+# %% [markdown]
+# ## Run (seed outermost so that a budget stop leaves equal seeds in every cell)
+
+# %%
+ROWS, SEARCH = [], []
+XSEL = {}
+round_s = 0.0
+
+
+def record(**kw):
+    ROWS.append(kw)
+    pd.DataFrame(ROWS).to_csv(OUT / "learning_curves_raw.csv", index=False)
+
+
+def evaluate(p):
+    return {f"auroc_{k}": fast_auc(yt[mk], p[mk]) for k, mk in SETS.items()}
+
+
+stopped_after = None
+for seed in SEEDS:
+    t_round = time.time()
+    if time.time() - T0 + round_s > BUDGET_S:
+        stopped_after = seed - 1
+        print(f"BUDGET STOP: next seed round (~{round_s:.0f}s) would pass {BUDGET_S}s; completed seeds {SEEDS[:SEEDS.index(seed)]}", flush=True)
+        break
+    for frac in FRACS:
+        idx = subset(seed, frac)
+        ytr_np = y[idx]
+        ytr_t = torch.from_numpy(ytr_np).float().to(DEV)
+        Xtr_c = ENCX[torch.from_numpy(idx).to(DEV)]
+        # XGBoost: the first seed chooses the configuration on validation AUROC; later seeds reuse it
+        cands = XCFG if seed == SEEDS[0] else {XSEL[frac]: XCFG[XSEL[frac]]}
+        best = None
+        xsec = 0
+        for cid, cfg in cands.items():
+            t1 = time.time()
+            clf = fit_xgb(cfg, seed, XK[idx], ytr_np, XK[va_idx], yva)
+            v = float(clf.best_score)
+            sec = round(time.time() - t1)
+            xsec += sec
+            SEARCH.append({"seed": seed, "frac": frac, "config": cid, "auroc_val": v, "best_iteration": int(clf.best_iteration), "hit_cap": int(clf.best_iteration) >= XCAP - 5, "seconds": sec})
+            if best is None or v > best[0]:
+                best = (v, cid, clf)
+            else:
+                del clf
+        v, cid, clf = best
+        XSEL.setdefault(frac, cid)
+        row = evaluate(clf.predict_proba(XK[te_idx])[:, 1])
+        record(seed=seed, frac=frac, n_train=len(idx), family="xgb_6mer", filters=0, config=cid, auroc_val=v, epochs=int(clf.best_iteration), steps=0, n_params=0, seconds=xsec, **row)
+        pd.DataFrame(SEARCH).to_csv(OUT / "xgb_search.csv", index=False)
+        print(f"[{time.time()-T0:.0f}s] seed{seed} f={frac} xgb {cid}: val {v:.4f} matched {row['auroc_gc_cpg_matched']:.4f} full {row['auroc_full']:.4f} ({xsec}s)", flush=True)
+        del clf
+        runs = [("shallow_cnn", nf, (lambda nf=nf: ShallowCNN(nf))) for nf in FILTERS] + [("attn_cnn", nf, (lambda nf=nf: AttnCNN(nf))) for nf in ATTN_FILTERS]
+        for fam, nf, make in runs:
+            t1 = time.time()
+            model, bv, nep, steps = train_cnn(make, Xtr_c, ytr_t, Xva_c, yva, seed)
+            row = evaluate(predict(model, Xte_c))
+            record(seed=seed, frac=frac, n_train=len(idx), family=fam, filters=nf, config=f"lr{LR:g}", auroc_val=bv, epochs=nep, steps=steps,
+                   n_params=sum(q.numel() for q in model.parameters()), seconds=round(time.time() - t1), **row)
+            print(f"[{time.time()-T0:.0f}s] seed{seed} f={frac} {fam}-{nf}: val {bv:.4f} matched {row['auroc_gc_cpg_matched']:.4f} full {row['auroc_full']:.4f} ({nep} pe, {steps} steps, {time.time()-t1:.0f}s)", flush=True)
+            del model
+            torch.cuda.empty_cache()
+        del Xtr_c
+    round_s = max(round_s, time.time() - t_round)
+    print(f"[{time.time()-T0:.0f}s] seed {seed} round took {time.time()-t_round:.0f}s", flush=True)
+
+# %% [markdown]
+# ## Summary and precommitted rule
+
+# %%
+R = pd.DataFrame(ROWS)
+R["model"] = np.where(R.family == "xgb_6mer", "xgb_6mer", R.family + "_" + R.filters.astype(str))
+done_seeds = sorted(R.seed.unique().tolist())
+tab = R.groupby(["model", "frac"]).agg(n_seeds=("seed", "nunique"), n_train=("n_train", "mean"), matched=("auroc_gc_cpg_matched", "mean"), matched_min=("auroc_gc_cpg_matched", "min"),
+                                      matched_max=("auroc_gc_cpg_matched", "max"), full=("auroc_full", "mean"), val=("auroc_val", "mean"), seconds=("seconds", "sum")).reset_index()
+tab.to_csv(OUT / "learning_curves_summary.csv", index=False)
+pd.set_option("display.width", 250, "display.max_columns", 30)
+print(tab.round(4).to_string(index=False))
+
+
+def verdict(cnn_model, setname="auroc_gc_cpg_matched"):
+    out = {}
+    for f in FRACS:
+        a = R[(R.model == cnn_model) & (R.frac == f)].set_index("seed")[setname]
+        b = R[(R.model == "xgb_6mer") & (R.frac == f)].set_index("seed")[setname]
+        s = a.index.intersection(b.index)
+        if len(s) == 0:
+            continue
+        g = (a[s] - b[s]).values
+        lab = "CNN ahead" if (g > 0).all() and g.mean() >= 0.005 else ("k-mer ahead" if (g < 0).all() and g.mean() <= -0.005 else "tie")
+        out[f] = {"gap_mean": float(g.mean()), "gap_min": float(g.min()), "gap_max": float(g.max()), "n_seeds": int(len(s)), "label": lab}
+    return out
+
+
+def crossover(v):
+    fs = sorted(v)
+    ahead = [v[f]["label"] == "CNN ahead" for f in fs]
+    for i in range(len(fs)):
+        if all(ahead[i:]):
+            return fs[i]
+    return None
+
+
+RULE = {}
+for cm in [c for c in R.model.unique() if c.startswith(("shallow_cnn_", "attn_cnn_"))]:
+    v = verdict(cm)
+    vf = verdict(cm, "auroc_full")
+    lo = [v[f]["label"] for f in (0.01, 0.03) if f in v]
+    top = v.get(1.0, {}).get("label")
+    if top != "CNN ahead":
+        outcome = "H0a (not CNN ahead at 100%)"
+    elif len(lo) == 2 and all(l == "CNN ahead" for l in lo) and all(x["label"] == "CNN ahead" for x in v.values()):
+        outcome = "H0b (CNN ahead at every size incl. 1% and 3%)"
+    elif len(lo) == 2 and all(l != "CNN ahead" for l in lo):
+        outcome = "H1 (crossover)"
+    else:
+        outcome = "partial"
+    RULE[cm] = {"matched": v, "full": vf, "crossover_size": crossover(v), "outcome": outcome}
+    print(cm, "->", outcome, "| crossover from frac", crossover(v), "|", {f: (round(x["gap_mean"], 4), x["label"]) for f, x in v.items()}, flush=True)
+sat = {}
+for mdl in R.model.unique():
+    s = tab[tab.model == mdl].set_index("frac").matched
+    if 0.3 in s.index and 1.0 in s.index:
+        sat[mdl] = float(s[1.0] - s[0.3])
+print("matched AUROC gain 30% -> 100%:", {k: round(v, 4) for k, v in sat.items()})
+json.dump({"smoke": SMOKE, "seeds_requested": SEEDS, "seeds_completed": done_seeds, "budget_stop_after_seed": stopped_after, "fracs": FRACS, "filters": FILTERS, "attn_filters": ATTN_FILTERS,
+           "lr": LR, "batch": BS, "patience": PATIENCE, "max_pseudo_epochs": MAX_PE, "min_steps_per_pseudo_epoch": MIN_STEPS, "xgb_configs": XCFG, "xgb_selected_per_frac": {str(k): v for k, v in XSEL.items()},
+           "xgb_cap": XCAP, "xgb_patience": XES, "rule": {k: {**v, "matched": {str(f): x for f, x in v["matched"].items()}, "full": {str(f): x for f, x in v["full"].items()}} for k, v in RULE.items()},
+           "gain_30_to_100_matched": sat, "device": DEV, "torch": torch.__version__, "xgboost": xgb.__version__, "runtime_s": round(time.time() - T0)}, open(OUT / "protocol.json", "w"), indent=1)
+print("done", round(time.time() - T0), "s")

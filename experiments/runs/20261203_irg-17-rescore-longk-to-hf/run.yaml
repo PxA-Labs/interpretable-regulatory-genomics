@@ -1,0 +1,17 @@
+run_id: 20261203_irg-17-rescore-longk-to-hf
+kernel: purvanshj009/irg-17-rescore-longk-to-hf
+notebook: kaggle/kernels/17-rescore-longk-to-hf/rescore_longk.ipynb
+inputs: [huggingface:PxALabs/irg-xgboost-longk (private at write time; downloaded inside Kaggle), kernel_output:purvanshj009/irg-02-package-dataset]
+accelerator: none (CPU)
+ran: 2026-12-03 (by the user, with the HF_TOKEN Kaggle secret)
+status: completed
+tolerance: 5e-4
+models_scored: 21 of 21
+manifest_mismatches: none
+max_abs_auroc_diff: 4.71e-08
+verdict: agrees
+results: docs/results/longk_rescore.md
+published: report files under verification/ landed and were listed on HF PxALabs/irg-xgboost-longk; rescore_report.md read publicly 2026-12-03
+log: not committed
+limits: re-score reuses the notebook-15 feature and matching code, so a bug shared with notebook 15 would not be detected. Per-model test AUROC had no recorded value to compare with.
+note: version 1 was queued by the Kaggle CLI when the agent pushed the kernel and ended in ERROR after about 30 s (log showed get_secret("HF_TOKEN") then an HTTP 400 / connection error; cause not confirmed, missing secret is an inference). Nothing was scored or pushed in that attempt. Whether the kernel edited the model card was not verified.

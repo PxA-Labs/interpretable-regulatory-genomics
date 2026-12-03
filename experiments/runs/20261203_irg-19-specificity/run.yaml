@@ -15,5 +15,5 @@ runtime_s: 2135
 kaggle_runs: v1 smoke (subsample 3000 positives per table, 37 s, GPU), v2 smoke after Amendment 1 (subsample 15000, 208 s, GPU), v3 full (2135 s, GPU); about 0.7 GPU-hours in total, ceiling 2
 results: docs/results/specificity_w21.md
 verdicts: prediction (a) falsified (0 of 3 biosamples), prediction (b) supported (both differences clear); see results/verdict.json
-per_window_predictions: results/specificity_preds_matched_oof.parquet (Kaggle kernel output only; not downloaded locally; pushed to the private HF run-records dataset by notebook 19b when its HF_TOKEN secret is attached)
-note: versions 1 and 2 were smoke runs on subsamples and are not results. Notebook 19b (push to HF) was pushed but errored without the HF_TOKEN secret, as intended; it has not uploaded anything.
+per_window_predictions: results/specificity_preds_matched_oof.parquet (Kaggle kernel output only; not downloaded locally; uploaded to HF by notebook 19b, see note)
+note: versions 1 and 2 were smoke runs on subsamples and are not results. Notebook 19b (push to HF) first ran without the HF_TOKEN secret and errored with nothing uploaded. The user then ran it on 2026-12-03 and it completed on Kaggle; the files landed and were listed on HF at PxALabs/irg-experiment-runs under runs/20261203_irg-19-specificity (being moved from the repo root). Visibility of that repo was not changed by the notebook.

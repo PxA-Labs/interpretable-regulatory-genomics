@@ -1,0 +1,271 @@
+smoke False torch 2.11.0+cu130 xgboost 3.4.1 cpus 4
+k562 114480 {'background': 57234, 'pELS': 26005, 'dELS': 16829, 'PLS': 14412} {'train': 81079, 'val': 17538, 'test': 15863}
+gm12878 128845 {'background': 64419, 'dELS': 25729, 'pELS': 25341, 'PLS': 13356} {'train': 91717, 'val': 20528, 'test': 16600}
+[71s] ENCFF660IHA: 589 MB in 55s md5 OK
+[116s] ENCFF328NMN: 613 MB in 45s md5 OK
+[173s] parsed ENCFF660IHA.bed.gz: 51,719,517 lines so far
+[230s] parsed ENCFF328NMN.bed.gz: 104,263,984 lines so far
+k562 {'lines': 104263984, 'frac_covered': 0.9870195667365479, 'median_calls_per_window': 101.0, 'mean_cov_per_call': 6.079079732844277, 'pct_min': 0.0, 'pct_max': 100.0}
+[278s] ENCFF570TIL: 647 MB in 45s md5 OK
+[331s] ENCFF614QHA: 642 MB in 53s md5 OK
+[390s] parsed ENCFF570TIL.bed.gz: 53,625,527 lines so far
+[448s] parsed ENCFF614QHA.bed.gz: 106,339,037 lines so far
+gm12878 {'lines': 106339037, 'frac_covered': 0.988202879428771, 'median_calls_per_window': 76.0, 'mean_cov_per_call': 7.06662604063266, 'pct_min': 0.0, 'pct_max': 100.0}
+[454s] ENCFF356LIU: 1 MB in 2s md5 OK
+[456s] ENCFF687SFB: 0 MB in 1s md5 OK
+[457s] ENCFF948CPI: 1 MB in 2s md5 OK
+[459s] ENCFF510FUM: 0 MB in 1s md5 OK
+[460s] ENCFF946ACA: 0 MB in 1s md5 OK
+[462s] ENCFF270NAL: 0 MB in 2s md5 OK
+[464s] ENCFF278GJK: 0 MB in 1s md5 OK
+[465s] ENCFF652BRY: 0 MB in 1s md5 OK
+[467s] ENCFF455ZLJ: 1 MB in 2s md5 OK
+[468s] ENCFF274BBE: 0 MB in 1s md5 OK
+[470s] ENCFF540AAP: 0 MB in 1s md5 OK
+[471s] ENCFF701QXK: 0 MB in 1s md5 OK
+[473s] ENCFF223MUF: 1 MB in 2s md5 OK
+[474s] ENCFF773OQL: 0 MB in 1s md5 OK
+[476s] ENCFF519CXF: 1 MB in 2s md5 OK
+[478s] ENCFF225TLP: 0 MB in 1s md5 OK
+[480s] ENCFF463GCH: 1 MB in 2s md5 OK
+[482s] ENCFF755HCK: 1 MB in 2s md5 OK
+[484s] ENCFF124HAC: 0 MB in 2s md5 OK
+[486s] ENCFF900NVQ: 1 MB in 3s md5 OK
+[488s] ENCFF492XUU: 1 MB in 2s md5 OK
+[489s] ENCFF302CPE: 0 MB in 1s md5 OK
+[492s] ENCFF543STN: 1 MB in 2s md5 OK
+[493s] ENCFF182YZG: 1 MB in 2s md5 OK
+[495s] ENCFF023ZUW: 0 MB in 1s md5 OK
+[497s] ENCFF452LDK: 0 MB in 1s md5 OK
+[498s] ENCFF453TIB: 0 MB in 2s md5 OK
+[500s] ENCFF717KGR: 0 MB in 2s md5 OK
+[502s] ENCFF953BTB: 0 MB in 2s md5 OK
+[503s] ENCFF556STK: 1 MB in 2s md5 OK
+           count      mean       std       min       25%       50%       75%  \
+biosample                                                                      
+gm12878     14.0  0.132697  0.114234  0.017983  0.057501  0.072145  0.224568   
+k562        16.0  0.225296  0.106510  0.058543  0.139883  0.207713  0.307213   
+
+                max  
+biosample            
+gm12878    0.346339  
+k562       0.430468  
+[631s] k562 H1/H3 bootstrap done
+[760s] gm12878 H1/H3 bootstrap done
+  biosample       class      n  frac_covered  mean_M  median_M  frac_M_below_0.2  mean_cpg_oe  mean_gc  median_calls
+0      k562         PLS  14412         1.000   0.050     0.013             0.939        0.747    0.625         256.0
+1      k562        pELS  26005         1.000   0.090     0.020             0.846        0.617    0.575         186.0
+2      k562        dELS  16829         1.000   0.217     0.167             0.561        0.303    0.502          59.0
+3      k562  background  57234         0.974   0.348     0.209             0.493        0.350    0.563          73.0
+4   gm12878         PLS  13356         1.000   0.064     0.014             0.907        0.720    0.611         254.0
+5   gm12878        pELS  25341         1.000   0.111     0.028             0.803        0.574    0.555         169.0
+6   gm12878        dELS  25729         0.999   0.257     0.200             0.500        0.257    0.469          47.0
+7   gm12878  background  64419         0.977   0.523     0.507             0.146        0.317    0.529          62.0
+   biosample      class                 stat  class_mean  matched_bg_mean  value  ci_lo  ci_hi
+0       k562        PLS  gap_M_vs_matched_bg       0.050            0.394 -0.343 -0.353 -0.334
+1       k562       pELS  gap_M_vs_matched_bg       0.090            0.384 -0.294 -0.303 -0.286
+2       k562       dELS  gap_M_vs_matched_bg       0.217            0.310 -0.094 -0.099 -0.090
+3       k562   PLS-dELS       gap_difference         NaN              NaN -0.250 -0.260 -0.240
+4       k562   PLS-pELS       gap_difference         NaN              NaN -0.050 -0.054 -0.045
+5       k562  pELS-dELS       gap_difference         NaN              NaN -0.200 -0.209 -0.192
+6    gm12878        PLS  gap_M_vs_matched_bg       0.064            0.411 -0.347 -0.356 -0.338
+7    gm12878       pELS  gap_M_vs_matched_bg       0.111            0.500 -0.389 -0.397 -0.381
+8    gm12878       dELS  gap_M_vs_matched_bg       0.257            0.519 -0.263 -0.266 -0.259
+9    gm12878   PLS-dELS       gap_difference         NaN              NaN -0.085 -0.094 -0.075
+10   gm12878   PLS-pELS       gap_difference         NaN              NaN  0.042  0.037  0.047
+11   gm12878  pELS-dELS       gap_difference         NaN              NaN -0.126 -0.135 -0.118
+        tf  n_exact_name_matrices      used
+0     CTCF                      3  MA1930.2
+1     E2F4                      1  MA0470.3
+2     ELF1                      1  MA0473.4
+3    EP300                      0          
+4    GABPA                      1  MA0062.4
+5      MAX                      1  MA0058.4
+6      MYC                      1  MA0147.4
+7     NFYA                      1  MA0060.4
+8     NRF1                      1  MA0506.3
+9   POLR2A                      0          
+10    REST                      1  MA0138.3
+11     SP1                      1  MA0079.5
+12    TAF1                      0          
+13    USF1                      1  MA0093.4
+14     YY1                      1  MA0095.4
+15  ZBTB33                      1  MA0527.2
+[775s] k562: scanned 63401 windows with 39 matrices in 15s
+[844s] k562 models done
+[859s] gm12878: scanned 67128 windows with 39 matrices in 15s
+[933s] gm12878 models done
+  biosample class  n_test_matched  auroc_base  auroc_plus_M    gain   ci_lo   ci_hi
+0      k562   PLS            2464      0.5421        0.8575  0.3154  0.2971  0.3327
+1      k562  pELS            5276      0.5310        0.8318  0.3009  0.2857  0.3148
+2      k562  dELS            4310      0.5347        0.7736  0.2389  0.2217  0.2540
+3   gm12878   PLS            2368      0.5691        0.9020  0.3329  0.3121  0.3564
+4   gm12878  pELS            5480      0.5339        0.8974  0.3635  0.3482  0.3775
+5   gm12878  dELS            5464      0.5256        0.8087  0.2831  0.2681  0.2960
+  biosample class  n_test_matched  n_train  auroc_base  gain_real  gain_real_lo  gain_real_hi  gain_ctrl1  gain_ctrl1_lo  gain_ctrl1_hi  gain_ctrl2  gain_ctrl2_lo  gain_ctrl2_hi  gain_real_minus_ctrl  gain_real_minus_ctrl_lo  gain_real_minus_ctrl_hi
+0      k562   PLS            2488    18660      0.5441     0.1360        0.1231        0.1511      0.0516         0.0404         0.0627      0.0878         0.0746         0.1005                0.0663                   0.0552                   0.0789
+1      k562  pELS            5340    21717      0.5325     0.0887        0.0792        0.0966      0.0614         0.0538         0.0688      0.0837         0.0750         0.0922                0.0161                   0.0088                   0.0232
+2      k562  dELS            4314    19555      0.5309     0.0862        0.0745        0.0990      0.0409         0.0315         0.0502      0.0524         0.0421         0.0623                0.0396                   0.0286                   0.0509
+3   gm12878   PLS            2388    18017      0.5649     0.1040        0.0914        0.1167      0.0297         0.0201         0.0393      0.0559         0.0438         0.0678                0.0612                   0.0511                   0.0715
+4   gm12878  pELS            5548    20702      0.5354     0.0821        0.0735        0.0903      0.0596         0.0519         0.0672      0.0697         0.0611         0.0782                0.0175                   0.0094                   0.0245
+5   gm12878  dELS            5478    21177      0.5225     0.0860        0.0747        0.0969      0.0287         0.0209         0.0369      0.0320         0.0246         0.0406                0.0557                   0.0445                   0.0656
+{
+ "H1": {
+  "per_biosample": {
+   "k562": {
+    "gap_PLS": -0.3434718000521485,
+    "gap_PLS_ci": [
+     -0.35309746009729653,
+     -0.33443649590834834
+    ],
+    "PLS_minus_dELS": -0.24971917584133016,
+    "diff_ci": [
+     -0.2595356045921933,
+     -0.24025178085114351
+    ],
+    "pass": true
+   },
+   "gm12878": {
+    "gap_PLS": -0.34740204929419416,
+    "gap_PLS_ci": [
+     -0.35648448605401173,
+     -0.33816079213545663
+    ],
+    "PLS_minus_dELS": -0.08473488164149984,
+    "diff_ci": [
+     -0.0939246178794328,
+     -0.075331633050286
+    ],
+    "pass": true
+   }
+  },
+  "verdict": "H1"
+ },
+ "H2": {
+  "PLS": {
+   "per_biosample": {
+    "k562": {
+     "gain": 0.3153573800387923,
+     "ci": [
+      0.29705487947437487,
+      0.3326967171863451
+     ],
+     "pass": true
+    },
+    "gm12878": {
+     "gain": 0.3328765579346239,
+     "ci": [
+      0.31205910274819515,
+      0.35644323789782123
+     ],
+     "pass": true
+    }
+   },
+   "pass": true
+  },
+  "dELS": {
+   "per_biosample": {
+    "k562": {
+     "gain": 0.23891774915079056,
+     "ci": [
+      0.22169113161377013,
+      0.2539506928444999
+     ],
+     "pass": true
+    },
+    "gm12878": {
+     "gain": 0.2830715863610932,
+     "ci": [
+      0.2681269096748802,
+      0.2959628389681578
+     ],
+     "pass": true
+    }
+   },
+   "pass": true
+  }
+ },
+ "H3": {
+  "per_biosample": {
+   "k562": {
+    "n_tf": 16,
+    "n_follow": 0,
+    "frac_follow": 0.0,
+    "n_dELS_ratio_gt1_ci": 16,
+    "follows": {
+     "CTCF": false,
+     "E2F4": false,
+     "ELF1": false,
+     "EP300": false,
+     "GABPA": false,
+     "MAX": false,
+     "MYC": false,
+     "NFYA": false,
+     "NRF1": false,
+     "POLR2A": false,
+     "REST": false,
+     "SP1": false,
+     "TAF1": false,
+     "USF1": false,
+     "YY1": false,
+     "ZBTB33": false
+    }
+   },
+   "gm12878": {
+    "n_tf": 14,
+    "n_follow": 1,
+    "frac_follow": 0.07142857142857142,
+    "n_dELS_ratio_gt1_ci": 14,
+    "follows": {
+     "CTCF": false,
+     "E2F4": false,
+     "ELF1": false,
+     "EP300": false,
+     "GABPA": false,
+     "MAX": false,
+     "NFYA": true,
+     "NRF1": false,
+     "POLR2A": false,
+     "REST": false,
+     "TAF1": false,
+     "USF1": false,
+     "YY1": false,
+     "ZBTB33": false
+    }
+   }
+  },
+  "gradient_claimed": false
+ },
+ "H4": {
+  "per_biosample": {
+   "k562": {
+    "gain_real": 0.08622260136107396,
+    "ci": [
+     0.07452957460230228,
+     0.09897246215982668
+    ],
+    "real_minus_ctrl": 0.03957003848775176,
+    "diff_ci": [
+     0.028642377016241744,
+     0.05094767049111752
+    ],
+    "pass": true
+   },
+   "gm12878": {
+    "gain_real": 0.08597941835382283,
+    "ci": [
+     0.07470223681305116,
+     0.09686109689907807
+    ],
+    "real_minus_ctrl": 0.0556592928853053,
+    "diff_ci": [
+     0.04454363535164703,
+     0.06557920555694344
+    ],
+    "pass": true
+   }
+  },
+  "pass": true
+ }
+}
+done 934 s

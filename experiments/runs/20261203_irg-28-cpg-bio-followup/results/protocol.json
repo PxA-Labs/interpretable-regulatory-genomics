@@ -1,0 +1,41 @@
+{
+ "smoke": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "bootstrap": 500,
+ "min_reads": 10,
+ "min_calls": 3,
+ "h4_train_cap": 30000,
+ "wgbs_files": {
+  "k562": [
+   [
+    "ENCFF660IHA",
+    "b942bcb20f7c8f969f57d5f6c4ea8ac3"
+   ],
+   [
+    "ENCFF328NMN",
+    "4675320ae32ea166ad4de06b37220542"
+   ]
+  ],
+  "gm12878": [
+   [
+    "ENCFF570TIL",
+    "024581714bc2289e08faedd2e335f3e8"
+   ],
+   [
+    "ENCFF614QHA",
+    "c21abade0e713685807dadd863f9e49f"
+   ]
+  ]
+ },
+ "n_chip_files": 30,
+ "n_motifs": 13,
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "python": "3.13.16",
+ "cpus": 4,
+ "runtime_s": 934
+}

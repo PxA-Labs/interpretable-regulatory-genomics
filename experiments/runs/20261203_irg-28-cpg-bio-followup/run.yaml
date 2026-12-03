@@ -1,0 +1,18 @@
+run_id: 20261203_irg-28-cpg-bio-followup
+experiment: W4.3
+kernel: purvanshj009/irg-28-cpg-bio-followup
+kernel_version: 4
+notebook: kaggle/kernels/28-cpg-bio-followup/28_cpg_bio_followup.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset, dataset:purvanshj009/irg-jaspar2024, "ENCODE WGBS ENCSR765JPC (K562) and ENCSR890UQO (GM12878), files ENCFF660IHA ENCFF328NMN ENCFF570TIL ENCFF614QHA", "30 ENCODE TF ChIP-seq optimal-IDR peak files (docs/data/w43_sources.md)"]
+accelerator: none (CPU, 4 cores, internet on; no GPU used)
+gpu_hours: 0
+runtime_s: 934
+smoke_runs: "kernel version 1 and 2 failed in under 1 minute on a wrong download URL (my bug, fixed); version 3 was the smoke run (CPU, 198 s, 4,000 windows per split, 1 WGBS replicate per biosample, 20 bootstrap replicates, 1 seed): every analysis path ran. Not a result."
+seeds: [0, 1, 2]
+bootstrap_replicates: 500
+md5: all 4 WGBS files and 30 peak files match the ENCODE API md5
+windows: "k562 114,480; gm12878 128,845 (all splits)"
+models: none saved (XGBoost fit inside the notebook for H2 and H4, not exported)
+per_window_outputs: results/windows_annotated_<biosample>.parquet (Kaggle kernel output only; not downloaded locally)
+results: docs/results/cpg_bio_followup.md
+note: Hypotheses and decision rules are in the notebook header, written before any run. Header says 14-15 TF peak sets per biosample; the actual numbers are 16 (K562) and 14 (GM12878).

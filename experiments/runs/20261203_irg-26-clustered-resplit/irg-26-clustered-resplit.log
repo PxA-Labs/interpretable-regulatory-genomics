@@ -1,0 +1,93 @@
+[{"stream_name":"stderr","time":6.783643721,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.783684892,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.693526608,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.693553088,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.693564187,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.693568045,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.292272305000001,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.292300304,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.292305153,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.292308559,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.325789692,"data":"26a protocol: {'primary': {'tau': 0.2, 'cap_ok_values': [0.2, 0.3, 0.5], 'precision_ok_values': [0.1, 0.15, 0.2, 0.3, 0.5], 'rule_satisfied': True}, 'alignment_tools': ['blastn: 2.12.0+ (blastn, task blastn, e-value 1e-5, default DUST)', 'minimap2 via mappy 2.31 (map-ont, k=11, w=5, best_n=50)', 'Biopython 1.88 PairwiseAligner local (match 1, mismatch -2, gap open -3, extend -1), both strands'], 'H2_at_primary_tau_gm12878': False, 'smoke': False}\n"}
+,{"stream_name":"stdout","time":20.636018724,"data":"device cuda smoke False xgboost 3.4.1 torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":33.293185078,"data":"[15s] tcell chromosome: train 59568 val 13190 test 12422 (pos rate train 0.500 test 0.500), matched 6514\n"}
+,{"stream_name":"stdout","time":342.793333777,"data":"[325s] tcell chromosome seed 0: xgb_k6 0.888, shallow_cnn 0.882, attn_cnn 0.879\n"}
+,{"stream_name":"stdout","time":447.250180615,"data":"[429s] tcell chromosome seed 1: attn_cnn 0.879, xgb_k6 0.888, shallow_cnn 0.880\n"}
+,{"stream_name":"stdout","time":556.96503011,"data":"[539s] tcell chromosome seed 2: shallow_cnn 0.880, xgb_k6 0.889, shallow_cnn 0.883\n"}
+,{"stream_name":"stdout","time":557.084545506,"data":"[539s] tcell cluster: train 59568 val 13190 test 12422 (pos rate train 0.593 test 0.277), matched 6052\n"}
+,{"stream_name":"stdout","time":853.059031721,"data":"[835s] tcell cluster seed 0: xgb_k6 0.832, shallow_cnn 0.826, attn_cnn 0.834\n"}
+,{"stream_name":"stdout","time":962.377604238,"data":"[944s] tcell cluster seed 1: attn_cnn 0.834, xgb_k6 0.835, shallow_cnn 0.829\n"}
+,{"stream_name":"stdout","time":1071.959441279,"data":"[1054s] tcell cluster seed 2: shallow_cnn 0.829, xgb_k6 0.835, shallow_cnn 0.829\n"}
+,{"stream_name":"stdout","time":1089.011676013,"data":"[1071s] tcell gaps: [{'family': 'xgb_k6', 'gap': 0.0529, 'ci_lo': 0.0411, 'ci_hi': 0.0663}, {'family': 'shallow_cnn', 'gap': 0.0524, 'ci_lo': 0.0398, 'ci_hi': 0.0664}, {'family': 'attn_cnn', 'gap': 0.0448, 'ci_lo': 0.0321, 'ci_hi': 0.0582}]\n"}
+,{"stream_name":"stdout","time":1107.062087264,"data":"[1089s] k562 chromosome: train 81079 val 17538 test 15863 (pos rate train 0.500 test 0.500), matched 9940\n"}
+,{"stream_name":"stdout","time":1507.071191933,"data":"[1489s] k562 chromosome seed 0: xgb_k6 0.867, shallow_cnn 0.863, attn_cnn 0.861\n"}
+,{"stream_name":"stdout","time":1653.240169544,"data":"[1635s] k562 chromosome seed 1: attn_cnn 0.861, xgb_k6 0.867, shallow_cnn 0.860\n"}
+,{"stream_name":"stdout","time":1786.680343656,"data":"[1768s] k562 chromosome seed 2: shallow_cnn 0.860, xgb_k6 0.866, shallow_cnn 0.860\n"}
+,{"stream_name":"stdout","time":1786.824016258,"data":"[1769s] k562 cluster: train 81079 val 17538 test 15863 (pos rate train 0.608 test 0.230), matched 6984\n"}
+,{"stream_name":"stdout","time":2185.295327434,"data":"[2167s] k562 cluster seed 0: xgb_k6 0.811, shallow_cnn 0.814, attn_cnn 0.791\n"}
+,{"stream_name":"stdout","time":2330.510288618,"data":"[2312s] k562 cluster seed 1: attn_cnn 0.791, xgb_k6 0.811, shallow_cnn 0.806\n"}
+,{"stream_name":"stdout","time":2468.427834197,"data":"[2450s] k562 cluster seed 2: shallow_cnn 0.806, xgb_k6 0.811, shallow_cnn 0.806\n"}
+,{"stream_name":"stdout","time":2488.790221795,"data":"[2470s] k562 gaps: [{'family': 'xgb_k6', 'gap': 0.0539, 'ci_lo': 0.0394, 'ci_hi': 0.0675}, {'family': 'shallow_cnn', 'gap': 0.0504, 'ci_lo': 0.0365, 'ci_hi': 0.066}, {'family': 'attn_cnn', 'gap': 0.0695, 'ci_lo': 0.0553, 'ci_hi': 0.0842}]\n"}
+,{"stream_name":"stdout","time":2507.558950497,"data":"[2489s] gm12878 chromosome: train 91717 val 20528 test 16600 (pos rate train 0.500 test 0.500), matched 11274\n"}
+,{"stream_name":"stdout","time":2972.039222034,"data":"[2954s] gm12878 chromosome seed 0: xgb_k6 0.841, shallow_cnn 0.839, attn_cnn 0.848\n"}
+,{"stream_name":"stdout","time":3138.862489994,"data":"[3121s] gm12878 chromosome seed 1: attn_cnn 0.848, xgb_k6 0.839, shallow_cnn 0.840\n"}
+,{"stream_name":"stdout","time":3306.00048631,"data":"[3288s] gm12878 chromosome seed 2: shallow_cnn 0.840, xgb_k6 0.840, shallow_cnn 0.839\n"}
+,{"stream_name":"stdout","time":3306.154304198,"data":"[3288s] gm12878 cluster: train 91717 val 20528 test 16600 (pos rate train 0.600 test 0.257), matched 8400\n"}
+,{"stream_name":"stdout","time":3757.057640151,"data":"[3739s] gm12878 cluster seed 0: xgb_k6 0.797, shallow_cnn 0.802, attn_cnn 0.801\n"}
+,{"stream_name":"stdout","time":3917.228988173,"data":"[3899s] gm12878 cluster seed 1: attn_cnn 0.801, xgb_k6 0.794, shallow_cnn 0.798\n"}
+,{"stream_name":"stdout","time":4084.588147855,"data":"[4066s] gm12878 cluster seed 2: shallow_cnn 0.798, xgb_k6 0.795, shallow_cnn 0.801\n"}
+,{"stream_name":"stdout","time":4108.651477741,"data":"[4090s] gm12878 gaps: [{'family': 'xgb_k6', 'gap': 0.0428, 'ci_lo': 0.0316, 'ci_hi': 0.0544}, {'family': 'shallow_cnn', 'gap': 0.0368, 'ci_lo': 0.0248, 'ci_hi': 0.0487}, {'family': 'attn_cnn', 'gap': 0.0463, 'ci_lo': 0.035, 'ci_hi': 0.0584}]\n"}
+,{"stream_name":"stdout","time":4108.693200768,"data":"biosamples satisfying H1 (gap \u003e 0.01 and CI lower \u003e 0): {'shallow_cnn': 3, 'xgb_k6': 3}\n"}
+,{"stream_name":"stdout","time":4108.693224571,"data":"biosamples satisfying H0 (CI upper \u003c= 0.01): {'shallow_cnn': 0, 'xgb_k6': 0}\n"}
+,{"stream_name":"stdout","time":4108.693230681,"data":"VERDICT: H1 | H2 (26a, GM12878 primary tau): False\n"}
+,{"stream_name":"stdout","time":4108.693235758,"data":"biosample     scheme      family  set     n  auroc_ensemble  auroc_seed_mean\n"}
+,{"stream_name":"stdout","time":4108.693260738,"data":"    tcell chromosome      xgb_k6 full 12422          0.8921           0.8883\n"}
+,{"stream_name":"stdout","time":4108.693269388,"data":"    tcell chromosome shallow_cnn full 12422          0.8850           0.8818\n"}
+,{"stream_name":"stdout","time":4108.693274909,"data":"    tcell chromosome    attn_cnn full 12422          0.8792           0.8792\n"}
+,{"stream_name":"stdout","time":4108.69327952,"data":"    tcell    cluster      xgb_k6 full 12422          0.8392           0.8340\n"}
+,{"stream_name":"stdout","time":4108.693295579,"data":"    tcell    cluster shallow_cnn full 12422          0.8326           0.8279\n"}
+,{"stream_name":"stdout","time":4108.693299419,"data":"    tcell    cluster    attn_cnn full 12422          0.8344           0.8344\n"}
+,{"stream_name":"stdout","time":4108.693303047,"data":"     k562 chromosome      xgb_k6 full 15863          0.8715           0.8670\n"}
+,{"stream_name":"stdout","time":4108.693306901,"data":"     k562 chromosome shallow_cnn full 15863          0.8658           0.8612\n"}
+,{"stream_name":"stdout","time":4108.693310947,"data":"     k562 chromosome    attn_cnn full 15863          0.8606           0.8606\n"}
+,{"stream_name":"stdout","time":4108.693314759,"data":"     k562    cluster      xgb_k6 full 15863          0.8176           0.8112\n"}
+,{"stream_name":"stdout","time":4108.693318306,"data":"     k562    cluster shallow_cnn full 15863          0.8154           0.8087\n"}
+,{"stream_name":"stdout","time":4108.693322208,"data":"     k562    cluster    attn_cnn full 15863          0.7911           0.7911\n"}
+,{"stream_name":"stdout","time":4108.693326423,"data":"  gm12878 chromosome      xgb_k6 full 16600          0.8450           0.8399\n"}
+,{"stream_name":"stdout","time":4108.693330177,"data":"  gm12878 chromosome shallow_cnn full 16600          0.8449           0.8393\n"}
+,{"stream_name":"stdout","time":4108.693333837,"data":"  gm12878 chromosome    attn_cnn full 16600          0.8476           0.8476\n"}
+,{"stream_name":"stdout","time":4108.693337537,"data":"  gm12878    cluster      xgb_k6 full 16600          0.8022           0.7953\n"}
+,{"stream_name":"stdout","time":4108.693341537,"data":"  gm12878    cluster shallow_cnn full 16600          0.8080           0.8003\n"}
+,{"stream_name":"stdout","time":4108.693345119,"data":"  gm12878    cluster    attn_cnn full 16600          0.8013           0.8013\n"}
+,{"stream_name":"stdout","time":4108.693348848,"data":"biosample                                       kind      family     gap   ci_lo   ci_hi  primary_tau\n"}
+,{"stream_name":"stdout","time":4108.693352783,"data":"    tcell                   chromosome_minus_cluster      xgb_k6  0.0529  0.0411  0.0663          0.2\n"}
+,{"stream_name":"stdout","time":4108.693357057,"data":"    tcell                   chromosome_minus_cluster shallow_cnn  0.0524  0.0398  0.0664          0.2\n"}
+,{"stream_name":"stdout","time":4108.693362887,"data":"    tcell                   chromosome_minus_cluster    attn_cnn  0.0448  0.0321  0.0582          0.2\n"}
+,{"stream_name":"stdout","time":4108.69336728,"data":"    tcell shallow_cnn_minus_xgb_k6_within_chromosome shallow_cnn -0.0070 -0.0116 -0.0026          0.2\n"}
+,{"stream_name":"stdout","time":4108.693371128,"data":"    tcell    attn_cnn_minus_xgb_k6_within_chromosome    attn_cnn -0.0129 -0.0178 -0.0080          0.2\n"}
+,{"stream_name":"stdout","time":4108.693374702,"data":"    tcell    shallow_cnn_minus_xgb_k6_within_cluster shallow_cnn -0.0065 -0.0119 -0.0016          0.2\n"}
+,{"stream_name":"stdout","time":4108.693378168,"data":"    tcell       attn_cnn_minus_xgb_k6_within_cluster    attn_cnn -0.0048 -0.0103  0.0012          0.2\n"}
+,{"stream_name":"stdout","time":4108.693382563,"data":"     k562                   chromosome_minus_cluster      xgb_k6  0.0539  0.0394  0.0675          0.2\n"}
+,{"stream_name":"stdout","time":4108.693386582,"data":"     k562                   chromosome_minus_cluster shallow_cnn  0.0504  0.0365  0.0660          0.2\n"}
+,{"stream_name":"stdout","time":4108.693390843,"data":"     k562                   chromosome_minus_cluster    attn_cnn  0.0695  0.0553  0.0842          0.2\n"}
+,{"stream_name":"stdout","time":4108.693395071,"data":"     k562 shallow_cnn_minus_xgb_k6_within_chromosome shallow_cnn -0.0057 -0.0097 -0.0021          0.2\n"}
+,{"stream_name":"stdout","time":4108.693404645,"data":"     k562    attn_cnn_minus_xgb_k6_within_chromosome    attn_cnn -0.0109 -0.0158 -0.0063          0.2\n"}
+,{"stream_name":"stdout","time":4108.69340887,"data":"     k562    shallow_cnn_minus_xgb_k6_within_cluster shallow_cnn -0.0022 -0.0075  0.0031          0.2\n"}
+,{"stream_name":"stdout","time":4108.693412717,"data":"     k562       attn_cnn_minus_xgb_k6_within_cluster    attn_cnn -0.0265 -0.0326 -0.0206          0.2\n"}
+,{"stream_name":"stdout","time":4108.693416702,"data":"  gm12878                   chromosome_minus_cluster      xgb_k6  0.0428  0.0316  0.0544          0.2\n"}
+,{"stream_name":"stdout","time":4108.693421043,"data":"  gm12878                   chromosome_minus_cluster shallow_cnn  0.0368  0.0248  0.0487          0.2\n"}
+,{"stream_name":"stdout","time":4108.6934254,"data":"  gm12878                   chromosome_minus_cluster    attn_cnn  0.0463  0.0350  0.0584          0.2\n"}
+,{"stream_name":"stdout","time":4108.693429147,"data":"  gm12878 shallow_cnn_minus_xgb_k6_within_chromosome shallow_cnn -0.0001 -0.0048  0.0042          0.2\n"}
+,{"stream_name":"stdout","time":4108.693432935,"data":"  gm12878    attn_cnn_minus_xgb_k6_within_chromosome    attn_cnn  0.0026 -0.0022  0.0075          0.2\n"}
+,{"stream_name":"stdout","time":4108.693436783,"data":"  gm12878    shallow_cnn_minus_xgb_k6_within_cluster shallow_cnn  0.0058  0.0008  0.0110          0.2\n"}
+,{"stream_name":"stdout","time":4108.693440585,"data":"  gm12878       attn_cnn_minus_xgb_k6_within_cluster    attn_cnn -0.0009 -0.0063  0.0048          0.2\n"}
+,{"stream_name":"stdout","time":4108.693444419,"data":"done 4090 s\n"}
+,{"stream_name":"stderr","time":4114.75882807,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4114.75886995,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4114.923585746,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4114.923628574,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4115.747995969,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4115.827714462,"data":"[NbConvertApp] Writing 40199 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4118.462998422,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4119.117031743,"data":"[NbConvertApp] Writing 417921 bytes to __results__.html\n"}
+]

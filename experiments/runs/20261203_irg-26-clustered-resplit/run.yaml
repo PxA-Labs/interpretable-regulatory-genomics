@@ -1,0 +1,18 @@
+run_id: 20261203_irg-26-clustered-resplit
+kernel: purvanshj009/irg-26-clustered-resplit
+kernel_version: 2
+notebook: kaggle/kernels/26-clustered-resplit/26_clustered_resplit.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset, kernel_output:purvanshj009/irg-11-xgb-wide, kernel_output:purvanshj009/irg-26a-cluster-validate (v4), dataset:purvanshj009/irg-repeat-coverage]
+split_schemes: [chromosome (train chr1-14,X,Y; val chr15-18; test chr19-22), cluster (8-mer Jaccard >= 0.2 components, whole clusters per split)]
+seeds: {xgb_k6: [0, 1, 2], shallow_cnn: [0, 1, 2], attn_cnn: [0]}
+xgboost: notebook-11 selected configuration per biosample with learning_rate 0.1; cap 1000 trees, patience 50, max_bin 64
+cnn: lr 1e-3, AdamW, batch 256, at most 20 epochs, patience 5, reverse-complement augmentation and strand-averaged prediction
+bootstrap: 500 cluster-bootstrap replicates, the two test sets resampled independently
+accelerator: GPU (Tesla T4; XGBoost device=cuda, torch cuda)
+runtime_s: 4090
+gpu_hours_this_track: about 1.2 (full run 4,090 s + smoke run 274 s; the 26a clustering kernel is CPU only and is not counted)
+smoke: kernel version 1 (1 epoch, 30 trees, 1 seed, full tables; 274 s) is a pipeline check and not a result
+results: docs/results/clustered_resplit.md
+models: HF push kernel irg-26b-push-clustered-resplit-to-hf was run by the user on 2026-12-03 and completed on Kaggle; files landed and were listed on HF in PxALabs/irg-clustered-resplit-models (private); weights are also in the Kaggle kernel output (/kaggle/working/models)
+per_window_predictions: results/preds_<biosample>_<scheme>.parquet (Kaggle kernel output only; not downloaded locally)
+note: precommitted hypotheses and rule are in the notebook header; two amendments (tau grid, budget) were written after the 26a smoke run and the 26 smoke run respectively and before any result, and are marked AMENDMENT in the header.

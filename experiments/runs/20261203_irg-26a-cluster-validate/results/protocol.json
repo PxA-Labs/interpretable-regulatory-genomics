@@ -1,0 +1,39 @@
+{
+ "primary": {
+  "tau": 0.2,
+  "cap_ok_values": [
+   0.2,
+   0.3,
+   0.5
+  ],
+  "precision_ok_values": [
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "rule_satisfied": true
+ },
+ "taus": [
+  0.1,
+  0.15,
+  0.2,
+  0.3,
+  0.5
+ ],
+ "k": 8,
+ "canonical": true,
+ "alignment_tools": [
+  "blastn: 2.12.0+ (blastn, task blastn, e-value 1e-5, default DUST)",
+  "minimap2 via mappy 2.31 (map-ont, k=11, w=5, best_n=50)",
+  "Biopython 1.88 PairwiseAligner local (match 1, mismatch -2, gap open -3, extend -1), both strands"
+ ],
+ "validation_sample": 4000,
+ "reference_tool": "blast",
+ "supported_definition": "local alignment >= 100 bp at >= 70% identity (BLAST e-value <= 1e-5)",
+ "H2_at_primary_tau_gm12878": false,
+ "smoke": false,
+ "cpus": 4,
+ "runtime_s": 4936
+}

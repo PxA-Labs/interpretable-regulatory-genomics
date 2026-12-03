@@ -27,7 +27,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Notebook 15: longer and spaced k-mer XGBoost vs the GM12878 CNN edge ([#108](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/108)) by @purvanshjoshi on 2026-11-21
 
-### Added
+
+- Notebook 29: learning curves, CNN vs k-mer XGBoost (W4.4) ([#124](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/124)) by @purvanshjoshi on 2026-12-03
 - Phase 2 visualizations and CNN filter motifs ([#3](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/3))
 - Tomtom Motif Matching Results ([#7](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/7))
 - PDF format of Tomtom results ([#8](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/8))

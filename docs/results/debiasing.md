@@ -2,6 +2,8 @@
 
 Run `20261203_irg-27-debiasing` (Kaggle v2, GPU T4, 4,414 s). Hypotheses and the decision rule are in the notebook header and were committed before any run. All numbers below are read from `experiments/runs/20261203_irg-27-debiasing/results/`. Intervals are 95% window bootstraps on the 3-seed ensemble (500 replicates); they do not include training-seed variance.
 
+> Amendment 2026-12-03 (post-audit, the committed notebook header and precommitted rule are unchanged): the notebook header states that matched-set AUROC is "0.09-0.17 lower than on the full test set", attributed to notebooks 05, 08 and 13. That range is not traced to a committed output in this PR. The baselines in this run give full minus matched AUROC of 0.103 (K562 CNN), 0.098 (K562 XGB), 0.084 (GM12878 CNN) and 0.090 (GM12878 XGB) (`auroc_ensemble.csv`). Use these values. The matched set is also a sub-population that drops easy extreme-composition windows, so the gap is not purely the shortcut (`docs/results/cpg_ablation.md`).
+
 ## Question
 
 Notebooks 05, 08 and 13 show that GC and CpG o/e carry much of the signal. If the composition shortcut is removed at training time, does AUROC on the GC+CpG-matched test set improve, and what does it cost on the full set and per element class? Biosamples: K562 and GM12878 (T-cell not run, to keep the supplement small).
@@ -69,17 +71,17 @@ PLS and pELS lose most on the full set (composition explains a large part of the
 | GM12878 | reweight | 0.756 | 0.521 |
 | GM12878 | matched | 0.748 | 0.456 |
 
-Reweight and matched reduce linearly decodable CpG o/e substantially and GC modestly. GC is still decodable (R2 about 0.73-0.76), so these arms do not remove composition information from the features; they reduce its use for the label. The GRL adversary did not remove GC or CpG information in GM12878 (R2 not lower than baseline) and only partly in K562, while task performance collapsed.
+Reweight and matched reduce linearly decodable CpG o/e substantially and GC modestly. GC is still decodable (R2 about 0.73-0.76), so these arms do not remove composition information from the features. Whether they reduce its use for the label is a hypothesis: no test of label reliance on composition was run (the per-class and matched-set results are consistent with it, not proof). The GRL adversary did not remove GC or CpG information in GM12878 (R2 not lower than baseline) and only partly in K562, while task performance collapsed.
 
 ## Why the GRL arm failed (what is and is not known)
 
-GRL runs stopped early (6-22 epochs) with matched validation AUROC of 0.60-0.65, much lower than the other arms. The adversary saw all training windows, whose label is correlated with composition, so a strong reversal pushes against the label signal itself; the lambda of 1.0 was not swept. I did not run diagnostics on the adversary loss or lambda sensitivity, so whether a gentler or label-conditional adversary would work is untested. This arm should be read as "this plain GRL configuration failed", not "gradient reversal cannot work".
+GRL runs stopped early (6-22 epochs) with matched validation AUROC of 0.60-0.65, much lower than the other arms. The adversary saw all training windows, whose label is correlated with composition, so a strong reversal may push against the label signal itself (a hypothesis, not tested); the lambda of 1.0 was not swept. I did not run diagnostics on the adversary loss or lambda sensitivity, so whether a gentler or label-conditional adversary would work is untested. This arm should be read as "this plain GRL configuration failed", not "gradient reversal cannot work".
 
 ## Limitations and caveats
 
-- One CNN architecture, fixed learning rate and no per-arm tuning; baseline and reweight CNNs reached the 30-epoch cap in nearly all runs (one GM12878 reweight run stopped at 29), so some arms may be under-trained.
+- One CNN architecture, fixed learning rate and no per-arm tuning; baseline, reweight and matched-arm CNNs reached the 30-epoch cap in nearly all runs (baseline 6 of 6, matched 6 of 6, reweight 5 of 6; one GM12878 reweight run stopped at 29; `train_log.csv`), so these arms, including the matched arm, may be under-trained. GRL runs stopped early (6-22 epochs).
 - 3 seeds; bootstrap intervals are over test windows and exclude seed variance; per-seed values are in `train_log.csv`.
 - The matched-set gain is partly what checkpoint selection and the matched-arm training optimise (same construct); the probe and per-class results are the checks that go beyond it.
 - Matching uses 8x8 quantile cells; other binnings or additional covariates (repeat content, k-mer structure) were not examined. T-cell was not run.
 - A better matched-set score does not show the remaining signal is regulatory; labels are cCRE annotations (docs/research/novelty_and_next_experiments.md section 5).
-- Models are to be pushed to the private repo `PxALabs/irg-debiased` by kernel `irg-27b-push-debiased-to-hf`, which needs the HF_TOKEN secret and has not been run successfully.
+- Models: the push kernel `irg-27b-push-debiased-to-hf` (CPU) was run by the user on 2026-12-03 and completed on Kaggle; the files landed on Hugging Face and were listed there (`PxALabs/irg-debiased`, private). Earlier agent attempts to run it failed on the missing HF_TOKEN secret and uploaded nothing. The HF contents were not re-verified file by file in this PR.

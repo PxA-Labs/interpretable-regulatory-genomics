@@ -15,8 +15,8 @@ bootstrap_replicates: 500
 accelerator: GPU (Kaggle T4)
 runtime_s: 4414
 smoke_runtime_s: 31 (kernel version 1, plumbing check only; see smoke_v1/)
-kaggle_gpu_hours_total: about 1.25 (full run 4414 s plus smoke and notebook startup/conversion overhead)
+kaggle_gpu_hours_total: about 1.25 (estimate; only the 4414 s full run and 31 s smoke are logged, startup/conversion overhead is not measured)
 results: docs/results/debiasing.md
-models: huggingface PxALabs/irg-debiased (private; to be pushed from inside Kaggle by kernel irg-27b-push-debiased-to-hf, NOT run: needs the HF_TOKEN secret ticked by the user)
+models: huggingface PxALabs/irg-debiased (private). Pushed from inside Kaggle by kernel irg-27b-push-debiased-to-hf (CPU), run by the user on 2026-12-03; completed on Kaggle and the files landed and were listed on HF. Two earlier agent attempts failed on the missing HF_TOKEN secret and uploaded nothing.
 per_window_predictions: results/preds_<biosample>.parquet (Kaggle kernel output only; not downloaded locally)
-note: version 1 was a smoke run (subsampled, 2 epochs, 30 trees) and is not a result. Hypotheses and the decision rule are in the notebook header, written before the run. All 30-epoch baseline and reweight CNN runs reached the epoch cap.
+note: version 1 was a smoke run (subsampled, 2 epochs, 30 trees) and is not a result. Hypotheses and the decision rule are in the notebook header, written before the run. CNN runs reached the 30-epoch cap in 17 of 18 baseline, reweight and matched runs (GM12878 reweight seed 0 stopped at 29); GRL runs stopped early (6-22 epochs). Matched-arm CNNs also hit the cap, so they may be under-trained. Header statement that matched AUROC is 0.09-0.17 lower than full is not traced to committed outputs; see the amendment in docs/results/debiasing.md.

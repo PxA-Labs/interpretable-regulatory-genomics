@@ -1,0 +1,60 @@
+[{"stream_name":"stderr","time":9.964275804,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.96433216,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.964339852,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.964344847,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.810336772,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.8103783,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.810384265,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.810389255,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":33.752392365,"data":"smoke False procs 8\n"}
+,{"stream_name":"stdout","time":37.904028912,"data":"p100 {'url': 'https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP100way/hg38.phyloP100way.bw', 'content_range': 'bytes 0-15/9870053206', 'last_modified': 'Fri, 08 May 2015 22:37:42 GMT', 'bigwig_type_is_bigwig': True, 'chr1_len': 248956422}\n"}
+,{"stream_name":"stdout","time":41.534824219,"data":"p30 {'url': 'https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP30way/hg38.phyloP30way.bw', 'content_range': 'bytes 0-15/8400229101', 'last_modified': 'Mon, 06 Nov 2017 21:42:47 GMT', 'bigwig_type_is_bigwig': True, 'chr1_len': 248956422}\n"}
+,{"stream_name":"stdout","time":45.188399171,"data":"p241 {'url': 'https://hgdownload.soe.ucsc.edu/goldenPath/hg38/cactus241way/cactus241way.phyloP.bw', 'content_range': 'bytes 0-15/9644660543', 'last_modified': 'Mon, 10 May 2021 19:28:33 GMT', 'bigwig_type_is_bigwig': True, 'chr1_len': 248956422}\n"}
+,{"stream_name":"stdout","time":51.594484487,"data":"rows 328505 unique windows 205224 {'gm12878': {'test': 16600, 'train': 91717, 'val': 20528}, 'k562': {'test': 15863, 'train': 81079, 'val': 17538}, 'tcell': {'test': 12422, 'train': 59568, 'val': 13190}}\n"}
+,{"stream_name":"stdout","time":52.115379696,"data":"selected windows 81212 of which test 27322 attribution windows 18328\n"}
+,{"stream_name":"stdout","time":57.382028558,"data":"[24s] p100: 100/53890 windows, 19.5 win/s\n"}
+,{"stream_name":"stdout","time":177.392900762,"data":"[144s] p100: 11500/53890 windows, 91.9 win/s\n"}
+,{"stream_name":"stdout","time":297.400635502,"data":"[264s] p100: 24600/53890 windows, 100.3 win/s\n"}
+,{"stream_name":"stdout","time":417.409418933,"data":"[384s] p100: 36300/53890 windows, 99.4 win/s\n"}
+,{"stream_name":"stdout","time":537.416936984,"data":"[504s] p100: 45800/53890 windows, 94.4 win/s\n"}
+,{"stream_name":"stdout","time":642.55829272,"data":"[609s] p100: first pass 53890/53890 ok; retrying 0\n"}
+,{"stream_name":"stdout","time":642.746494457,"data":"[609s] p100: done, 53890 windows, failures 0, 91.3 win/s\n"}
+,{"stream_name":"stdout","time":649.303740445,"data":"[616s] p100: 1500/27322 windows, 291.6 win/s\n"}
+,{"stream_name":"stdout","time":744.424397695,"data":"[711s] p100: first pass 27322/27322 ok; retrying 0\n"}
+,{"stream_name":"stdout","time":744.516713757,"data":"[711s] p100: done, 27322 windows, failures 0, 272.2 win/s\n"}
+,{"stream_name":"stdout","time":746.124527412,"data":"p100 done 81212 fetch failures 0\n"}
+,{"stream_name":"stdout","time":751.36281319,"data":"[718s] p30: 0/5000 windows, 0.0 win/s\n"}
+,{"stream_name":"stdout","time":871.370753758,"data":"[838s] p30: 2400/5000 windows, 19.2 win/s\n"}
+,{"stream_name":"stdout","time":986.462401771,"data":"[953s] p30: first pass 5000/5000 ok; retrying 0\n"}
+,{"stream_name":"stdout","time":986.484790559,"data":"[953s] p30: done, 5000 windows, failures 0, 20.8 win/s\n"}
+,{"stream_name":"stdout","time":991.824378716,"data":"[958s] p30: 1200/18328 windows, 233.1 win/s\n"}
+,{"stream_name":"stdout","time":1066.940597198,"data":"[1033s] p30: first pass 18328/18328 ok; retrying 0\n"}
+,{"stream_name":"stdout","time":1067.033628709,"data":"[1033s] p30: done, 18328 windows, failures 0, 228.2 win/s\n"}
+,{"stream_name":"stdout","time":1072.858379343,"data":"[1039s] p241: 0/5000 windows, 0.0 win/s\n"}
+,{"stream_name":"stdout","time":1192.991355684,"data":"[1159s] p241: 2400/5000 windows, 19.2 win/s\n"}
+,{"stream_name":"stdout","time":1307.953409067,"data":"[1274s] p241: first pass 5000/5000 ok; retrying 0\n"}
+,{"stream_name":"stdout","time":1307.98468794,"data":"[1274s] p241: done, 5000 windows, failures 0, 20.8 win/s\n"}
+,{"stream_name":"stdout","time":1313.31225934,"data":"[1280s] p241: 1000/18328 windows, 194.3 win/s\n"}
+,{"stream_name":"stdout","time":1393.416713495,"data":"[1360s] p241: first pass 18328/18328 ok; retrying 0\n"}
+,{"stream_name":"stdout","time":1393.483379815,"data":"[1360s] p241: done, 18328 windows, failures 0, 214.8 win/s\n"}
+,{"stream_name":"stdout","time":1394.312338686,"data":"{\n"}
+,{"stream_name":"stdout","time":1394.31237091,"data":" \"frac_windows_fetch_ok_p100\": 1.0,\n"}
+,{"stream_name":"stdout","time":1394.312377714,"data":" \"median_na_frac_p100\": 0.0,\n"}
+,{"stream_name":"stdout","time":1394.312383177,"data":" \"mean_phyloP_noncpg_median_over_windows\": 0.027617109939455986,\n"}
+,{"stream_name":"stdout","time":1394.312389043,"data":" \"mean_phyloP_cpg_median_over_windows\": -0.5134999752044678,\n"}
+,{"stream_name":"stdout","time":1394.312394488,"data":" \"perbase_vs_summary_na_frac_absdiff\": 0.0,\n"}
+,{"stream_name":"stdout","time":1394.312399733,"data":" \"spearman_window_mean_noncpg_p30_vs_p100\": 0.7928814899189225,\n"}
+,{"stream_name":"stdout","time":1394.31240539,"data":" \"median_na_frac_p30\": 0.0,\n"}
+,{"stream_name":"stdout","time":1394.312410706,"data":" \"spearman_window_mean_noncpg_p241_vs_p100\": 0.7946090452611156,\n"}
+,{"stream_name":"stdout","time":1394.312416257,"data":" \"median_na_frac_p241\": 0.0\n"}
+,{"stream_name":"stdout","time":1394.312421757,"data":"}\n"}
+,{"stream_name":"stdout","time":1394.314782041,"data":"done 1361 s\n"}
+,{"stream_name":"stderr","time":1398.337821171,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1398.337863364,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1398.555807499,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1398.555841739,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1399.520815519,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1399.629353003,"data":"[NbConvertApp] Writing 26948 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1403.168106247,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1403.941170237,"data":"[NbConvertApp] Writing 370245 bytes to __results__.html\n"}
+]

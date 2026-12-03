@@ -10,14 +10,14 @@ Partial Spearman of model score with activity, conditioning on GC and CpG o/e (G
 
 | predictor | G_C [95% CI] | G_CD [95% CI] | rule |
 |:--|--:|--:|:--|
-| xgb_wide | 0.289 [0.264, 0.314] | 0.135 [0.115, 0.157] | H1 |
-| shallow_cnn | 0.278 [0.252, 0.303] | 0.116 [0.094, 0.139] | H1 |
+| xgb_wide | 0.289 [0.264, 0.314] | 0.135 [0.115, 0.157] | H1 (conditional on column semantics) |
+| shallow_cnn | 0.278 [0.252, 0.303] | 0.116 [0.094, 0.139] | H1 (conditional on column semantics) |
 | attn_cnn | 0.220 [0.189, 0.252] | 0.046 [0.026, 0.070] | not H1 (estimate below 0.05) |
 | DNase alone (G_C) | 0.393 [0.351, 0.437] | n/a | baseline |
 
 The same pattern holds when activity is log2(output/input) instead of the first value column (G_CD 0.132, 0.108, 0.045). Raw Spearman with activity: xgb_wide 0.271, shallow_cnn 0.249, attn_cnn 0.224, DNase 0.310, GC -0.289, CpG o/e -0.048.
 
-Reading: for two of three model families the score carries rank information about STARR activity that GC, CpG and DNase do not capture, with the pre-set size and interval. DNase alone is a stronger predictor of activity than any model. The AttnCNN gain is small and below the target. This is a statement about rank association within a selected set of windows, not evidence that the model uses regulatory mechanism.
+Reading (conditional on the first value column of ENCFF253GJJ being an activity measure, which is unconfirmed; see caveats): for two of three model families the score carries rank information about STARR activity that GC, CpG and DNase do not capture, with the pre-set size and interval. DNase alone is a stronger predictor of activity than any model. The AttnCNN gain is small and below the target. This is a statement about rank association within a selected set of windows, not evidence that the model uses regulatory mechanism.
 
 ## B. CRISPRi hits among tested elements overlapping a K562 cCRE (primary: PLS, pELS or dELS)
 
@@ -42,6 +42,6 @@ Reading: among elements that are already cCRE-like, the model score does not sep
 - **Circularity.** cCREs are defined from DNase and histone marks, the STARR and CRISPR libraries were chosen using the same marks, and the models were trained on cCRE labels. Agreement with these readouts is therefore partly built in. This is why DNase is always conditioned on or compared against. The 1 kb DNase window mean and rank-plus-squares adjustment may leave residual confounding.
 - **Plasmid STARR-seq GC bias.** GC and CpG are adjusted for, but only linearly and quadratically on ranks. GC alone has raw Spearman -0.29 with activity.
 - **STARR table.** ENCFF253GJJ lists windows called significant, in both directions, with variable width (49-1,024 bp); activity is observed only for called windows, so correlations are range-restricted. Column meaning is not documented in the file metadata; the first value column correlates 0.913 with log2(output/input) computed from the next two columns, but their medians do not reproduce the first column's median (0.48 vs 0.515 input, 0.088 output). Treat A as conditional on that column being an activity measure. Two other Reddy-lab tables (ENCFF064NPV, ENCFF908UFR) were not used because their "log2FoldChange" column reaches about 3,400.
-- **Window sampling.** Three STARR rows and none of the CRISPR elements were dropped for more than 5% N bases. No repeat fraction was available for the new windows, so matching used GC and CpG only (the original request mentioned repeats).
+- **Window sampling.** Three STARR rows were dropped (10,246 held-out rows, 10,243 windows scored, from the log) and none of the CRISPR elements (487 held-out elements, 487 windows, from the log). The 5% N-base threshold is the notebook's filter; the log does not print the reason for the 3 dropped rows. No repeat fraction was available for the new windows, so matching used GC and CpG only (the original request mentioned repeats).
 - **CRISPR benchmark.** Three source studies with different designs and power; no per-dataset adjustment; hits are the benchmark's `Regulated` flag. Only four chromosomes were scoreable without leakage, hence 52 positives.
 - **Single run.** Three model seeds averaged, one bootstrap seed, one STARR experiment from one lab.

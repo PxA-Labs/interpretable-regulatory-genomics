@@ -48,7 +48,7 @@ Only 4-5% of chromosome-split test windows have a train neighbour at the cluster
 | K562 | ShallowCNN | 0.866 | 0.815 | +0.050 [+0.037, +0.066] |
 | K562 | AttnCNN (1 seed) | 0.861 | 0.791 | +0.070 [+0.055, +0.084] |
 | GM12878 | XGBoost 6-mer | 0.845 | 0.802 | +0.043 [+0.032, +0.054] |
-| GM12878 | ShallowCNN | 0.845 | 0.808 | +0.037 [+0.025, +0.049] |
+| GM12878 | ShallowCNN | 0.845 | 0.808 | +0.037 [+0.025, +0.049] (lower bound 0.0248 in gaps.csv) |
 | GM12878 | AttnCNN (1 seed) | 0.848 | 0.801 | +0.046 [+0.035, +0.058] |
 
 **Literal outcome of the precommitted rule: H1** (gap > 0.01 with the lower bound > 0 for both XGBoost and ShallowCNN in 3 of 3 biosamples; 0 of 3 satisfy H0). Sanity check: the chromosome-split XGBoost numbers (0.892, 0.872, 0.845) match the notebook-11 seed-0 full-test values quoted in `longk_xgb.md` (0.892, 0.872, 0.845), so the retraining pipeline reproduces the earlier one despite the smaller budget.
@@ -77,13 +77,14 @@ XGBoost is level with or ahead of both CNNs in nearly every cell under both spli
 
 ## 6. Calibration per GC decile (descriptive)
 Deciles are of test-window GC within each split; ensemble probabilities; per-decile values in `calibration_gc_decile.csv` (full and GC+CpG-matched sets).
-- **Chromosome split, full test set (balanced labels):** overall mean prediction is close to the positive rate (ECE 0.02-0.05 for XGBoost and ShallowCNN; AttnCNN 0.05-0.16, GM12878 AttnCNN under-predicts at mean 0.34). Across GC deciles the error is systematic: the highest-GC decile is over-predicted for XGBoost and ShallowCNN in all three biosamples (mean prediction minus positive rate +0.03 to +0.12) and middle deciles (3-4) are under-predicted (down to about -0.11). On the matched subsets the same pattern is stronger (decile 10 over-predicted by +0.09 to +0.19; decile 3-4 under-predicted by -0.13 to -0.17).
+- **Chromosome split, full test set (balanced labels):** overall mean prediction is close to the positive rate (ECE 0.02-0.05 for XGBoost and ShallowCNN; AttnCNN 0.05-0.16, GM12878 AttnCNN under-predicts at mean 0.34). Across GC deciles the error is systematic: the highest-GC decile is over-predicted for XGBoost and ShallowCNN in all three biosamples (mean prediction minus positive rate +0.03 to +0.12) and middle deciles (3-4) are under-predicted (down to about -0.11). On the matched subsets the same pattern is stronger (decile 10 over-predicted by +0.09 to +0.19; decile 3-4 under-predicted by -0.07 to -0.17 across XGBoost and ShallowCNN).
 - **Cluster split, full test set:** for XGBoost and ShallowCNN every decile is over-predicted by +0.09 to +0.34 because the models were trained at a positive rate of about 0.6 and tested at about 0.25. This is prior shift from the split design, not a GC effect, and should not be read as a model property. On the balanced matched subsets mean prediction is +0.02 to +0.13 above 0.50 (decile 1: +0.05 to +0.08 for XGBoost and +0.19 to +0.23 for ShallowCNN).
 - So calibration is not stable across GC, and the cluster split is not a fair calibration test unless prevalence is matched. No recalibration was attempted.
 
 ## Deviations from the original design (all recorded in the notebook headers before any result)
 1. **tau grid.** The first design used {0.03, 0.05, 0.10, 0.20}. The 26a smoke run showed random window pairs already sit at Jaccard 0.02-0.03, so 0.03 is background, and the first full attempt of 26a (v1) died before producing output (cause unconfirmed; probably memory). The grid became {0.10 ... 0.50} with a common tau and a BLAST-precision condition. This was decided from smoke data on background similarity, before any model result.
 2. **BLAST as primary alignment tool**, because minimap2 returned almost nothing (see section 1). Smith-Waterman kept as a third check.
+   Amendment note (2026-12-03): the original precommitted H2 defined recall against minimap2-defined pairs. The 26a amendment, written before any full 26a or model result, made BLAST the reference, because minimap2 drops repetitive minimizers. This is a post-hoc change of the reference tool relative to the original precommitment; the H2 verdict reported here uses BLAST as the reference. The original precommitted text in the notebook header is unchanged.
 3. **Training budget.** Cap 1,000 trees and 20 epochs instead of 1,500 and 30, to stay under the 2 GPU-hour ceiling after the tables turned out to hold 85k-129k windows, not about 50k. Same in both splits.
 
 ## Limitations
@@ -94,4 +95,4 @@ Deciles are of test-window GC within each split; ensemble probabilities; per-dec
 - Windows in the cluster split that fall below tau still share alignable sequence with train (section 1), so this split is not homology-free.
 
 ## Files
-Run records: `experiments/runs/20261203_irg-26a-cluster-validate/`, `experiments/runs/20261203_irg-26-clustered-resplit/` (`auroc.csv`, `gaps.csv`, `dose_response.csv`, `calibration_gc_decile.csv`, `test_composition.csv`, `raw_models.csv`, `protocol.json`; validation and cluster tables in the 26a record). Per-window cluster assignments, predictions and model weights are in the Kaggle kernel outputs only; publishing them to private Hugging Face repos needs the HF_TOKEN secret on kernel `irg-26b-push-clustered-resplit-to-hf`.
+Run records: `experiments/runs/20261203_irg-26a-cluster-validate/`, `experiments/runs/20261203_irg-26-clustered-resplit/` (`auroc.csv`, `gaps.csv`, `dose_response.csv`, `calibration_gc_decile.csv`, `test_composition.csv`, `raw_models.csv`, `protocol.json`; validation and cluster tables in the 26a record). Per-window cluster assignments, predictions and model weights are in the Kaggle kernel outputs. Kernel `irg-26b-push-clustered-resplit-to-hf` was run by the user on 2026-12-03 and completed on Kaggle; files landed and were listed on Hugging Face in `PxALabs/irg-clustered-resplit-models` and `PxALabs/irg-cluster-assignments` (private). Contents were not otherwise verified here. An earlier auto-run of this kernel on Kaggle, without the HF_TOKEN secret attached, errored as expected; no token was used.

@@ -13,6 +13,6 @@ runtime_s: 4090
 gpu_hours_this_track: about 1.2 (full run 4,090 s + smoke run 274 s; the 26a clustering kernel is CPU only and is not counted)
 smoke: kernel version 1 (1 epoch, 30 trees, 1 seed, full tables; 274 s) is a pipeline check and not a result
 results: docs/results/clustered_resplit.md
-models: not published yet; kernel irg-26b-push-clustered-resplit-to-hf (PxALabs/irg-clustered-resplit-models, private) is pushed but needs the HF_TOKEN secret ticked before it can run; weights stay in the Kaggle kernel output (/kaggle/working/models)
+models: HF push kernel irg-26b-push-clustered-resplit-to-hf was run by the user on 2026-12-03 and completed on Kaggle; files landed and were listed on HF in PxALabs/irg-clustered-resplit-models (private); weights are also in the Kaggle kernel output (/kaggle/working/models)
 per_window_predictions: results/preds_<biosample>_<scheme>.parquet (Kaggle kernel output only; not downloaded locally)
 note: precommitted hypotheses and rule are in the notebook header; two amendments (tau grid, budget) were written after the 26a smoke run and the 26 smoke run respectively and before any result, and are marked AMENDMENT in the header.

@@ -1,0 +1,23 @@
+run_id: 20261203_irg-22-planted-grammar
+kernel: purvanshj009/irg-22-planted-grammar
+kernel_version: 2
+notebook: kaggle/kernels/22-planted-grammar/22_planted_grammar.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset]
+background: GM12878 GC-matched negatives (label_binary 0), 500 bp centre crop, motif-free; train/val/test backgrounds from the matching chromosome split
+motifs: synthetic 8-mers ACTAGTCA (A) and GGTATCCT (B)
+arms: [spacing, orientation, order, presence]
+spacings_g: [0, 2, 4, 6, 8, 12, 16, 24, 32, 64, 100]
+n_train_pairs: [3000, 500]
+n_val_pairs: 1000
+n_test_pairs: 2000
+families: [shallow_cnn, attn_cnn, dilated_cnn, xgb_k6, xgb_spaced, xgb_comp]
+seeds: [0, 1]
+hyperparameters: fixed, no search (see results/protocol.json)
+bootstrap_replicates: 300
+accelerator: GPU (Tesla T4)
+runtime_s: 2694
+smoke_v1_runtime_s: 22
+gpu_hours_this_track: about 0.76 (v2 kernel-internal 2694 s plus v1 22 s plus start-up overhead not measured, below 0.8)
+results: docs/results/planted_grammar.md
+models: CNN state dicts and XGBoost .ubj for the 3,000-pair cells were pushed by notebook 22b (kernel purvanshj009/irg-22b-push-planted-grammar-to-hf), run by the user on 2026-12-03 and completed on Kaggle; files landed and were listed on HF (private repo PxALabs/irg-planted-grammar). The kernel's earlier automatic run on push failed for lack of the HF_TOKEN secret and uploaded nothing.
+note: version 1 was a smoke run (400/150/300 pairs, 3 epochs, 3 cells) and is not a result. The order arm was added after v1 and before v2; hypotheses and the H1/H0 rule were in the header before any run and were not changed.

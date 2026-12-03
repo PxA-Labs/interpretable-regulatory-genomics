@@ -4,9 +4,9 @@ Run record: `experiments/runs/20261203_irg-20-planted-motif-calibration/`. Quest
 
 ## Design (written before the run; see the notebook-20 header)
 
-- Real background, synthetic task: label-0 windows (1,000 bp) of the GC/CpG-matched T-cell table, train/val splits only. A random half of the windows receives planted JASPAR 2024 CORE vertebrate NR motifs (label 1); the other half is untouched. Both halves come from the same pool, so composition is matched by construction; measured validation GC differs by about 0.003 or less between classes in every model (`models_summary.csv`).
+- Real background, synthetic task: label-0 windows (1,000 bp) of the GC/CpG-matched T-cell table, train/val splits only. A random half of the windows receives planted JASPAR 2024 CORE vertebrate NR motifs (label 1); the other half is untouched. Both halves come from the same pool, so composition is matched by construction; measured validation GC differs between classes by at most 0.0054 in absolute value (9 of 21 models exceed 0.003; `models_summary.csv`).
 - Library: 10 motifs per seed (3 seeds), width 8-16, pairwise matcher score < 0.6. Each motif is planted independently in a positive window with probability RATE (1%, 5%, 20%), random position and strand, instance bases sampled from the motif probabilities raised to STRENGTH (1.0 = the JASPAR matrix; 0.5 = flattened). Plus a NULL condition (labels independent of sequence). 21 ShallowCNN models (128 filters, k = 15), 20,000 train and 6,000 validation windows.
-- Matcher: the notebook-10 statistic, shuffle null (200 shuffles per motif) and BH, unchanged. "Family" of a planted motif = JASPAR motifs with matcher score >= 0.8 against it (median family size 14, range 1-89, because low-information motifs correlate with many others). A motif is "recovered" if some filter has q < level against some family member; "exact" requires the planted motif itself.
+- Matcher: the notebook-10 statistic, shuffle null (200 shuffles per motif) and BH, unchanged. "Family" of a planted motif = JASPAR motifs with matcher score >= 0.8 against it (median family size 12 over the 30 planted motifs in `recovery_per_motif.csv`, range 1-89; the notebook-20b log line reports a median of 14, a population not identifiable from the committed CSVs, because low-information motifs correlate with many others). A motif is "recovered" if some filter has q < level against some family member; "exact" requires the planted motif itself.
 - Cheaper design chosen over planting into the real-label task and retraining the notebook-07 models: it answers the same matcher question, has known ground truth, and costs minutes. Tomtom was not run (no verified offline MEME suite), so there is no comparison with an established matcher.
 
 ## Results (all numbers read from `results/kernel20b/*.csv`; 3 seeds x 10 motifs = 30 pairs per condition)
@@ -54,3 +54,10 @@ Evaluated at 20% / 1.0 (mean validation AUROC 0.82, above the 0.60 gate): recove
 - 3 seeds x 10 motifs per condition: intervals were not computed; differences of a few motifs are not distinguishable.
 - No established matcher (Tomtom or similar) was run, so we do not know whether our non-standard matcher is more or less sensitive than the field standard. The original W1.3 plan also asked for per-base attribution AUPRC; that was dropped to keep the experiment cheap.
 - Validation windows are used both for early stopping and for the filter PFMs (as in notebook 10).
+
+## Amendments after audit (2026-12-03)
+
+- The GC-matching and family-size sentences above were corrected to the values in the committed CSVs (see the Design section).
+- Motif database version: the notebook, dataset name (`irg-jaspar2024`) and input file (`jaspar2024_core_vert_nr.meme`) say JASPAR 2024, whereas `docs/data/DATA_CARD.md` says JASPAR 2026. This inconsistency is unresolved; no accession was spot-checked against a sources document for this track. Treat "JASPAR 2024" here as the name of the input file actually used.
+- H1 sits close to the 50% bar (per-seed recovery 5, 7 and 8 of 10, no intervals); it should be read as "matcher detects strongly planted motifs at a moderate rate", not as a precise sensitivity estimate.
+- Hugging Face: no artefact from this track was pushed to Hugging Face (none was deemed worth publishing); the HF push kernels run on 2026-12-03 belong to other tracks.

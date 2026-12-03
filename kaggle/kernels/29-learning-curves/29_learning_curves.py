@@ -14,6 +14,7 @@
 #   NOT RUN (listed so nothing is silently dropped): T cell and K562; AttnCNN at filters other than 128; filters 16 and 64; sizes between those listed;
 #   CNN learning-rate re-tuning per size and width.
 #   Estimated cost of the plan's full grid: about 20 GPU-hours (the plan's figure; our own per-run timings from notebooks 07 and 11 put it at roughly 18-22 h).
+#   Amendment 2026-12-03 (after the run): the pre-run estimate of 18-22 h is superseded; extrapolating the measured per-seed costs gives roughly 20-30 GPU-hours (see docs/results/learning_curves.md). Original text above left unchanged.
 #   Measured cost of this reduced grid is recorded in run.yaml and docs/results/learning_curves.md.
 #
 # Protocol shared by all models: same data, split (train chr1-14,X,Y / val chr15-18 / test chr19-22) and test sets as notebooks 07-15. Validation = the FULL validation set at every

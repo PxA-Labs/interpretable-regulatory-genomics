@@ -1,0 +1,88 @@
+[{"stream_name":"stderr","time":8.177273954,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.177330796,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.17733724,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.177341416,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.797590141,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.797632993,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.797638627,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.797642282,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.744813176,"data":"device cuda smoke False xgboost 3.4.1 torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":19.760133126,"data":"notebook-11 selected configs: {'k562': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 0.6, 'colsample_bytree': 0.1, 'min_child_weight': 5, 'reg_lambda': 100.0}, 'gm12878': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 1.0, 'colsample_bytree': 0.3, 'min_child_weight': 1, 'reg_lambda': 20.0}}\n"}
+,{"stream_name":"stdout","time":22.684320293,"data":"[4s] k562: train 81079 (matched arm 45992) val 17538 (matched 10186) test 15863; subset sizes full 15863, matched 9940, PLS_vs_bg_full 9916, PLS_vs_bg_matched 2488, pELS_vs_bg_full 11715, pELS_vs_bg_matched 5340, dELS_vs_bg_full 10094, dELS_vs_bg_matched 4314\n"}
+,{"stream_name":"stdout","time":22.885303931,"data":"  weights: mean 1.00 max 20.00; frac clipped 0.000\n"}
+,{"stream_name":"stdout","time":178.670304305,"data":"[160s] k562 cnn/baseline s0: val-matched 0.7409 test full 0.8650 matched 0.7620 (30 ep, 155s)\n"}
+,{"stream_name":"stdout","time":324.612376171,"data":"[306s] k562 cnn/baseline s1: val-matched 0.7384 test full 0.8624 matched 0.7571 (30 ep, 146s)\n"}
+,{"stream_name":"stdout","time":470.669345759,"data":"[452s] k562 cnn/baseline s2: val-matched 0.7378 test full 0.8634 matched 0.7604 (30 ep, 146s)\n"}
+,{"stream_name":"stdout","time":554.25893652,"data":"[535s] k562 cnn/grl s0: val-matched 0.6132 test full 0.7060 matched 0.6132 (16 ep, 84s)\n"}
+,{"stream_name":"stdout","time":592.361309139,"data":"[573s] k562 cnn/grl s1: val-matched 0.6060 test full 0.6626 matched 0.6114 (7 ep, 38s)\n"}
+,{"stream_name":"stdout","time":655.890918467,"data":"[637s] k562 cnn/grl s2: val-matched 0.6158 test full 0.6597 matched 0.6150 (12 ep, 63s)\n"}
+,{"stream_name":"stdout","time":801.829328102,"data":"[783s] k562 cnn/reweight s0: val-matched 0.7998 test full 0.8300 matched 0.8085 (30 ep, 146s)\n"}
+,{"stream_name":"stdout","time":947.674597366,"data":"[929s] k562 cnn/reweight s1: val-matched 0.7991 test full 0.8285 matched 0.8100 (30 ep, 146s)\n"}
+,{"stream_name":"stdout","time":1093.564331223,"data":"[1075s] k562 cnn/reweight s2: val-matched 0.7993 test full 0.8279 matched 0.8118 (30 ep, 146s)\n"}
+,{"stream_name":"stdout","time":1188.068160889,"data":"[1169s] k562 cnn/matched s0: val-matched 0.8017 test full 0.8252 matched 0.8135 (30 ep, 94s)\n"}
+,{"stream_name":"stdout","time":1282.764679762,"data":"[1264s] k562 cnn/matched s1: val-matched 0.7983 test full 0.8235 matched 0.8117 (30 ep, 95s)\n"}
+,{"stream_name":"stdout","time":1377.606743957,"data":"[1359s] k562 cnn/matched s2: val-matched 0.7962 test full 0.8195 matched 0.8094 (30 ep, 95s)\n"}
+,{"stream_name":"stdout","time":1490.322247776,"data":"[1471s] k562 xgb/baseline s0: val-matched 0.7627 iters 1743 test full 0.8714 matched 0.7733\n"}
+,{"stream_name":"stdout","time":1573.78786598,"data":"[1555s] k562 xgb/baseline s1: val-matched 0.7594 iters 1395 test full 0.8706 matched 0.7706\n"}
+,{"stream_name":"stdout","time":1680.148556812,"data":"[1661s] k562 xgb/baseline s2: val-matched 0.7634 iters 1919 test full 0.8702 matched 0.7724\n"}
+,{"stream_name":"stdout","time":1733.810202435,"data":"[1715s] k562 xgb/reweight s0: val-matched 0.7958 iters 745 test full 0.8531 matched 0.8019\n"}
+,{"stream_name":"stdout","time":1792.415620603,"data":"[1774s] k562 xgb/reweight s1: val-matched 0.7958 iters 846 test full 0.8560 matched 0.8036\n"}
+,{"stream_name":"stdout","time":1847.93711021,"data":"[1829s] k562 xgb/reweight s2: val-matched 0.7948 iters 762 test full 0.8552 matched 0.8026\n"}
+,{"stream_name":"stdout","time":1883.494785361,"data":"[1865s] k562 xgb/matched s0: val-matched 0.7953 iters 824 test full 0.8295 matched 0.8048\n"}
+,{"stream_name":"stdout","time":1918.815300362,"data":"[1900s] k562 xgb/matched s1: val-matched 0.7973 iters 804 test full 0.8281 matched 0.8037\n"}
+,{"stream_name":"stdout","time":1961.922392607,"data":"[1943s] k562 xgb/matched s2: val-matched 0.7989 iters 1072 test full 0.8295 matched 0.8038\n"}
+,{"stream_name":"stdout","time":2003.203492453,"data":"biosample family      arm     set     n  gain_vs_baseline   ci_lo   ci_hi  excludes0\n"}
+,{"stream_name":"stdout","time":2003.203523331,"data":"     k562    cnn      grl    full 15863           -0.1720 -0.1802 -0.1642       True\n"}
+,{"stream_name":"stdout","time":2003.203531304,"data":"     k562    cnn reweight    full 15863           -0.0305 -0.0349 -0.0260       True\n"}
+,{"stream_name":"stdout","time":2003.203537785,"data":"     k562    cnn  matched    full 15863           -0.0374 -0.0423 -0.0322       True\n"}
+,{"stream_name":"stdout","time":2003.203543118,"data":"     k562    xgb reweight    full 15863           -0.0141 -0.0171 -0.0108       True\n"}
+,{"stream_name":"stdout","time":2003.203548195,"data":"     k562    xgb  matched    full 15863           -0.0394 -0.0439 -0.0350       True\n"}
+,{"stream_name":"stdout","time":2003.20355333,"data":"     k562    cnn      grl matched  9940           -0.1297 -0.1404 -0.1186       True\n"}
+,{"stream_name":"stdout","time":2003.203558424,"data":"     k562    cnn reweight matched  9940            0.0541  0.0473  0.0604       True\n"}
+,{"stream_name":"stdout","time":2003.203563438,"data":"     k562    cnn  matched matched  9940            0.0544  0.0480  0.0610       True\n"}
+,{"stream_name":"stdout","time":2003.203568439,"data":"     k562    xgb reweight matched  9940            0.0322  0.0282  0.0361       True\n"}
+,{"stream_name":"stdout","time":2003.203573532,"data":"     k562    xgb  matched matched  9940            0.0337  0.0283  0.0389       True\n"}
+,{"stream_name":"stdout","time":2006.072755188,"data":"[1987s] gm12878: train 91717 (matched arm 61622) val 20528 (matched 14274) test 16600; subset sizes full 16600, matched 11274, PLS_vs_bg_full 10135, PLS_vs_bg_matched 2388, pELS_vs_bg_full 12015, pELS_vs_bg_matched 5548, dELS_vs_bg_full 11050, dELS_vs_bg_matched 5478\n"}
+,{"stream_name":"stdout","time":2006.273253557,"data":"  weights: mean 1.00 max 20.00; frac clipped 0.000\n"}
+,{"stream_name":"stdout","time":2173.865384395,"data":"[2155s] gm12878 cnn/baseline s0: val-matched 0.7572 test full 0.8436 matched 0.7592 (30 ep, 167s)\n"}
+,{"stream_name":"stdout","time":2339.655015987,"data":"[2321s] gm12878 cnn/baseline s1: val-matched 0.7613 test full 0.8451 matched 0.7618 (30 ep, 166s)\n"}
+,{"stream_name":"stdout","time":2505.420430545,"data":"[2487s] gm12878 cnn/baseline s2: val-matched 0.7554 test full 0.8427 matched 0.7572 (30 ep, 166s)\n"}
+,{"stream_name":"stdout","time":2554.780763031,"data":"[2536s] gm12878 cnn/grl s0: val-matched 0.6176 test full 0.6926 matched 0.6185 (8 ep, 49s)\n"}
+,{"stream_name":"stdout","time":2592.413527976,"data":"[2574s] gm12878 cnn/grl s1: val-matched 0.6036 test full 0.7378 matched 0.6046 (6 ep, 38s)\n"}
+,{"stream_name":"stdout","time":2722.564117072,"data":"[2704s] gm12878 cnn/grl s2: val-matched 0.6513 test full 0.7168 matched 0.6437 (22 ep, 130s)\n"}
+,{"stream_name":"stdout","time":2882.784515419,"data":"[2864s] gm12878 cnn/reweight s0: val-matched 0.7942 test full 0.8085 matched 0.7915 (29 ep, 160s)\n"}
+,{"stream_name":"stdout","time":3048.907406011,"data":"[3030s] gm12878 cnn/reweight s1: val-matched 0.7935 test full 0.8102 matched 0.7932 (30 ep, 166s)\n"}
+,{"stream_name":"stdout","time":3214.771380031,"data":"[3196s] gm12878 cnn/reweight s2: val-matched 0.7895 test full 0.8065 matched 0.7883 (30 ep, 166s)\n"}
+,{"stream_name":"stdout","time":3336.72043395,"data":"[3318s] gm12878 cnn/matched s0: val-matched 0.7924 test full 0.8011 matched 0.7871 (30 ep, 122s)\n"}
+,{"stream_name":"stdout","time":3458.672611934,"data":"[3440s] gm12878 cnn/matched s1: val-matched 0.7936 test full 0.7985 matched 0.7884 (30 ep, 122s)\n"}
+,{"stream_name":"stdout","time":3580.564029067,"data":"[3562s] gm12878 cnn/matched s2: val-matched 0.7893 test full 0.8015 matched 0.7918 (30 ep, 122s)\n"}
+,{"stream_name":"stdout","time":3710.144406123,"data":"[3691s] gm12878 xgb/baseline s0: val-matched 0.7602 iters 1741 test full 0.8428 matched 0.7526\n"}
+,{"stream_name":"stdout","time":3824.099854439,"data":"[3805s] gm12878 xgb/baseline s1: val-matched 0.7611 iters 1781 test full 0.8432 matched 0.7536\n"}
+,{"stream_name":"stdout","time":3916.89310105,"data":"[3898s] gm12878 xgb/baseline s2: val-matched 0.7592 iters 1354 test full 0.8432 matched 0.7526\n"}
+,{"stream_name":"stdout","time":3978.962725235,"data":"[3960s] gm12878 xgb/reweight s0: val-matched 0.7785 iters 724 test full 0.8331 matched 0.7721\n"}
+,{"stream_name":"stdout","time":4048.470295817,"data":"[4030s] gm12878 xgb/reweight s1: val-matched 0.7806 iters 856 test full 0.8347 matched 0.7712\n"}
+,{"stream_name":"stdout","time":4123.662569931,"data":"[4105s] gm12878 xgb/reweight s2: val-matched 0.7806 iters 971 test full 0.8364 matched 0.7720\n"}
+,{"stream_name":"stdout","time":4216.03314066,"data":"[4197s] gm12878 xgb/matched s0: val-matched 0.7899 iters 1892 test full 0.8079 matched 0.7797\n"}
+,{"stream_name":"stdout","time":4291.587816235,"data":"[4273s] gm12878 xgb/matched s1: val-matched 0.7878 iters 1474 test full 0.8093 matched 0.7806\n"}
+,{"stream_name":"stdout","time":4388.827214122,"data":"[4370s] gm12878 xgb/matched s2: val-matched 0.7902 iters 2054 test full 0.8113 matched 0.7827\n"}
+,{"stream_name":"stdout","time":4432.406811503,"data":"biosample family      arm     set     n  gain_vs_baseline   ci_lo   ci_hi  excludes0\n"}
+,{"stream_name":"stdout","time":4432.406842227,"data":"  gm12878    cnn      grl    full 16600           -0.1004 -0.1057 -0.0957       True\n"}
+,{"stream_name":"stdout","time":4432.406846157,"data":"  gm12878    cnn reweight    full 16600           -0.0326 -0.0371 -0.0285       True\n"}
+,{"stream_name":"stdout","time":4432.406849389,"data":"  gm12878    cnn  matched    full 16600           -0.0416 -0.0461 -0.0372       True\n"}
+,{"stream_name":"stdout","time":4432.406852315,"data":"  gm12878    xgb reweight    full 16600           -0.0067 -0.0090 -0.0047       True\n"}
+,{"stream_name":"stdout","time":4432.406866549,"data":"  gm12878    xgb  matched    full 16600           -0.0319 -0.0364 -0.0281       True\n"}
+,{"stream_name":"stdout","time":4432.406871591,"data":"  gm12878    cnn      grl matched 11274           -0.1328 -0.1406 -0.1251       True\n"}
+,{"stream_name":"stdout","time":4432.406876607,"data":"  gm12878    cnn reweight matched 11274            0.0338  0.0275  0.0401       True\n"}
+,{"stream_name":"stdout","time":4432.406889343,"data":"  gm12878    cnn  matched matched 11274            0.0309  0.0255  0.0370       True\n"}
+,{"stream_name":"stdout","time":4432.406893128,"data":"  gm12878    xgb reweight matched 11274            0.0203  0.0168  0.0237       True\n"}
+,{"stream_name":"stdout","time":4432.406896609,"data":"  gm12878    xgb  matched matched 11274            0.0293  0.0242  0.0343       True\n"}
+,{"stream_name":"stdout","time":4432.407865579,"data":"done 4414 s\n"}
+,{"stream_name":"stderr","time":4438.360419251,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4438.36044766,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4438.524097077,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4438.524120794,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4439.336322908,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4439.417594978,"data":"[NbConvertApp] Writing 35670 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4442.086121724,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4442.726341664,"data":"[NbConvertApp] Writing 406490 bytes to __results__.html\n"}
+]

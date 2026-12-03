@@ -1,0 +1,1 @@
+Smoke run (kernel version 1): IRG_SMOKE=1, 1500 rows per split, 1 seed, 2 epochs, 30 trees, 20 bootstrap replicates. Accelerator GPU (T4); runtime 31 s in-script, about 2 min with startup. Pipeline ran end to end for both biosamples. These numbers are a plumbing check and are not a result.

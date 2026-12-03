@@ -21,8 +21,8 @@ kernels:
     time_guard: not triggered (3 seeds throughout)
   - kernel: purvanshj009/irg-25c-push-conservation-to-hf
     notebook: kaggle/kernels/25c-push-conservation-to-hf/push_to_hf.ipynb
-    status: pushed, NOT run successfully; needs the HF_TOKEN secret ticked by the user (the push triggers a run that stops at get_secret)
-    target: PxALabs/irg-conservation-phylop (private dataset; created by the kernel when the user runs it)
+    status: run by the user on 2026-12-03, completed on Kaggle; files landed and were listed on HF (content not independently verified by the builder)
+    target: PxALabs/irg-conservation-phylop (private dataset)
 bigwig_sources_verified:
   p100: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP100way/hg38.phyloP100way.bw (HTTP 206, 9,870,053,206 bytes, last-modified 2015-05-08)
   p30: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP30way/hg38.phyloP30way.bw (HTTP 206, 8,400,229,101 bytes, last-modified 2017-11-06)
@@ -35,6 +35,7 @@ history:
   25a v4: first full run failed after about 30 min (process pool stalled on remote reads, then open errors, no checkpoint). Fixed with a watchdog, 8 processes, and a smaller window design (all test windows, 5,000 validation and 15,000 training windows per biosample).
   25a v5 and 25 v1-v2: smoke runs (CPU). Smoke numbers are not results and are not reported. The smoke run showed the composition-only variant D below C, which led to the colsample override for variants C and D before the full run.
   debug kernel purvanshj009/irg-25x-debug-bw (CPU) diagnosed the pyBigWig remote flag; it can be deleted from Kaggle.
+precommit_deviations: header (f2a20c7) said XGBoost cap 2000 trees (run: 1500) and all validation windows chr15-22 fetched (run: 5000 validation windows per biosample); colsample_bytree 1.0 for C and D added after smoke. Hypotheses and decision rules unchanged. See the amendment note in docs/results/conservation.md.
 precommitted_verdicts: Q1 = H0 (dELS minus PLS difference of gains has CI including 0 in 3 of 3 biosamples); Q2 = H1q2 (both CNNs, 3 of 3 biosamples), see docs/results/conservation.md for the size and caveats
 results: docs/results/conservation.md
 models: none saved (XGBoost fits were not retained; the saved notebook-07 CNNs were used unchanged)

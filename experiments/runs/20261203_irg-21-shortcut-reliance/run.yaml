@@ -13,4 +13,4 @@ gpu_hours: 0
 runtime_s: 428
 smoke_runs: version 1 failed (pandas .sparse accessor name clash); version 2 smoke (3,000 windows per biosample, 20 replicates) ran on CPU in 129 s and showed that remote bigWig reading does not work inside Kaggle. Neither is a result.
 results: docs/results/shortcut_reliance_w22.md
-note: the window-level mappability table (mappability_k24.csv, 3 MB) is in the kernel output, not committed to git.
+note: the window-level mappability table (mappability_k24.csv, about 3 MB, derived table) is committed in results/. No HF push kernel was created for this track; the run record is in git only.

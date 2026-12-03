@@ -29,6 +29,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 - docs: registry rows for runs 17-29 ([#129](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/129)) by @purvanshjoshi on 2026-12-03
+- W4.3: CpG gradient biological follow-up (notebook 28) ([#125](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/125)) by @purvanshjoshi on 2026-12-03
+- Notebook 29: learning curves, CNN vs k-mer XGBoost (W4.4) ([#124](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/124)) by @purvanshjoshi on 2026-12-03
+- W3.1 K562 functional labels (notebook 24) ([#122](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/122)) by @purvanshjoshi on 2026-12-03
 - Phase 2 visualizations and CNN filter motifs ([#3](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/3))
 - Tomtom Motif Matching Results ([#7](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/7))
 - PDF format of Tomtom results ([#8](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/8))

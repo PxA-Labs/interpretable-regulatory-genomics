@@ -9,7 +9,7 @@ Run `20261203_irg-28-cpg-bio-followup` (Kaggle v4, CPU only, 934 s, no GPU). Hyp
 - 30 TF ChIP-seq optimal-IDR peak files (16 TFs in K562, 14 in GM12878; GM12878 MYC and SP1 had no qualifying file). The header said "14-15"; the real counts are 16 and 14.
 - Windows: 114,480 (K562) and 128,845 (GM12878) 1 kb windows of the v2.1 GC-matched tables (all classes and splits for descriptive tests; test chromosomes for models).
 
-## H1: methylation parallels the gradient: rule passed in both biosamples
+## H1: methylation parallels the gradient: precommitted rule met in both biosamples (weakly for the PLS vs dELS part in GM12878)
 Methylation M (mean over windows), class minus background reweighted to the class's CpG-o/e x GC cells, 95% bootstrap interval:
 
 | biosample | PLS | pELS | dELS | PLS minus dELS |
@@ -18,6 +18,7 @@ Methylation M (mean over windows), class minus background reweighted to the clas
 | GM12878 | -0.347 [-0.356, -0.338] | -0.389 [-0.397, -0.381] | -0.263 [-0.266, -0.259] | -0.085 [-0.094, -0.075] |
 
 Raw class means of M: K562 PLS 0.050, pELS 0.090, dELS 0.217, background 0.348; GM12878 PLS 0.064, pELS 0.111, dELS 0.257, background 0.523.
+- Amendment note (2026-12-03, after audit): the precommitted rule (PLS gap <= -0.15 and PLS minus dELS < 0, intervals excluding 0) is met literally in both biosamples, but the PLS minus dELS margin in GM12878 is small (-0.085) and PLS vs pELS reverses sign between biosamples. "Passed" means the rule was met, not that PLS > pELS > dELS depletion was shown. The statement that H3K4me3 marks unmethylated CpG-rich sites is background knowledge, not verified here and not cited.
 - The gradient is PLS ~ pELS, then dELS. PLS is not more depleted than pELS (difference -0.050 in K562, +0.042 in GM12878), which parallels notebook 12's finding that pELS is as separable as PLS once composition is matched.
 - Even in the top CpG-o/e decile, background windows are not unmethylated (mean M 0.42 in K562, 0.27 in GM12878) while PLS is 0.03. So CpG density alone does not predict an unmethylated state in these windows; the cCRE state does. This is the expected consequence of the label definition and is not independent mechanistic evidence.
 - The K562 background is much less methylated than GM12878's (0.35 vs 0.52); I did not investigate why (K562 is a cancer line; that explanation is unverified), and it means the gaps are not comparable across biosamples in magnitude.

@@ -1,0 +1,21 @@
+{
+  "id": "purvanshj009/irg-28-cpg-bio-followup",
+  "title": "IRG 28 CpG Bio Followup",
+  "code_file": "28_cpg_bio_followup.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "purvanshj009/irg-jaspar2024"
+  ],
+  "kernel_sources": [
+    "purvanshj009/irg-02-package-dataset"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
+}

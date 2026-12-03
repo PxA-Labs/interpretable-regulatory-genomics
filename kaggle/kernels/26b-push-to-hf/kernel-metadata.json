@@ -1,0 +1,20 @@
+{
+  "id": "purvanshj009/irg-26b-push-clustered-resplit-to-hf",
+  "title": "IRG 26b Push Clustered Resplit To HF",
+  "code_file": "push_to_hf.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "purvanshj009/irg-26-clustered-resplit",
+    "purvanshj009/irg-26a-cluster-validate"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
+}

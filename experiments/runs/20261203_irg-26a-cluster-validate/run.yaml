@@ -1,0 +1,15 @@
+run_id: 20261203_irg-26a-cluster-validate
+kernel: purvanshj009/irg-26a-cluster-validate
+kernel_version: 4
+notebook: kaggle/kernels/26a-cluster-validate/26a_cluster_validate.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset]
+similarity: Jaccard of canonical (strand-collapsed) 8-mer sets of 1 kb windows, exact all pairs per biosample; windows 85,180 (T cell), 114,480 (K562), 128,845 (GM12878)
+tau_grid: [0.10, 0.15, 0.20, 0.30, 0.50]; common primary tau 0.20 (largest component <= 10% in every biosample and BLAST precision >= 0.5)
+validation: random 4,000-window GM12878 sample; BLAST+ 2.12.0 blastn (apt-get inside Kaggle), minimap2 via mappy 2.31, Biopython 1.88 Smith-Waterman on 60 pairs per Jaccard bin
+accelerator: none (CPU, 4 cores, internet on only to install packages)
+runtime_s: 4936
+gpu_hours_this_track: 0
+versions: v1 was a full-data attempt whose kernel died with DeadKernelError (cause not confirmed; probably memory with the original tau grid starting at 0.03, where about half of all pairs are edges; recorded as a failed attempt); v2 and v3 were smoke runs (v3 is the smoke run of the final code); v4 is the full run.
+results: docs/results/clustered_resplit.md
+published: not yet; kernel irg-26b-push-clustered-resplit-to-hf (PxALabs/irg-cluster-assignments, private dataset) is pushed but needs the HF_TOKEN secret ticked before it can run. Per-window assignments (clusters_<biosample>.csv.gz) are in the Kaggle kernel output only.
+note: the supported-pair list (validation_alignment_supported_pairs.csv, 12 MB) stays in the Kaggle kernel output and is not committed.

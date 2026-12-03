@@ -1,0 +1,85 @@
+{
+ "verdict": "H1",
+ "h1_counts": {
+  "shallow_cnn": 3,
+  "xgb_k6": 3
+ },
+ "h0_counts": {
+  "shallow_cnn": 0,
+  "xgb_k6": 0
+ },
+ "H2": false,
+ "primary": {
+  "tau": 0.2,
+  "cap_ok_values": [
+   0.2,
+   0.3,
+   0.5
+  ],
+  "precision_ok_values": [
+   0.1,
+   0.15,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "rule_satisfied": true
+ },
+ "alignment_tools": [
+  "blastn: 2.12.0+ (blastn, task blastn, e-value 1e-5, default DUST)",
+  "minimap2 via mappy 2.31 (map-ont, k=11, w=5, best_n=50)",
+  "Biopython 1.88 PairwiseAligner local (match 1, mismatch -2, gap open -3, extend -1), both strands"
+ ],
+ "xgb_config": {
+  "tcell": {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "subsample": 0.6,
+   "colsample_bytree": 0.1,
+   "min_child_weight": 5,
+   "reg_lambda": 100.0
+  },
+  "k562": {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "subsample": 0.6,
+   "colsample_bytree": 0.1,
+   "min_child_weight": 5,
+   "reg_lambda": 100.0
+  },
+  "gm12878": {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "subsample": 1.0,
+   "colsample_bytree": 0.3,
+   "min_child_weight": 1,
+   "reg_lambda": 20.0
+  }
+ },
+ "xgb_cap": 1000,
+ "xgb_es": 50,
+ "cnn": {
+  "lr": 0.001,
+  "max_epochs": 20,
+  "patience": 5,
+  "bs": 256
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "attn_seeds": [
+  0
+ ],
+ "bootstrap": 500,
+ "smoke": false,
+ "mean_seconds_per_model": {
+  "xgb": 55.12881229983436,
+  "attn_cnn": 248.41790584723154,
+  "shallow_cnn": 82.95678944057889
+ },
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "runtime_s": 4090
+}

@@ -1,0 +1,4 @@
+biosample,n_pos,all3,only,only_anybp_rule,ambiguous_adjacent_excluded,dELS_g_all3,dELS_g_only,dELS_g_only_any,PLS_g_all3,PLS_g_only,PLS_g_only_any,pELS_g_all3,pELS_g_only,pELS_g_only_any
+tcell,42595,3238,9426,7533,28799,229,5196,4738,1823,1724,1269,1186,2506,1526
+k562,57246,3238,19715,16721,29314,267,12571,11871,1739,1500,1298,1232,5644,3552
+gm12878,64426,3238,25651,22115,30130,267,19311,18084,1746,931,754,1225,5409,3277

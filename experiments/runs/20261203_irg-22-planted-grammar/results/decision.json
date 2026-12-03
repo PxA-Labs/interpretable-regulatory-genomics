@@ -1,0 +1,9 @@
+{
+ "smoke": false,
+ "n_cells_beyond6": 7,
+ "cells_cnn_wins": 7,
+ "cells_gap_below_0.05": 0,
+ "gate_a_comp_within_0.03_all_spacing_cells": false,
+ "gate_b_presence_ge_0.95": true,
+ "verdict": "H1 (CNN wins)"
+}

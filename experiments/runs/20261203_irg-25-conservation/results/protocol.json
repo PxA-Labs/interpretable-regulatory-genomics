@@ -1,0 +1,67 @@
+{
+ "q1_verdict": "H0",
+ "q2_verdict": "H1q2",
+ "thresholds_p90_noncpg_train": {
+  "p100": 1.0,
+  "p30": 1.0,
+  "p241": 2.0
+ },
+ "cons_features": [
+  "na_frac",
+  "mean_all",
+  "mean_noncpg",
+  "med_noncpg",
+  "p90_noncpg",
+  "max_noncpg",
+  "min_noncpg",
+  "frac_pos_noncpg",
+  "frac_neg_noncpg",
+  "frac_ge_T"
+ ],
+ "variants": [
+  "A_k6",
+  "B_k6_cons",
+  "C_comp",
+  "D_comp_cons",
+  "E_k6_align_rep",
+  "Bp_k6_cons_noncpg"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "cap": 1500,
+ "early_stopping": 50,
+ "configs": {
+  "tcell": {
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "subsample": 0.6,
+   "colsample_bytree": 0.1,
+   "min_child_weight": 5,
+   "reg_lambda": 100.0
+  },
+  "k562": {
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "subsample": 0.6,
+   "colsample_bytree": 0.1,
+   "min_child_weight": 5,
+   "reg_lambda": 100.0
+  },
+  "gm12878": {
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "subsample": 1.0,
+   "colsample_bytree": 0.3,
+   "min_child_weight": 1,
+   "reg_lambda": 20.0
+  }
+ },
+ "bootstrap": 500,
+ "smoke": false,
+ "xgboost": "3.4.1",
+ "torch": "2.11.0+cu130",
+ "runtime_s": 1355
+}

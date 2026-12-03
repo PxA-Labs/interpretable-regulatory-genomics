@@ -1,0 +1,41 @@
+run_id: 20261203_irg-25-conservation
+experiment: W3.2 conservation as an independent axis (docs/research/novelty_and_next_experiments.md)
+kernels:
+  - kernel: purvanshj009/irg-25a-fetch-phylop
+    notebook: kaggle/kernels/25a-fetch-phylop/25a_fetch_phylop.ipynb
+    kernel_version: 6   # full run; v1-v3 failed or smoke, v4 failed (see below), v5 smoke
+    accelerator: none (CPU, internet on)
+    runtime_s: 1361
+    inputs: [kernel_output:purvanshj009/irg-02-package-dataset]
+    outputs_kept_on_kaggle_only: windows_phylop100.parquet, perbase_p100_test.npy, perbase_p30_attr.npy, perbase_p241_attr.npy, windows_p30_trainsub.parquet, windows_p241_trainsub.parquet, attr_windows_keys.parquet, test_windows_keys.parquet
+    windows: 81212 fetched for p100 (27322 test, 53890 train/val subsamples), 18328 attribution windows and 5000 training windows for p30 and p241; fetch failures 0
+  - kernel: purvanshj009/irg-25-conservation
+    notebook: kaggle/kernels/25-conservation/25_conservation.ipynb
+    kernel_version: 3   # full run; v1 and v2 were CPU smoke runs (SMOKE patched into the pushed copy)
+    accelerator: GPU (Tesla T4, XGBoost device=cuda and CNN attribution)
+    runtime_s: 1355
+    inputs: [kernel_output:purvanshj009/irg-02-package-dataset, kernel_output:purvanshj009/irg-07-cnn-tuned, kernel_output:purvanshj009/irg-11-xgb-wide, kernel_output:purvanshj009/irg-25a-fetch-phylop, dataset:purvanshj009/irg-repeat-coverage]
+    seeds: [0, 1, 2]
+    xgboost: cap 1500 trees, patience 50, notebook-11 selected configuration per biosample (colsample_bytree 1.0 for the 3- and 13-feature variants C and D)
+    bootstrap_replicates: 500 (joint window bootstrap for Q1; window bootstrap for Q2)
+    time_guard: not triggered (3 seeds throughout)
+  - kernel: purvanshj009/irg-25c-push-conservation-to-hf
+    notebook: kaggle/kernels/25c-push-conservation-to-hf/push_to_hf.ipynb
+    status: run by the user on 2026-12-03, completed on Kaggle; files landed and were listed on HF (content not independently verified by the builder)
+    target: PxALabs/irg-conservation-phylop (private dataset)
+bigwig_sources_verified:
+  p100: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP100way/hg38.phyloP100way.bw (HTTP 206, 9,870,053,206 bytes, last-modified 2015-05-08)
+  p30: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/phyloP30way/hg38.phyloP30way.bw (HTTP 206, 8,400,229,101 bytes, last-modified 2017-11-06)
+  p241: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/cactus241way/cactus241way.phyloP.bw (HTTP 206, 9,644,660,543 bytes, last-modified 2021-05-10)
+  note: the Zoonomia hub URLs on cgl.gi.ucsc.edu guessed first returned no response or 404 and were not used; the UCSC goldenPath cactus241way file above is the one used.
+conservation_threshold: 90th percentile of non-CpG phyloP over training-chromosome windows (label-free): p100 1.0, p30 1.0, p241 2.0
+gpu_hours_used: 0.38 (one GPU kernel run of 1355 s; all smokes and the fetch were CPU only)
+history:
+  25a v1-v3: failed; the pyBigWig manylinux wheel for Python 3.13 has remote support disabled (pyBigWig.remote == 0). Fixed by building from source against libcurl.
+  25a v4: first full run failed after about 30 min (process pool stalled on remote reads, then open errors, no checkpoint). Fixed with a watchdog, 8 processes, and a smaller window design (all test windows, 5,000 validation and 15,000 training windows per biosample).
+  25a v5 and 25 v1-v2: smoke runs (CPU). Smoke numbers are not results and are not reported. The smoke run showed the composition-only variant D below C, which led to the colsample override for variants C and D before the full run.
+  debug kernel purvanshj009/irg-25x-debug-bw (CPU) diagnosed the pyBigWig remote flag; it can be deleted from Kaggle.
+precommit_deviations: header (f2a20c7) said XGBoost cap 2000 trees (run: 1500) and all validation windows chr15-22 fetched (run: 5000 validation windows per biosample); colsample_bytree 1.0 for C and D added after smoke. Hypotheses and decision rules unchanged. See the amendment note in docs/results/conservation.md.
+precommitted_verdicts: Q1 = H0 (dELS minus PLS difference of gains has CI including 0 in 3 of 3 biosamples); Q2 = H1q2 (both CNNs, 3 of 3 biosamples), see docs/results/conservation.md for the size and caveats
+results: docs/results/conservation.md
+models: none saved (XGBoost fits were not retained; the saved notebook-07 CNNs were used unchanged)

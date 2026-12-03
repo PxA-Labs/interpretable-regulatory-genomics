@@ -1,0 +1,209 @@
+{
+ "smoke": true,
+ "seeds_requested": [
+  0
+ ],
+ "seeds_completed": [
+  0
+ ],
+ "budget_stop_after_seed": null,
+ "fracs": [
+  0.01,
+  0.1,
+  0.3
+ ],
+ "filters": [
+  8,
+  256
+ ],
+ "attn_filters": [
+  128
+ ],
+ "lr": 0.003,
+ "batch": 256,
+ "patience": 8,
+ "max_pseudo_epochs": 60,
+ "min_steps_per_pseudo_epoch": 25,
+ "xgb_configs": {
+  "C0": {
+   "max_depth": 8,
+   "learning_rate": 0.05,
+   "subsample": 1.0,
+   "colsample_bytree": 0.3,
+   "min_child_weight": 1,
+   "reg_lambda": 20.0
+  },
+  "Csmall": {
+   "max_depth": 4,
+   "learning_rate": 0.05,
+   "subsample": 0.8,
+   "colsample_bytree": 0.3,
+   "min_child_weight": 5,
+   "reg_lambda": 50.0
+  }
+ },
+ "xgb_selected_per_frac": {
+  "0.01": "C0",
+  "0.1": "C0",
+  "0.3": "C0"
+ },
+ "xgb_cap": 6000,
+ "xgb_patience": 100,
+ "rule": {
+  "shallow_cnn_8": {
+   "matched": {
+    "0.01": {
+     "gap_mean": -0.06314179209950832,
+     "gap_min": -0.06314179209950832,
+     "gap_max": -0.06314179209950832,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.1": {
+     "gap_mean": -0.07914137341569927,
+     "gap_min": -0.07914137341569927,
+     "gap_max": -0.07914137341569927,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.3": {
+     "gap_mean": -0.05285278855092379,
+     "gap_min": -0.05285278855092379,
+     "gap_max": -0.05285278855092379,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    }
+   },
+   "full": {
+    "0.01": {
+     "gap_mean": -0.08071246189577586,
+     "gap_min": -0.08071246189577586,
+     "gap_max": -0.08071246189577586,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.1": {
+     "gap_mean": -0.06918246479895485,
+     "gap_min": -0.06918246479895485,
+     "gap_max": -0.06918246479895485,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.3": {
+     "gap_mean": -0.04738579619683547,
+     "gap_min": -0.04738579619683547,
+     "gap_max": -0.04738579619683547,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    }
+   },
+   "crossover_size": null,
+   "outcome": "H0a (not CNN ahead at 100%)"
+  },
+  "shallow_cnn_256": {
+   "matched": {
+    "0.01": {
+     "gap_mean": 0.02023527739013964,
+     "gap_min": 0.02023527739013964,
+     "gap_max": 0.02023527739013964,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    },
+    "0.1": {
+     "gap_mean": 0.05980259675226107,
+     "gap_min": 0.05980259675226107,
+     "gap_max": 0.05980259675226107,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    },
+    "0.3": {
+     "gap_mean": 0.07916625086241036,
+     "gap_min": 0.07916625086241036,
+     "gap_max": 0.07916625086241036,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    }
+   },
+   "full": {
+    "0.01": {
+     "gap_mean": 0.034877500362897385,
+     "gap_min": 0.034877500362897385,
+     "gap_max": 0.034877500362897385,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    },
+    "0.1": {
+     "gap_mean": 0.03352789229205988,
+     "gap_min": 0.03352789229205988,
+     "gap_max": 0.03352789229205988,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    },
+    "0.3": {
+     "gap_mean": 0.042123559297430724,
+     "gap_min": 0.042123559297430724,
+     "gap_max": 0.042123559297430724,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    }
+   },
+   "crossover_size": 0.01,
+   "outcome": "H0a (not CNN ahead at 100%)"
+  },
+  "attn_cnn_128": {
+   "matched": {
+    "0.01": {
+     "gap_mean": -0.09089510941497592,
+     "gap_min": -0.09089510941497592,
+     "gap_max": -0.09089510941497592,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.1": {
+     "gap_mean": -0.04641661071994829,
+     "gap_min": -0.04641661071994829,
+     "gap_max": -0.04641661071994829,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.3": {
+     "gap_mean": 0.0277322478017763,
+     "gap_min": 0.0277322478017763,
+     "gap_max": 0.0277322478017763,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    }
+   },
+   "full": {
+    "0.01": {
+     "gap_mean": -0.20273850341123523,
+     "gap_min": -0.20273850341123523,
+     "gap_max": -0.20273850341123523,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.1": {
+     "gap_mean": -0.03427316736826824,
+     "gap_min": -0.03427316736826824,
+     "gap_max": -0.03427316736826824,
+     "n_seeds": 1,
+     "label": "k-mer ahead"
+    },
+    "0.3": {
+     "gap_mean": 0.01376111917549716,
+     "gap_min": 0.01376111917549716,
+     "gap_max": 0.01376111917549716,
+     "n_seeds": 1,
+     "label": "CNN ahead"
+    }
+   },
+   "crossover_size": 0.3,
+   "outcome": "H0a (not CNN ahead at 100%)"
+  }
+ },
+ "gain_30_to_100_matched": {},
+ "device": "cuda",
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "runtime_s": 817
+}

@@ -1,0 +1,22 @@
+run_id: 20261203_irg-27-debiasing
+kernel: purvanshj009/irg-27-debiasing
+kernel_version: 2
+notebook: kaggle/kernels/27-debiasing/27_debiasing.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset, kernel_output:purvanshj009/irg-11-xgb-wide]
+biosamples: [k562, gm12878]
+seeds: [0, 1, 2]
+arms_cnn: [baseline, grl, reweight, matched]
+arms_xgb: [baseline, reweight, matched]
+bins: 8 x 8 (GC x CpG o/e, quantile edges from training windows)
+checkpoint_selection: AUROC on GC+CpG-matched validation subset, all arms, both families
+cnn: ShallowCNN (notebook-07 architecture), lr 1e-3, max 30 epochs, patience 5, batch 256
+xgboost: 6-mer frequencies, notebook-11 selected config, cap 3000, patience 50, max_bin 64
+bootstrap_replicates: 500
+accelerator: GPU (Kaggle T4)
+runtime_s: 4414
+smoke_runtime_s: 31 (kernel version 1, plumbing check only; see smoke_v1/)
+kaggle_gpu_hours_total: about 1.25 (estimate; only the 4414 s full run and 31 s smoke are logged, startup/conversion overhead is not measured)
+results: docs/results/debiasing.md
+models: huggingface PxALabs/irg-debiased (private). Pushed from inside Kaggle by kernel irg-27b-push-debiased-to-hf (CPU), run by the user on 2026-12-03; completed on Kaggle and the files landed and were listed on HF. Two earlier agent attempts failed on the missing HF_TOKEN secret and uploaded nothing.
+per_window_predictions: results/preds_<biosample>.parquet (Kaggle kernel output only; not downloaded locally)
+note: version 1 was a smoke run (subsampled, 2 epochs, 30 trees) and is not a result. Hypotheses and the decision rule are in the notebook header, written before the run. CNN runs reached the 30-epoch cap in 17 of 18 baseline, reweight and matched runs (GM12878 reweight seed 0 stopped at 29); GRL runs stopped early (6-22 epochs). Matched-arm CNNs also hit the cap, so they may be under-trained. Header statement that matched AUROC is 0.09-0.17 lower than full is not traced to committed outputs; see the amendment in docs/results/debiasing.md.

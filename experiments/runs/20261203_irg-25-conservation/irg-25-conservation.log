@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":7.223134192,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.223194537,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.223200922,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.223205083,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.802883519,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.802931579,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.802935918,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.802938498,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.024093059,"data":"device cuda smoke False windows with valid p100 81212\n"}
+,{"stream_name":"stdout","time":19.10250939,"data":"p100 threshold T = 1.0 (bin 42), from 40882 training-chromosome windows, label-free\n"}
+,{"stream_name":"stdout","time":19.563820298,"data":"notebook-11 selected configs: {'tcell': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 0.6, 'colsample_bytree': 0.1, 'min_child_weight': 5, 'reg_lambda': 100.0}, 'k562': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 0.6, 'colsample_bytree': 0.1, 'min_child_weight': 5, 'reg_lambda': 100.0}, 'gm12878': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 1.0, 'colsample_bytree': 0.3, 'min_child_weight': 1, 'reg_lambda': 20.0}}\n"}
+,{"stream_name":"stdout","time":21.493036248,"data":"[5s] tcell: train 22135 val 6890 test 12422; classes in test positives: {'pELS': 2462, 'PLS': 2260, 'dELS': 1489}\n"}
+,{"stream_name":"stdout","time":98.895501639,"data":"[83s] tcell A_k6: val AUROC 0.8955\n"}
+,{"stream_name":"stdout","time":181.401045229,"data":"[165s] tcell B_k6_cons: val AUROC 0.8998\n"}
+,{"stream_name":"stdout","time":183.044970579,"data":"[167s] tcell C_comp: val AUROC 0.8523\n"}
+,{"stream_name":"stdout","time":186.880422645,"data":"[171s] tcell D_comp_cons: val AUROC 0.8717\n"}
+,{"stream_name":"stdout","time":262.186106684,"data":"[246s] tcell E_k6_align_rep: val AUROC 0.8981\n"}
+,{"stream_name":"stdout","time":347.864663684,"data":"[332s] tcell Bp_k6_cons_noncpg: val AUROC 0.8997\n"}
+,{"stream_name":"stdout","time":357.238270266,"data":"[341s] k562: train 27584 val 8549 test 15863; classes in test positives: {'pELS': 3784, 'dELS': 2163, 'PLS': 1985}\n"}
+,{"stream_name":"stdout","time":458.101552404,"data":"[442s] k562 A_k6: val AUROC 0.8861\n"}
+,{"stream_name":"stdout","time":556.433615126,"data":"[540s] k562 B_k6_cons: val AUROC 0.8917\n"}
+,{"stream_name":"stdout","time":557.880512237,"data":"[542s] k562 C_comp: val AUROC 0.8333\n"}
+,{"stream_name":"stdout","time":563.00871675,"data":"[547s] k562 D_comp_cons: val AUROC 0.8631\n"}
+,{"stream_name":"stdout","time":648.033634125,"data":"[632s] k562 E_k6_align_rep: val AUROC 0.8910\n"}
+,{"stream_name":"stdout","time":752.219224661,"data":"[736s] k562 Bp_k6_cons_noncpg: val AUROC 0.8923\n"}
+,{"stream_name":"stdout","time":765.706098032,"data":"[749s] gm12878: train 28482 val 9073 test 16600; classes in test positives: {'pELS': 3715, 'dELS': 2750, 'PLS': 1835}\n"}
+,{"stream_name":"stdout","time":887.615004748,"data":"[871s] gm12878 A_k6: val AUROC 0.8664\n"}
+,{"stream_name":"stdout","time":1007.101671579,"data":"[991s] gm12878 B_k6_cons: val AUROC 0.8777\n"}
+,{"stream_name":"stdout","time":1008.34334551,"data":"[992s] gm12878 C_comp: val AUROC 0.8120\n"}
+,{"stream_name":"stdout","time":1011.843481287,"data":"[996s] gm12878 D_comp_cons: val AUROC 0.8441\n"}
+,{"stream_name":"stdout","time":1124.737068309,"data":"[1108s] gm12878 E_k6_align_rep: val AUROC 0.8737\n"}
+,{"stream_name":"stdout","time":1239.612504985,"data":"[1223s] gm12878 Bp_k6_cons_noncpg: val AUROC 0.8777\n"}
+,{"stream_name":"stdout","time":1251.813797731,"data":"Q1 rule tcell: gain dELS +0.0091 [+0.0023,+0.0177]; dELS-PLS -0.0047 [-0.0137,+0.0044] -\u003e no\n"}
+,{"stream_name":"stdout","time":1251.816140472,"data":"Q1 rule k562: gain dELS +0.0062 [+0.0014,+0.0115]; dELS-PLS -0.0035 [-0.0121,+0.0053] -\u003e no\n"}
+,{"stream_name":"stdout","time":1251.818617688,"data":"Q1 rule gm12878: gain dELS +0.0112 [+0.0037,+0.0186]; dELS-PLS +0.0000 [-0.0109,+0.0112] -\u003e no\n"}
+,{"stream_name":"stdout","time":1251.819665316,"data":"Q1 verdict: H0 (biosamples passing H1: 0/3; with CI of diff including 0 or negative: 3/3)\n"}
+,{"stream_name":"stdout","time":1255.183835201,"data":"thresholds (90th percentile of non-CpG values on training-chromosome windows): {'p100': 1.0, 'p30': 1.0, 'p241': 2.0}\n"}
+,{"stream_name":"stdout","time":1278.496194309,"data":"[1262s] tcell: attribution computed for 8000 windows\n"}
+,{"stream_name":"stdout","time":1325.064857086,"data":"[1309s] k562: attribution computed for 5947 windows\n"}
+,{"stream_name":"stdout","time":1357.717469439,"data":"[1341s] gm12878: attribution computed for 4381 windows\n"}
+,{"stream_name":"stdout","time":1371.708026422,"data":"Q2 tcell {'shallow_cnn': 'R=1.046 [1.040,1.054]', 'attn_cnn': 'R=1.083 [1.074,1.092]'} -\u003e pass\n"}
+,{"stream_name":"stdout","time":1371.708851594,"data":"Q2 k562 {'shallow_cnn': 'R=1.015 [1.009,1.022]', 'attn_cnn': 'R=1.032 [1.025,1.039]'} -\u003e pass\n"}
+,{"stream_name":"stdout","time":1371.711204114,"data":"Q2 gm12878 {'shallow_cnn': 'R=1.070 [1.060,1.081]', 'attn_cnn': 'R=1.102 [1.091,1.116]'} -\u003e pass\n"}
+,{"stream_name":"stdout","time":1371.711961669,"data":"Q2 verdict: H1q2 (3/3 biosamples with both CNNs R\u003e1 and CI excluding 1)\n"}
+,{"stream_name":"stdout","time":1371.714505362,"data":"done 1355 s\n"}
+,{"stream_name":"stderr","time":1377.022436884,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1377.022466007,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1377.155280594,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1377.155307501,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1377.893819115,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1377.971115497,"data":"[NbConvertApp] Writing 37836 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1380.427006329,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1381.06182647,"data":"[NbConvertApp] Writing 424404 bytes to __results__.html\n"}
+]

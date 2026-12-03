@@ -1,0 +1,22 @@
+run_id: 20261203_irg-23-tuning-budget
+kernel: purvanshj009/irg-23-tuning-budget
+kernel_version: 4
+notebook: kaggle/kernels/23-tuning-budget/23_tuning_budget.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset]
+biosample: gm12878 (only)
+families: [xgb (6-mer, 8-parameter space), cnn_conv (conv stack, depth 1-3, filters 32-256, kernel 7-31, dilation 1-4, pool, batchnorm, dropout, lr, wd), cnn_attn (conv + dilated conv + 1-2 self-attention blocks)]
+trials_per_family_reached: {xgb: 64, cnn_conv: 64, cnn_attn: 36}
+trial_protocol: one training run per trial (seed 1000 + trial index); CNN max 12 epochs, patience 3; XGBoost cap 1500 trees, patience 40, max_bin 128; selection on validation AUROC only
+search_order_resampling: 2000 permutations of each pool; window bootstrap 500 replicates
+time_guard_s: 15000 (cnn_attn stopped after trial 35 by the guard)
+accelerator: GPU (Tesla T4)
+runtime_s: 14720
+kaggle_gpu_runs:
+  - {version: 1, accelerator: none (CPU), outcome: error (XGBoost QuantileDMatrix max_bin mismatch), runtime_s: about 35}
+  - {version: 2, accelerator: none (CPU), mode: subsampled smoke, runtime_s: 168, outcome: end to end pass, not a result}
+  - {version: 3, accelerator: GPU Tesla T4, mode: gpu_time (full data, 2 trials per family), runtime_s: 473, outcome: timing only, not a result}
+  - {version: 4, accelerator: GPU Tesla T4, mode: full, runtime_s: 14720}
+gpu_hours_used_approx: 4.2 (14,720 s + 473 s plus start-up overhead of each GPU session; the Kaggle quota page was not read)
+results: docs/results/tuning_budget.md
+models: models/gm12878_{xgb_k6,cnn_conv,cnn_attn}_best.* in Kaggle kernel output only (not downloaded); pushed to private HF PxALabs/irg-tuning-budget by kernel irg-23b-push-tuning-budget-to-hf, run by the user on 2026-12-03 (completed on Kaggle; files landed and were listed on HF)
+note: versions 1-3 are smoke or timing runs and are not results. Hypotheses, rule (with one amendment made before any run, documented in the header) and cost estimate are in the notebook header, written before the full run. Second pre-run change, not listed as an amendment in the header: cnn_attn pooling choices {2,4,8} (commit f5f6084) became {4,8} in commit 27bf65c, before any run; the rule outcome is for {4,8}. gpu_hours_used_approx is wall-clock accounting, not the Kaggle quota figure.

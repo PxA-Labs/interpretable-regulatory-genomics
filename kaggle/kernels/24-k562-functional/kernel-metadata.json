@@ -1,0 +1,21 @@
+{
+  "id": "purvanshj009/irg-24-k562-functional",
+  "title": "IRG 24 K562 Functional",
+  "code_file": "24_k562_functional.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "aliabedimadiseh/grch38-human-genome-dna"
+  ],
+  "kernel_sources": [
+    "purvanshj009/irg-07-cnn-tuned",
+    "purvanshj009/irg-11-xgb-wide"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

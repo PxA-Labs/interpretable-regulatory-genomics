@@ -1,0 +1,11 @@
+run_id: 20261203_irg-18-push-nb15-preds-to-hf
+kernel: purvanshj009/irg-18-push-nb15-preds-to-hf
+notebook: kaggle/kernels/18-push-nb15-preds-to-hf/push_nb15_preds.ipynb
+kind: housekeeping (not an experiment; no scientific result)
+inputs: [kernel_output:purvanshj009/irg-15-longk-xgb]
+secrets: HF_TOKEN (Kaggle secret, attached and run by the user; not available to or used by agents)
+accelerator: none (CPU)
+ran: 2026-12-03, by the user, completed on Kaggle
+target: huggingface PxALabs/irg-experiment-runs, runs/20261120_irg-15-longk-xgb/results (longk_preds_<biosample>.parquet, 3 files), plus updated MANIFEST.sha256 and card text
+status: the files landed on the Hub and were listed there (reported by the user). The notebook's own H1/H0 printout (hash round-trip) is not recorded in this repository; check the Kaggle log of the run before citing H1.
+note: an earlier auto-executed version failed at the missing HF_TOKEN secret before any Hub call and changed nothing. The notebook is not idempotent: re-running after a successful push fails its manifest and card assertions by design (the lines and passages it replaces are already gone).

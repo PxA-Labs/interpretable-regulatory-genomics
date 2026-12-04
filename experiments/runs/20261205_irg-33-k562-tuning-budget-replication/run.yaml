@@ -1,0 +1,23 @@
+run_id: 20261205_irg-33-k562-tuning-budget-replication
+kernel: purvanshj009/irg-33-tuning-budget-replication
+kernel_version: 2
+notebook: kaggle/kernels/33-tuning-budget-replication/33_tuning_budget_replication.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset]
+biosample: k562 (81,079 train / 17,538 val / 15,863 test windows; GC+CpG-matched test set 9,940)
+replicates: notebook 23 (docs/results/tuning_budget.md, GM12878), final state (kernel v4); same search spaces, sampler seeds, trial seeds
+families: [xgb (6-mer, 8-parameter space), cnn_conv (conv stack, depth 1-3, filters 32-256, kernel 7-31, dilation 1-4, pool, batchnorm, dropout, lr, wd)]  # cnn_attn omitted by design (D1)
+trials_per_family_reached: {xgb: 64, cnn_conv: 64}
+trial_protocol: one training run per trial (seed 1000 + trial index); CNN max 12 epochs, patience 3; XGBoost cap 1500 trees, patience 40, max_bin 128; selection on validation AUROC only
+search_order_resampling: 2000 permutations of each pool; window bootstrap 500 replicates
+time_guard_s: 9000 (not reached: search finished at 8,628 s with all 128 trials)
+accelerator: GPU (Tesla T4)
+runtime_s: 8633
+queue_time: about 1.7 h in QUEUED state before the session started (shared account, limit of 2 concurrent batch GPU sessions); not GPU time
+kaggle_gpu_runs:
+  - {version: 1, accelerator: GPU Tesla T4, mode: gpu_time (2 trials per family), runtime_s: 430, outcome: timing only, not a result (run 20261204_irg-33-k562-smoke)}
+  - {version: 2, accelerator: GPU Tesla T4, mode: full, runtime_s: 8633}
+gpu_hours_used: 2.53 (8,633 s full + 459 s smoke script wall-clock = 9,092 s; Kaggle start-up and conversion add a few minutes; quota page not read)
+precommit_outcome: H0 (rule on GC+CpG-matched test AUROC, cnn_conv only)
+results: docs/results/tuning_budget_replication.md
+models: models/k562_{xgb_best.ubj, cnn_conv_best.pt, *_best.json} in the Kaggle kernel output only (not downloaded); to be pushed to PxALabs/irg-tuning-budget by kernel irg-33b-push-tuning-budget-replication-to-hf (pushed to Kaggle, not run by the builder; needs the user's HF_TOKEN secret)
+note: version 1 is a timing smoke and is not a result. Hypotheses, rule, design choices D1-D4 and the guard value were committed before this run. Only small CSV/JSON/log files were downloaded from the kernel output.

@@ -1,0 +1,17 @@
+{
+  "id": "purvanshj009/irg-30-push-run-records-to-hf",
+  "title": "IRG 30 Push Run Records To HF",
+  "code_file": "push_run_records.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
+}

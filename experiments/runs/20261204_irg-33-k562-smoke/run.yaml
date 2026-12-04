@@ -1,0 +1,10 @@
+run_id: 20261204_irg-33-k562-smoke
+kernel: purvanshj009/irg-33-tuning-budget-replication
+kernel_version: 1
+notebook: kaggle/kernels/33-tuning-budget-replication/33_tuning_budget_replication.py (IRG_MODE default temporarily set to gpu_time for this push; restored to full afterwards)
+purpose: timing run, not a result (2 trials per family, full K562 data)
+accelerator: GPU (Tesla T4, torch cuda, XGBoost device=cuda), internet off
+runtime_s: 430 (script wall-clock; kernel total about 460 s incl. conversion)
+timings_s: {xgb_trial0: 12.3, cnn_conv_trial0: 110.7, xgb_trial1: 20.7, cnn_conv_trial1: 252.7, data_ready: 33}
+gpu_hours: 0.13 (script wall-clock 459 s counted)
+note: used only to set the full-run guard. In notebook 23 (GM12878) trial 1 of cnn_conv stopped at 4 epochs with val AUROC 0.5; here the same configuration and seed trained 12 epochs (val 0.875). Per-trial seconds are heavy-tailed, so the guard, not the smoke mean, bounds cost. None of the smoke AUROCs are reported as findings.

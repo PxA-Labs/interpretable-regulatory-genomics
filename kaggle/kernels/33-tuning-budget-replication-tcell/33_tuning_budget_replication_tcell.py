@@ -56,7 +56,7 @@ T0 = time.time()
 MODE = os.environ.get("IRG_MODE", "full")  # full | gpu_time (full data, 2 trials per family) | cpu_smoke (subsample, 2 trials, tiny caps)
 assert MODE in ("full", "gpu_time", "cpu_smoke")
 BIO = "tcell"  # differs between the two kernels (k562 | tcell), as does TLIM_S
-TLIM_S = 7000 if MODE == "full" else 100000  # T cell placeholder; fixed from the timed smoke in the commit before the full run
+TLIM_S = 7000 if MODE == "full" else 100000  # fixed after the timed smokes (K562 430 s, T cell 348 s for 2 trials per family): guard keeps both full kernels plus smokes under 4.7 GPU-h
 TRIAL_RESERVE_S = 300
 POOL_MAX = 64
 if MODE == "full":

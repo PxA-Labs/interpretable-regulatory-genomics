@@ -60,7 +60,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Add requirements.txt ([#6](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/6))
 - Restructure visualization folders ([#2](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/2))
 
-### Fixed
+
+- docs(manuscript): introduction update, abstract and discussion drafts, audit corrections ([#149](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/149)) by @purvanshjoshi on 2026-12-05
 - Fix typo in CONTRIBUTING.md ([#43](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/43))
 - Changelog section insertion + remove PR creation ([#42](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/42))
 - Changelog workflow creates PR (branch protection) ([#39](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/39))

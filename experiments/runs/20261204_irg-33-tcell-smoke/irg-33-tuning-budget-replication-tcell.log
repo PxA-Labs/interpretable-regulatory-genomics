@@ -1,0 +1,38 @@
+[{"stream_name":"stderr","time":8.230491472,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.230557735,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.230564932,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.230568891,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.837289296,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.837321764,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.837326859000001,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.837330546,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.688304078,"data":"mode gpu_time device cuda Tesla T4 torch 2.11.0+cu130 xgboost 3.4.1\n"}
+,{"stream_name":"stdout","time":22.764607865,"data":"train 59568 val 13190 test 12422 matched 6514; seq length 1000\n"}
+,{"stream_name":"stdout","time":43.807490899,"data":"[25s] data ready\n"}
+,{"stream_name":"stdout","time":57.926394053,"data":"[39s] xgb #0: val 0.8936 iters/epochs 503 (14.0s)\n"}
+,{"stream_name":"stdout","time":147.477409598,"data":"[128s] cnn_conv #0: val 0.8980 iters/epochs 12 (89.5s)\n"}
+,{"stream_name":"stdout","time":166.459050397,"data":"[147s] xgb #1: val 0.8904 iters/epochs 548 (19.0s)\n"}
+,{"stream_name":"stdout","time":367.140119912,"data":"[348s] cnn_conv #1: val 0.9003 iters/epochs 12 (200.7s)\n"}
+,{"stream_name":"stdout","time":367.14115622,"data":"search finished at 348s; trials per family: {'xgb': 2, 'cnn_conv': 2}\n"}
+,{"stream_name":"stdout","time":367.331817486,"data":"pool sizes {'xgb': 2, 'cnn_conv': 2}\n"}
+,{"stream_name":"stdout","time":367.343112101,"data":"cnn_family  N_MAX  cnn_trial  xgb_trial  cnn_val  xgb_val  cnn_test_full  xgb_test_full  gap_full  ci_lo_full  ci_hi_full  cnn_test_gc_cpg_matched  xgb_test_gc_cpg_matched  gap_gc_cpg_matched  ci_lo_gc_cpg_matched  ci_hi_gc_cpg_matched  exp_gap_N1  exp_gap_NMAX\n"}
+,{"stream_name":"stdout","time":367.343137722,"data":"  cnn_conv      2          1          0   0.9003   0.8936         0.8982          0.882    0.0162      0.0125      0.0183                   0.7689                   0.7391              0.0299                0.0217                 0.041      0.0227        0.0299\n"}
+,{"stream_name":"stdout","time":367.343144435,"data":"{'rule_outcome': 'H0', 'note': 'precommitted rule (cnn_conv only, design choice D4), GC+CpG-matched test AUROC, tcell'}\n"}
+,{"stream_name":"stdout","time":367.343149742,"data":"  family  N  pool  exp_best_val  val_p10  val_p90  mean_seconds_per_trial  total_seconds_first_N_observed_order  exp_test_full  test_full_p10  test_full_p90  exp_test_gc_cpg_matched  test_gc_cpg_matched_p10  test_gc_cpg_matched_p90\n"}
+,{"stream_name":"stdout","time":367.343155155,"data":"     xgb  1     2        0.8919   0.8904   0.8936                    16.5                                  14.0         0.8837         0.8820         0.8852                   0.7383                   0.7376                   0.7391\n"}
+,{"stream_name":"stdout","time":367.343160228,"data":"     xgb  2     2        0.8936   0.8936   0.8936                    16.5                                  33.0         0.8820         0.8820         0.8820                   0.7391                   0.7391                   0.7391\n"}
+,{"stream_name":"stdout","time":367.343165373,"data":"cnn_conv  1     2        0.8991   0.8980   0.9003                   145.1                                  89.5         0.8964         0.8948         0.8982                   0.7610                   0.7539                   0.7689\n"}
+,{"stream_name":"stdout","time":367.343212791,"data":"cnn_conv  2     2        0.9003   0.9003   0.9003                   145.1                                 290.2         0.8982         0.8982         0.8982                   0.7689                   0.7689                   0.7689\n"}
+,{"stream_name":"stdout","time":367.359308044,"data":"cnn_family  N  gap_full_mean  gap_full_p2.5  gap_full_p97.5  gap_gc_cpg_matched_mean  gap_gc_cpg_matched_p2.5  gap_gc_cpg_matched_p97.5  gap_val_mean\n"}
+,{"stream_name":"stdout","time":367.359326264,"data":"  cnn_conv  1         0.0127         0.0096          0.0162                   0.0227                   0.0148                    0.0313        0.0072\n"}
+,{"stream_name":"stdout","time":367.359331016,"data":"  cnn_conv  2         0.0162         0.0162          0.0162                   0.0299                   0.0299                    0.0299        0.0066\n"}
+,{"stream_name":"stdout","time":367.359335542,"data":"done 348 s\n"}
+,{"stream_name":"stderr","time":372.940287885,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":372.940321986,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":373.087613271,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":373.087637722,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":373.840227827,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":373.9153281,"data":"[NbConvertApp] Writing 35145 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":376.463896979,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":377.081494786,"data":"[NbConvertApp] Writing 403199 bytes to __results__.html\n"}
+]

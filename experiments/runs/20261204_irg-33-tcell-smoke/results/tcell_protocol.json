@@ -1,0 +1,32 @@
+{
+ "mode": "gpu_time",
+ "biosample": "tcell",
+ "gpu": "Tesla T4",
+ "device": "cuda",
+ "tlim_s": 100000,
+ "pool": {
+  "xgb": 2,
+  "cnn_conv": 2
+ },
+ "stage_n": [
+  2,
+  2
+ ],
+ "cnn_epochs": 12,
+ "cnn_patience": 3,
+ "xgb_cap": 1500,
+ "xgb_patience": 40,
+ "orders": 200,
+ "bootstrap": 20,
+ "verdict": {
+  "rule_outcome": "H0",
+  "note": "precommitted rule (cnn_conv only, design choice D4), GC+CpG-matched test AUROC, tcell"
+ },
+ "search_end_s": 348,
+ "runtime_s": 348,
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "n_train": 59568,
+ "n_val": 13190,
+ "n_test": 12422
+}

@@ -1,0 +1,175 @@
+[{"stream_name":"stderr","time":8.35218701,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.352228999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.352235193,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.352239335,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.942655536,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.942695808,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.942701148,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.942705153,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":23.686538929,"data":"device cuda smoke False xgboost 3.4.1 torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":29.250872266000002,"data":"[9s] tcell: stratified assignment J=0, tolerance met: True\n"}
+,{"stream_name":"stdout","time":42.763881907,"data":"[22s] tcell stratified: train 59568 val 13190 test 12422 (pos rate train 0.500 val 0.500 test 0.500)\n"}
+,{"stream_name":"stdout","time":343.588876624,"data":"[323s] tcell stratified seed 0: xgb_k6 0.860, shallow_cnn 0.854, attn_cnn 0.848\n"}
+,{"stream_name":"stdout","time":451.137368579,"data":"[431s] tcell stratified seed 1: attn_cnn 0.848, xgb_k6 0.861, shallow_cnn 0.853\n"}
+,{"stream_name":"stdout","time":552.464257068,"data":"[532s] tcell stratified seed 2: shallow_cnn 0.853, xgb_k6 0.858, shallow_cnn 0.854\n"}
+,{"stream_name":"stdout","time":577.654567805,"data":"[557s] tcell gaps (full): [{'family': 'xgb_k6', 'gap': 0.0284, 'ci_lo': 0.0163, 'ci_hi': 0.0423}, {'family': 'shallow_cnn', 'gap': 0.0278, 'ci_lo': 0.0139, 'ci_hi': 0.042}, {'family': 'attn_cnn', 'gap': 0.0314, 'ci_lo': 0.018, 'ci_hi': 0.0454}]\n"}
+,{"stream_name":"stdout","time":585.085651494,"data":"[565s] k562: stratified assignment J=0, tolerance met: True\n"}
+,{"stream_name":"stdout","time":603.370253132,"data":"[583s] k562 stratified: train 81079 val 17538 test 15863 (pos rate train 0.500 val 0.500 test 0.500)\n"}
+,{"stream_name":"stdout","time":993.624352446,"data":"[973s] k562 stratified seed 0: xgb_k6 0.846, shallow_cnn 0.843, attn_cnn 0.828\n"}
+,{"stream_name":"stdout","time":1128.232100848,"data":"[1108s] k562 stratified seed 1: attn_cnn 0.828, xgb_k6 0.845, shallow_cnn 0.841\n"}
+,{"stream_name":"stdout","time":1262.048967987,"data":"[1242s] k562 stratified seed 2: shallow_cnn 0.841, xgb_k6 0.846, shallow_cnn 0.837\n"}
+,{"stream_name":"stdout","time":1294.880367961,"data":"[1274s] k562 gaps (full): [{'family': 'xgb_k6', 'gap': 0.0203, 'ci_lo': 0.0069, 'ci_hi': 0.0352}, {'family': 'shallow_cnn', 'gap': 0.0193, 'ci_lo': 0.0051, 'ci_hi': 0.034}, {'family': 'attn_cnn', 'gap': 0.0331, 'ci_lo': 0.0186, 'ci_hi': 0.0481}]\n"}
+,{"stream_name":"stdout","time":1303.041991997,"data":"[1283s] gm12878: stratified assignment J=0, tolerance met: True\n"}
+,{"stream_name":"stdout","time":1324.202067826,"data":"[1304s] gm12878 stratified: train 91717 val 20528 test 16600 (pos rate train 0.500 val 0.500 test 0.500)\n"}
+,{"stream_name":"stdout","time":1717.01585851,"data":"[1697s] gm12878 stratified seed 0: xgb_k6 0.822, shallow_cnn 0.822, attn_cnn 0.824\n"}
+,{"stream_name":"stdout","time":1879.938080484,"data":"[1860s] gm12878 stratified seed 1: attn_cnn 0.824, xgb_k6 0.824, shallow_cnn 0.818\n"}
+,{"stream_name":"stdout","time":2041.867764901,"data":"[2022s] gm12878 stratified seed 2: shallow_cnn 0.818, xgb_k6 0.824, shallow_cnn 0.821\n"}
+,{"stream_name":"stdout","time":2078.666520794,"data":"[2058s] gm12878 gaps (full): [{'family': 'xgb_k6', 'gap': 0.0156, 'ci_lo': 0.0033, 'ci_hi': 0.027}, {'family': 'shallow_cnn', 'gap': 0.0172, 'ci_lo': 0.0039, 'ci_hi': 0.0291}, {'family': 'attn_cnn', 'gap': 0.0239, 'ci_lo': 0.0121, 'ci_hi': 0.0359}]\n"}
+,{"stream_name":"stdout","time":2078.859679908,"data":"biosamples satisfying H1 (gap \u003e= 0.02 and CI lower \u003e 0), full sets: {'shallow_cnn': 1, 'xgb_k6': 2} | matched sets: {'shallow_cnn': 1, 'xgb_k6': 0}\n"}
+,{"stream_name":"stdout","time":2078.859706797,"data":"VERDICT (full-set rule): H0 | stratification tolerance met in all splits: True\n"}
+,{"stream_name":"stdout","time":2078.859712224,"data":"biosample split     n  n_target_chromosome  pos_rate  pos_rate_chromosome  pos_rate_unstratified_cluster  n_unstratified_cluster  tolerance_met  cost_J\n"}
+,{"stream_name":"stdout","time":2078.85971707,"data":"    tcell train 59568                59568    0.5001               0.5001                         0.5932                   59568           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859741036,"data":"    tcell   val 13190                13190    0.5001               0.5001                         0.2892                   13190           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859759269,"data":"    tcell  test 12422                12422    0.5000               0.5000                         0.2773                   12422           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859766543,"data":"     k562 train 81079                81079    0.5000               0.5000                         0.6084                   81079           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859771941,"data":"     k562   val 17538                17538    0.5001               0.5001                         0.2428                   17538           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859777177,"data":"     k562  test 15863                15863    0.5000               0.5000                         0.2305                   15863           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859781815,"data":"  gm12878 train 91717                91717    0.5000               0.5000                         0.5999                   91717           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859786275,"data":"  gm12878   val 20528                20528    0.5000               0.5000                         0.2506                   20528           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859790649,"data":"  gm12878  test 16600                16600    0.5000               0.5000                         0.2567                   16600           True     0.0\n"}
+,{"stream_name":"stdout","time":2078.859795657,"data":"biosample     scheme      family            set     n  n_pos  auroc_ensemble\n"}
+,{"stream_name":"stdout","time":2078.859801282,"data":"    tcell chromosome      xgb_k6           full 12422   6211          0.8921\n"}
+,{"stream_name":"stdout","time":2078.859806602,"data":"    tcell chromosome      xgb_k6 gc_cpg_matched  6514   3257          0.7474\n"}
+,{"stream_name":"stdout","time":2078.85981211,"data":"    tcell chromosome shallow_cnn           full 12422   6211          0.8850\n"}
+,{"stream_name":"stdout","time":2078.85981637,"data":"    tcell chromosome shallow_cnn gc_cpg_matched  6514   3257          0.7265\n"}
+,{"stream_name":"stdout","time":2078.859820461,"data":"    tcell chromosome    attn_cnn           full 12422   6211          0.8792\n"}
+,{"stream_name":"stdout","time":2078.859824622,"data":"    tcell chromosome    attn_cnn gc_cpg_matched  6514   3257          0.7263\n"}
+,{"stream_name":"stdout","time":2078.859828704,"data":"    tcell stratified      xgb_k6           full 12422   6211          0.8637\n"}
+,{"stream_name":"stdout","time":2078.859841614,"data":"    tcell stratified      xgb_k6 gc_cpg_matched  7134   3567          0.7308\n"}
+,{"stream_name":"stdout","time":2078.859845142,"data":"    tcell stratified shallow_cnn           full 12422   6211          0.8573\n"}
+,{"stream_name":"stdout","time":2078.859849257,"data":"    tcell stratified shallow_cnn gc_cpg_matched  7134   3567          0.7013\n"}
+,{"stream_name":"stdout","time":2078.859853194,"data":"    tcell stratified    attn_cnn           full 12422   6211          0.8478\n"}
+,{"stream_name":"stdout","time":2078.859856166,"data":"    tcell stratified    attn_cnn gc_cpg_matched  7134   3567          0.7071\n"}
+,{"stream_name":"stdout","time":2078.859859217,"data":"    tcell    cluster      xgb_k6           full 12422   3444          0.8392\n"}
+,{"stream_name":"stdout","time":2078.859862311,"data":"    tcell    cluster      xgb_k6 gc_cpg_matched  6052   3026          0.7320\n"}
+,{"stream_name":"stdout","time":2078.859865374,"data":"    tcell    cluster shallow_cnn           full 12422   3444          0.8326\n"}
+,{"stream_name":"stdout","time":2078.859868759,"data":"    tcell    cluster shallow_cnn gc_cpg_matched  6052   3026          0.7007\n"}
+,{"stream_name":"stdout","time":2078.859872025,"data":"    tcell    cluster    attn_cnn           full 12422   3444          0.8344\n"}
+,{"stream_name":"stdout","time":2078.859875202,"data":"    tcell    cluster    attn_cnn gc_cpg_matched  6052   3026          0.7278\n"}
+,{"stream_name":"stdout","time":2078.859878462,"data":"     k562 chromosome      xgb_k6           full 15863   7932          0.8715\n"}
+,{"stream_name":"stdout","time":2078.859881925,"data":"     k562 chromosome      xgb_k6 gc_cpg_matched  9940   4970          0.7723\n"}
+,{"stream_name":"stdout","time":2078.85988541,"data":"     k562 chromosome shallow_cnn           full 15863   7932          0.8658\n"}
+,{"stream_name":"stdout","time":2078.859889239,"data":"     k562 chromosome shallow_cnn gc_cpg_matched  9940   4970          0.7591\n"}
+,{"stream_name":"stdout","time":2078.85989252,"data":"     k562 chromosome    attn_cnn           full 15863   7932          0.8606\n"}
+,{"stream_name":"stdout","time":2078.859895767,"data":"     k562 chromosome    attn_cnn gc_cpg_matched  9940   4970          0.7615\n"}
+,{"stream_name":"stdout","time":2078.859898823,"data":"     k562 stratified      xgb_k6           full 15863   7932          0.8512\n"}
+,{"stream_name":"stdout","time":2078.859901979,"data":"     k562 stratified      xgb_k6 gc_cpg_matched  9964   4982          0.7504\n"}
+,{"stream_name":"stdout","time":2078.859905822,"data":"     k562 stratified shallow_cnn           full 15863   7932          0.8465\n"}
+,{"stream_name":"stdout","time":2078.859909636,"data":"     k562 stratified shallow_cnn gc_cpg_matched  9964   4982          0.7228\n"}
+,{"stream_name":"stdout","time":2078.859912889,"data":"     k562 stratified    attn_cnn           full 15863   7932          0.8275\n"}
+,{"stream_name":"stdout","time":2078.859916872,"data":"     k562 stratified    attn_cnn gc_cpg_matched  9964   4982          0.7164\n"}
+,{"stream_name":"stdout","time":2078.85992039,"data":"     k562    cluster      xgb_k6           full 15863   3656          0.8176\n"}
+,{"stream_name":"stdout","time":2078.859923805,"data":"     k562    cluster      xgb_k6 gc_cpg_matched  6984   3492          0.7294\n"}
+,{"stream_name":"stdout","time":2078.859927057,"data":"     k562    cluster shallow_cnn           full 15863   3656          0.8154\n"}
+,{"stream_name":"stdout","time":2078.859930413,"data":"     k562    cluster shallow_cnn gc_cpg_matched  6984   3492          0.7044\n"}
+,{"stream_name":"stdout","time":2078.859933859,"data":"     k562    cluster    attn_cnn           full 15863   3656          0.7911\n"}
+,{"stream_name":"stdout","time":2078.859943103,"data":"     k562    cluster    attn_cnn gc_cpg_matched  6984   3492          0.7107\n"}
+,{"stream_name":"stdout","time":2078.859947219,"data":"  gm12878 chromosome      xgb_k6           full 16600   8300          0.8450\n"}
+,{"stream_name":"stdout","time":2078.859950434,"data":"  gm12878 chromosome      xgb_k6 gc_cpg_matched 11274   5637          0.7560\n"}
+,{"stream_name":"stdout","time":2078.859953744,"data":"  gm12878 chromosome shallow_cnn           full 16600   8300          0.8449\n"}
+,{"stream_name":"stdout","time":2078.859957022,"data":"  gm12878 chromosome shallow_cnn gc_cpg_matched 11274   5637          0.7559\n"}
+,{"stream_name":"stdout","time":2078.859960277,"data":"  gm12878 chromosome    attn_cnn           full 16600   8300          0.8476\n"}
+,{"stream_name":"stdout","time":2078.859963677,"data":"  gm12878 chromosome    attn_cnn gc_cpg_matched 11274   5637          0.7658\n"}
+,{"stream_name":"stdout","time":2078.859967115,"data":"  gm12878 stratified      xgb_k6           full 16600   8300          0.8294\n"}
+,{"stream_name":"stdout","time":2078.859970597,"data":"  gm12878 stratified      xgb_k6 gc_cpg_matched 12068   6034          0.7604\n"}
+,{"stream_name":"stdout","time":2078.859974077,"data":"  gm12878 stratified shallow_cnn           full 16600   8300          0.8277\n"}
+,{"stream_name":"stdout","time":2078.859977579,"data":"  gm12878 stratified shallow_cnn gc_cpg_matched 12068   6034          0.7467\n"}
+,{"stream_name":"stdout","time":2078.859981107,"data":"  gm12878 stratified    attn_cnn           full 16600   8300          0.8237\n"}
+,{"stream_name":"stdout","time":2078.85998461,"data":"  gm12878 stratified    attn_cnn gc_cpg_matched 12068   6034          0.7541\n"}
+,{"stream_name":"stdout","time":2078.859988093,"data":"  gm12878    cluster      xgb_k6           full 16600   4262          0.8022\n"}
+,{"stream_name":"stdout","time":2078.859991898,"data":"  gm12878    cluster      xgb_k6 gc_cpg_matched  8400   4200          0.7459\n"}
+,{"stream_name":"stdout","time":2078.859995425,"data":"  gm12878    cluster shallow_cnn           full 16600   4262          0.8080\n"}
+,{"stream_name":"stdout","time":2078.859998933,"data":"  gm12878    cluster shallow_cnn gc_cpg_matched  8400   4200          0.7380\n"}
+,{"stream_name":"stdout","time":2078.860002091,"data":"  gm12878    cluster    attn_cnn           full 16600   4262          0.8013\n"}
+,{"stream_name":"stdout","time":2078.860005245,"data":"  gm12878    cluster    attn_cnn gc_cpg_matched  8400   4200          0.7503\n"}
+,{"stream_name":"stdout","time":2078.860008677,"data":"biosample            set      family                                       kind     gap   ci_lo   ci_hi\n"}
+,{"stream_name":"stdout","time":2078.860012963,"data":"    tcell           full      xgb_k6                chromosome_minus_stratified  0.0284  0.0163  0.0423\n"}
+,{"stream_name":"stdout","time":2078.860016635,"data":"    tcell           full      xgb_k6      chromosome_minus_unstratified_cluster  0.0529  0.0385  0.0661\n"}
+,{"stream_name":"stdout","time":2078.860020041,"data":"    tcell           full      xgb_k6      stratified_minus_unstratified_cluster  0.0245  0.0142  0.0341\n"}
+,{"stream_name":"stdout","time":2078.860023662,"data":"    tcell           full shallow_cnn                chromosome_minus_stratified  0.0278  0.0139  0.0420\n"}
+,{"stream_name":"stdout","time":2078.860027002,"data":"    tcell           full shallow_cnn      chromosome_minus_unstratified_cluster  0.0524  0.0379  0.0665\n"}
+,{"stream_name":"stdout","time":2078.860030188,"data":"    tcell           full shallow_cnn      stratified_minus_unstratified_cluster  0.0246  0.0135  0.0349\n"}
+,{"stream_name":"stdout","time":2078.860037794,"data":"    tcell           full    attn_cnn                chromosome_minus_stratified  0.0314  0.0180  0.0454\n"}
+,{"stream_name":"stdout","time":2078.860041673,"data":"    tcell           full    attn_cnn      chromosome_minus_unstratified_cluster  0.0448  0.0312  0.0583\n"}
+,{"stream_name":"stdout","time":2078.860045449,"data":"    tcell           full    attn_cnn      stratified_minus_unstratified_cluster  0.0134  0.0026  0.0231\n"}
+,{"stream_name":"stdout","time":2078.860048911,"data":"    tcell gc_cpg_matched      xgb_k6                chromosome_minus_stratified  0.0166 -0.0111  0.0425\n"}
+,{"stream_name":"stdout","time":2078.860052665,"data":"    tcell gc_cpg_matched      xgb_k6      chromosome_minus_unstratified_cluster  0.0154 -0.0097  0.0433\n"}
+,{"stream_name":"stdout","time":2078.860056319,"data":"    tcell gc_cpg_matched      xgb_k6      stratified_minus_unstratified_cluster -0.0012 -0.0171  0.0160\n"}
+,{"stream_name":"stdout","time":2078.860060019,"data":"    tcell gc_cpg_matched shallow_cnn                chromosome_minus_stratified  0.0252 -0.0032  0.0543\n"}
+,{"stream_name":"stdout","time":2078.860063376,"data":"    tcell gc_cpg_matched shallow_cnn      chromosome_minus_unstratified_cluster  0.0258 -0.0027  0.0597\n"}
+,{"stream_name":"stdout","time":2078.860066664,"data":"    tcell gc_cpg_matched shallow_cnn      stratified_minus_unstratified_cluster  0.0006 -0.0173  0.0187\n"}
+,{"stream_name":"stdout","time":2078.860070002,"data":"    tcell gc_cpg_matched    attn_cnn                chromosome_minus_stratified  0.0192 -0.0085  0.0483\n"}
+,{"stream_name":"stdout","time":2078.860073333,"data":"    tcell gc_cpg_matched    attn_cnn      chromosome_minus_unstratified_cluster -0.0016 -0.0279  0.0291\n"}
+,{"stream_name":"stdout","time":2078.860076954,"data":"    tcell gc_cpg_matched    attn_cnn      stratified_minus_unstratified_cluster -0.0207 -0.0371 -0.0029\n"}
+,{"stream_name":"stdout","time":2078.860081202,"data":"    tcell           full shallow_cnn shallow_cnn_minus_xgb_k6_within_stratified -0.0064 -0.0107 -0.0025\n"}
+,{"stream_name":"stdout","time":2078.860084477,"data":"    tcell           full    attn_cnn    attn_cnn_minus_xgb_k6_within_stratified -0.0159 -0.0202 -0.0117\n"}
+,{"stream_name":"stdout","time":2078.860088747,"data":"     k562           full      xgb_k6                chromosome_minus_stratified  0.0203  0.0069  0.0352\n"}
+,{"stream_name":"stdout","time":2078.860092551,"data":"     k562           full      xgb_k6      chromosome_minus_unstratified_cluster  0.0539  0.0392  0.0692\n"}
+,{"stream_name":"stdout","time":2078.86009612,"data":"     k562           full      xgb_k6      stratified_minus_unstratified_cluster  0.0336  0.0238  0.0434\n"}
+,{"stream_name":"stdout","time":2078.860100239,"data":"     k562           full shallow_cnn                chromosome_minus_stratified  0.0193  0.0051  0.0340\n"}
+,{"stream_name":"stdout","time":2078.860103557,"data":"     k562           full shallow_cnn      chromosome_minus_unstratified_cluster  0.0504  0.0353  0.0659\n"}
+,{"stream_name":"stdout","time":2078.860107012,"data":"     k562           full shallow_cnn      stratified_minus_unstratified_cluster  0.0311  0.0212  0.0414\n"}
+,{"stream_name":"stdout","time":2078.860110604,"data":"     k562           full    attn_cnn                chromosome_minus_stratified  0.0331  0.0186  0.0481\n"}
+,{"stream_name":"stdout","time":2078.860114237,"data":"     k562           full    attn_cnn      chromosome_minus_unstratified_cluster  0.0695  0.0542  0.0855\n"}
+,{"stream_name":"stdout","time":2078.860118071,"data":"     k562           full    attn_cnn      stratified_minus_unstratified_cluster  0.0364  0.0262  0.0468\n"}
+,{"stream_name":"stdout","time":2078.860121562,"data":"     k562 gc_cpg_matched      xgb_k6                chromosome_minus_stratified  0.0219 -0.0020  0.0474\n"}
+,{"stream_name":"stdout","time":2078.860128836,"data":"     k562 gc_cpg_matched      xgb_k6      chromosome_minus_unstratified_cluster  0.0428  0.0161  0.0705\n"}
+,{"stream_name":"stdout","time":2078.860132567,"data":"     k562 gc_cpg_matched      xgb_k6      stratified_minus_unstratified_cluster  0.0210  0.0031  0.0361\n"}
+,{"stream_name":"stdout","time":2078.860136101,"data":"     k562 gc_cpg_matched shallow_cnn                chromosome_minus_stratified  0.0363  0.0131  0.0638\n"}
+,{"stream_name":"stdout","time":2078.860139755,"data":"     k562 gc_cpg_matched shallow_cnn      chromosome_minus_unstratified_cluster  0.0547  0.0291  0.0825\n"}
+,{"stream_name":"stdout","time":2078.860144354,"data":"     k562 gc_cpg_matched shallow_cnn      stratified_minus_unstratified_cluster  0.0183  0.0030  0.0339\n"}
+,{"stream_name":"stdout","time":2078.860148058,"data":"     k562 gc_cpg_matched    attn_cnn                chromosome_minus_stratified  0.0451  0.0216  0.0715\n"}
+,{"stream_name":"stdout","time":2078.860151894,"data":"     k562 gc_cpg_matched    attn_cnn      chromosome_minus_unstratified_cluster  0.0509  0.0258  0.0793\n"}
+,{"stream_name":"stdout","time":2078.860173048,"data":"     k562 gc_cpg_matched    attn_cnn      stratified_minus_unstratified_cluster  0.0058 -0.0104  0.0233\n"}
+,{"stream_name":"stdout","time":2078.86017742,"data":"     k562           full shallow_cnn shallow_cnn_minus_xgb_k6_within_stratified -0.0047 -0.0082 -0.0008\n"}
+,{"stream_name":"stdout","time":2078.86018134,"data":"     k562           full    attn_cnn    attn_cnn_minus_xgb_k6_within_stratified -0.0237 -0.0281 -0.0193\n"}
+,{"stream_name":"stdout","time":2078.860185258,"data":"  gm12878           full      xgb_k6                chromosome_minus_stratified  0.0156  0.0033  0.0270\n"}
+,{"stream_name":"stdout","time":2078.860189244,"data":"  gm12878           full      xgb_k6      chromosome_minus_unstratified_cluster  0.0428  0.0300  0.0562\n"}
+,{"stream_name":"stdout","time":2078.860193014,"data":"  gm12878           full      xgb_k6      stratified_minus_unstratified_cluster  0.0272  0.0178  0.0376\n"}
+,{"stream_name":"stdout","time":2078.86019704,"data":"  gm12878           full shallow_cnn                chromosome_minus_stratified  0.0172  0.0039  0.0291\n"}
+,{"stream_name":"stdout","time":2078.860201418,"data":"  gm12878           full shallow_cnn      chromosome_minus_unstratified_cluster  0.0368  0.0246  0.0498\n"}
+,{"stream_name":"stdout","time":2078.860205442,"data":"  gm12878           full shallow_cnn      stratified_minus_unstratified_cluster  0.0197  0.0102  0.0301\n"}
+,{"stream_name":"stdout","time":2078.860209626,"data":"  gm12878           full    attn_cnn                chromosome_minus_stratified  0.0239  0.0121  0.0359\n"}
+,{"stream_name":"stdout","time":2078.860214534,"data":"  gm12878           full    attn_cnn      chromosome_minus_unstratified_cluster  0.0463  0.0349  0.0578\n"}
+,{"stream_name":"stdout","time":2078.860218434,"data":"  gm12878           full    attn_cnn      stratified_minus_unstratified_cluster  0.0224  0.0124  0.0326\n"}
+,{"stream_name":"stdout","time":2078.860222546,"data":"  gm12878 gc_cpg_matched      xgb_k6                chromosome_minus_stratified -0.0044 -0.0252  0.0141\n"}
+,{"stream_name":"stdout","time":2078.86022648,"data":"  gm12878 gc_cpg_matched      xgb_k6      chromosome_minus_unstratified_cluster  0.0101 -0.0110  0.0313\n"}
+,{"stream_name":"stdout","time":2078.860230115,"data":"  gm12878 gc_cpg_matched      xgb_k6      stratified_minus_unstratified_cluster  0.0145  0.0021  0.0283\n"}
+,{"stream_name":"stdout","time":2078.860233855,"data":"  gm12878 gc_cpg_matched shallow_cnn                chromosome_minus_stratified  0.0092 -0.0127  0.0308\n"}
+,{"stream_name":"stdout","time":2078.860241262,"data":"  gm12878 gc_cpg_matched shallow_cnn      chromosome_minus_unstratified_cluster  0.0179 -0.0036  0.0397\n"}
+,{"stream_name":"stdout","time":2078.860245031,"data":"  gm12878 gc_cpg_matched shallow_cnn      stratified_minus_unstratified_cluster  0.0087 -0.0043  0.0231\n"}
+,{"stream_name":"stdout","time":2078.860248729,"data":"  gm12878 gc_cpg_matched    attn_cnn                chromosome_minus_stratified  0.0117 -0.0075  0.0323\n"}
+,{"stream_name":"stdout","time":2078.860252368,"data":"  gm12878 gc_cpg_matched    attn_cnn      chromosome_minus_unstratified_cluster  0.0155 -0.0057  0.0356\n"}
+,{"stream_name":"stdout","time":2078.860256056,"data":"  gm12878 gc_cpg_matched    attn_cnn      stratified_minus_unstratified_cluster  0.0038 -0.0097  0.0168\n"}
+,{"stream_name":"stdout","time":2078.860259775,"data":"  gm12878           full shallow_cnn shallow_cnn_minus_xgb_k6_within_stratified -0.0017 -0.0063  0.0033\n"}
+,{"stream_name":"stdout","time":2078.86026383,"data":"  gm12878           full    attn_cnn    attn_cnn_minus_xgb_k6_within_stratified -0.0057 -0.0104 -0.0015\n"}
+,{"stream_name":"stdout","time":2078.86026869,"data":"biosample     scheme  n_test  pos_rate  gc_mean  rep_frac_mean  median_cluster_size  frac_in_nonsingleton_cluster  frac_in_cluster_ge_50  n_clusters_in_test  largest_cluster_share_of_test  n_matched  frac_maxJ_to_train_ge_tau                                                                       note\n"}
+,{"stream_name":"stdout","time":2078.860275941,"data":"    tcell chromosome   12422    0.5000   0.6041         0.2380                  2.0                        0.5682                 0.0336                7619                         0.2037       6514                     0.0401                                                                        NaN\n"}
+,{"stream_name":"stdout","time":2078.860280203,"data":"    tcell stratified   12422    0.5000   0.5570         0.2533                  1.0                        0.1700                 0.0000               11168                         0.0007       7134                        NaN stratified: maxJ to train not computed (clusters disjoint by construction)\n"}
+,{"stream_name":"stdout","time":2078.860286184,"data":"    tcell    cluster   12422    0.2773   0.5519         0.2774                  1.0                        0.0272                 0.0000               12253                         0.0002       6052                     0.0000                                                                        NaN\n"}
+,{"stream_name":"stdout","time":2078.860290635,"data":"     k562 chromosome   15863    0.5000   0.5885         0.2807                  2.0                        0.5889                 0.0472                9198                         0.3465       9940                     0.0463                                                                        NaN\n"}
+,{"stream_name":"stdout","time":2078.860295511,"data":"     k562 stratified   15863    0.5000   0.5345         0.3101                  1.0                        0.2110                 0.0000               13727                         0.0013       9964                        NaN stratified: maxJ to train not computed (clusters disjoint by construction)\n"}
+,{"stream_name":"stdout","time":2078.860301141,"data":"     k562    cluster   15863    0.2305   0.5252         0.3431                  1.0                        0.0000                 0.0000               15863                         0.0001       6984                     0.0000                                                                        NaN\n"}
+,{"stream_name":"stdout","time":2078.860306265,"data":"  gm12878 chromosome   16600    0.5000   0.5663         0.3076                  2.0                        0.5396                 0.0436               10263                         0.3090      11274                     0.0419                                                                        NaN\n"}
+,{"stream_name":"stdout","time":2078.860314753,"data":"  gm12878 stratified   16600    0.5000   0.5043         0.3286                  1.0                        0.2005                 0.0000               14469                         0.0007      12068                        NaN stratified: maxJ to train not computed (clusters disjoint by construction)\n"}
+,{"stream_name":"stdout","time":2078.860319146,"data":"  gm12878    cluster   16600    0.2567   0.4996         0.3637                  1.0                        0.0000                 0.0000               16600                         0.0001       8400                     0.0000                                                                        NaN\n"}
+,{"stream_name":"stdout","time":2078.860323465,"data":"done 2059 s\n"}
+,{"stream_name":"stderr","time":2084.605732271,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2084.605773585,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2084.772596089,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2084.772626341,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2085.588450892,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2085.666334188,"data":"[NbConvertApp] Writing 57722 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2088.175322742,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2088.818188337,"data":"[NbConvertApp] Writing 452292 bytes to __results__.html\n"}
+]

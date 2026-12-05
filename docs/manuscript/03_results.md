@@ -17,7 +17,7 @@ repeat fraction (6x6x6 bins). The matched sets are sub-populations with lower AU
 random negatives lose 0.14-0.17 AUROC on GC-matched test sets; flanking-trained models lose 0.11-0.13 [same].
 
 **What survives GC matching.** Dinucleotide frequencies alone reach 0.74-0.80 on GC-matched negatives [`phase1_unified_baselines.md`]. The hypothesis that this is mostly CpG
-was not supported by the feature ablation: removing every CG-containing k-mer costs 0.007-0.008 AUROC at k=4 and 0.015-0.021 at k=6 [`cpg_ablation.md`]. Matching the test
+was not supported by the feature ablation: removing every CG-containing k-mer costs 0.007-0.009 AUROC at k=4 and 0.015-0.021 at k=6 [`cpg_ablation.md`]. Matching the test
 set on GC and CpG o/e removes 0.09-0.17 AUROC, leaving 0.699-0.759 for k=4/k=6 XGBoost, while logistic regression on GC and CpG o/e falls to 0.51-0.52. The composition
 signal is therefore spread over many k-mers rather than carried by explicit CpG features; the ablation gives a lower bound on CpG use only.
 
@@ -42,8 +42,8 @@ uniform: ShallowCNN is level in K562 (+0.000) and T cell (-0.006, interval inclu
 spread across chr19-22 (0.031-0.049) is larger than any model gap (largest 0.022), so a single pooled test number is one draw from a heterogeneous set [same].
 
 **Where the GM12878 edge comes from.** On the saved models, 6-let shuffles (identical 6-mer composition) cost the CNNs 16-24% of their above-chance signal and XGBoost none, and
-100 bp block shuffles cost every model at most 0.010 AUROC [`shuffle_ladder.md`]. The edge therefore sits in local sequence arrangement at roughly 7-100 bp, not in 6-mer
-composition and not in long-range order. The precommitted rule for this experiment returned "explained by low-order composition" literally; the write-up argues the rule was badly
+100 bp block shuffles cost every model at most 0.010 AUROC [`shuffle_ladder.md`]. The edge is therefore localised to local sequence arrangement at roughly 7-100 bp rather than 6-mer
+composition or long-range order; this is consistent with, not proof of, CNNs using longer or more degenerate patterns, and the shuffled windows are off-distribution for CNNs. The precommitted rule for this experiment returned "explained by low-order composition" literally; the write-up argues the rule was badly
 specified (shuffled windows are off-distribution for CNNs) and does not rely on that verdict. Giving XGBoost 8-mer or spaced k-mer features does not recover the edge: both do
 worse than 6-mers at this data size [`longk_xgb.md`].
 
@@ -71,8 +71,8 @@ T cell), and specific dELS are hardest (0.65-0.74 AUROC) [`transfer_by_class.md`
 On GC-matched four-class data, promoters look easiest on the full test set (0.93-0.94), but GC and CpG o/e alone give 0.88-0.90; on the matched subsets pELS is as separable as PLS
 (0.685-0.728 against 0.697-0.717) and only dELS stays lowest (0.658-0.672), with F1 of 0.22-0.34 [`multiclass_shap.md`]. SHAP mass on CG-containing 4-mers falls from PLS
 (0.37-0.42) through pELS (0.30-0.34) to dELS (0.27-0.29), against 0.18 expected if used in proportion to count [same]. Twelve PLS, seven pELS and five dELS k-mers are in the top 20
-of all three biosamples with consistent direction. CpG methylation (WGBS in two cell lines) is lower in all three classes than in CpG-matched background and lower still in PLS/pELS than
-dELS, which is consistent with the gradient; TF occupancy did not follow it (rule not met), and the CpG gradient is partly circular with the registry's class definitions
+of all three biosamples with consistent direction. CpG methylation (WGBS in two cell lines) is lower in all three classes than in CpG-matched background and lower still in PLS and pELS than
+in dELS (PLS and pELS are similar, and their order reverses between the two cell lines), which is consistent with a PLS/pELS-then-dELS pattern; TF occupancy did not follow it (rule not met), and the CpG gradient is largely circular with the registry's class definitions
 [`cpg_bio_followup.md`].
 
 ## 3.5 Do CNN filters match known motifs? (RQ5)
@@ -106,13 +106,13 @@ leakage.
 
 **Control.** Re-assigning the same clusters so every split matches the chromosome split's size and positive count (positive rate 0.500 in all nine splits) leaves a residual chromosome-minus-cluster
 gap of +0.016 to +0.028 for XGBoost and ShallowCNN, with intervals above zero, about 36-54% of the unstratified gap [`cluster_control_w33.md`]. The precommitted rule returned H0 narrowly (XGBoost meets the
-0.02 bar in 2 of 3 biosamples, ShallowCNN in 1 of 3; the 0.02 threshold is our convention). Most of the earlier drop is therefore a population shift, while a smaller residual remains whose cause
+0.02 bar in 2 of 3 biosamples, ShallowCNN in 1 of 3; the 0.02 threshold is our convention). Roughly half or more of the earlier drop disappears when size and positive count are matched (less than half in T cell), while a smaller residual remains whose cause
 this design cannot separate: the stratified test sets still differ in cluster-size mix, GC and repeat content.
 
 ## 3.9 Debiasing (W4.2)
 
 Training-time reweighting or matched sampling against GC/CpG raises matched-test CNN AUROC by +0.054 [+0.047, +0.060] (K562) and +0.034 [+0.028, +0.040] (GM12878) for reweighting, with a full-test
-cost of 0.031-0.042 [`debiasing.md`]. An adversarial (gradient reversal) arm made matched AUROC worse (-0.130, -0.133). XGBoost gains from the same arms (+0.020 to +0.034), so the benefit is not
+cost of 0.031-0.033 for reweighting and 0.037-0.042 for matched sampling [`debiasing.md`]. An adversarial (gradient reversal) arm made matched AUROC worse (-0.130, -0.133). XGBoost gains from the same arms (+0.020 to +0.034), so the benefit is not
 CNN-specific. The full-set drop is expected and does not itself show a shortcut was removed.
 
 ## 3.10 Function and conservation (W3.1, W3.2)

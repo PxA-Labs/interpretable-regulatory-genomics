@@ -79,3 +79,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Documentation
 
 - docs: registry rows 31-33 record the HF run-record upload ([#147](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/147)) by @purvanshjoshi on 2026-12-05
+- feat: publish run records of notebooks 31-33 to Hugging Face (kernel 34) ([#145](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/145)) by @purvanshjoshi on 2026-12-05

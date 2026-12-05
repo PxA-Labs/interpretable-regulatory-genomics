@@ -74,3 +74,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - docs(manuscript): first draft of the results section ([#142](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/142)) by @purvanshjoshi on 2026-12-05
 - docs: record ENCODE uniform pipelines preprint citation ([#139](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/139)) by @purvanshjoshi on 2026-12-05
 - docs(manuscript): resolve registry-version note and GC-confound placeholder ([#141](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/141)) by @purvanshjoshi on 2026-12-05
+
+
+### Documentation
+
+- docs: registry rows 31-33 record the HF run-record upload ([#147](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/147)) by @purvanshjoshi on 2026-12-05

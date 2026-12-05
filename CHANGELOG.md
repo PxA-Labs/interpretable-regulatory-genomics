@@ -67,3 +67,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - License-check format flag + mypy non-blocking ([#38](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/38))
 - Replace semantic-release with tag-based release (branch protection) ([#37](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/37))
 - Dependabot config and semantic-release version ([#26](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/26))
+
+
+### Documentation
+
+- docs(manuscript): resolve registry-version note and GC-confound placeholder ([#141](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/141)) by @purvanshjoshi on 2026-12-05

@@ -14,8 +14,7 @@ matrices and compared with transcription-factor motif databases [Gupta2007; Raul
 Three practical problems make reported results in this area hard to interpret.
 
 **(i) The task depends on how negatives are built.** Random genomic windows differ from cCREs in simple composition (GC and CpG content), so a
-classifier can score well without learning anything regulatory [CITE: work documenting GC / composition confounds in sequence-based regulatory
-prediction, if available; otherwise state this as our own observation]. In our data, random negatives inflate AUROC by 0.07-0.09 relative to
+classifier can score well from composition alone. We state this as our own observation rather than citing prior work. In our data, random negatives inflate AUROC by 0.07-0.09 relative to
 GC-matched negatives, and two composition features alone separate promoter-like elements from GC-matched background at AUROC 0.88-0.90
 (`docs/results/phase1_unified_baselines.md`, `docs/results/multiclass_shap.md`).
 

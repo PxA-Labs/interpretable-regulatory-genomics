@@ -48,6 +48,12 @@
 # Rules below are copied verbatim from notebook 29, with only the biosample name changed (GM12878 -> K562 / T cell).
 # The notebook-29 rule is stated for ShallowCNN-128 and "applied identically" to the other CNN widths; here it is applied to ShallowCNN-128 and ShallowCNN-256.
 # No pretrained language models.
+#
+# AMENDMENT NOTES, dated 2026-12-05 (written after the full run, v2; the precommitted text above is unchanged):
+#   A1. The sentence "Applied identically to AttnCNN-128 (second row) and to each filter count (secondary, no rule)" no longer applies: AttnCNN-128 and the 8- and 32-filter CNNs were dropped
+#       (DEVIATIONS 1 and 2), so the rule was applied to ShallowCNN-128 (as written) and ShallowCNN-256 only, as the line above says. The "3-5 seeds" wording also resolved to 3 seeds.
+#   A2. Seed-truncation risk: BUDGET_S (7,900 s) is a single guard for both biosamples, so a slow K562 round could have cut T cell seeds. It did not: the log has no BUDGET STOP line, both
+#       protocol.json files have seeds_completed = [0, 1, 2] and budget_stop_after_seed = null, and n_seeds = 3 in every summary cell (K562 3,340 s, T cell 2,388 s, 5,728 s in total).
 
 # %%
 import glob, json, math, os, time, warnings

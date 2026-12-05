@@ -1,0 +1,164 @@
+[{"stream_name":"stderr","time":7.185020134,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.185118632,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.185123509,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.185126256,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.787450149,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.787482377,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.787488189,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.787492983,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.563949153,"data":"device cuda smoke False torch 2.11.0+cu130 xgboost 3.4.1\n"}
+,{"stream_name":"stdout","time":17.749508443,"data":"xgb configs {'k562': {'C0': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 0.6, 'colsample_bytree': 0.1, 'min_child_weight': 5, 'reg_lambda': 100.0}, 'Csmall': {'max_depth': 4, 'learning_rate': 0.05, 'subsample': 0.8, 'colsample_bytree': 0.3, 'min_child_weight': 5, 'reg_lambda': 50.0}}, 'tcell': {'C0': {'max_depth': 8, 'learning_rate': 0.05, 'subsample': 0.6, 'colsample_bytree': 0.1, 'min_child_weight': 5, 'reg_lambda': 100.0}, 'Csmall': {'max_depth': 4, 'learning_rate': 0.05, 'subsample': 0.8, 'colsample_bytree': 0.3, 'min_child_weight': 5, 'reg_lambda': 50.0}}}\n"}
+,{"stream_name":"stdout","time":17.836122924,"data":"==== k562 ====\n"}
+,{"stream_name":"stdout","time":19.22315515,"data":"[2s] k562: train 81079 (pos 40543) val 17538 test 15863\n"}
+,{"stream_name":"stdout","time":20.63538336,"data":"test sets: {'full': 15863, 'gc_cpg_matched': 9940}\n"}
+,{"stream_name":"stdout","time":36.567034763,"data":"[20s] 6-mer features (114480, 4096)\n"}
+,{"stream_name":"stdout","time":48.050496252,"data":"[31s] seed0 f=0.01 xgb C0: val 0.8075 matched 0.6403 full 0.7915 (9s)\n"}
+,{"stream_name":"stdout","time":76.276421652,"data":"[59s] seed0 f=0.01 shallow_cnn-128: val 0.8094 matched 0.6340 full 0.7976 (28 pe, 700 steps, 28s)\n"}
+,{"stream_name":"stdout","time":114.918020261,"data":"[98s] seed0 f=0.01 shallow_cnn-256: val 0.8149 matched 0.6410 full 0.8034 (29 pe, 725 steps, 39s)\n"}
+,{"stream_name":"stdout","time":128.042872615,"data":"[111s] seed0 f=0.03 xgb C0: val 0.8315 matched 0.6771 full 0.8203 (12s)\n"}
+,{"stream_name":"stdout","time":135.63778574,"data":"[119s] seed0 f=0.03 shallow_cnn-128: val 0.8043 matched 0.6279 full 0.7934 (10 pe, 250 steps, 8s)\n"}
+,{"stream_name":"stdout","time":209.280638784,"data":"[192s] seed0 f=0.03 shallow_cnn-256: val 0.8303 matched 0.6772 full 0.8213 (53 pe, 1325 steps, 74s)\n"}
+,{"stream_name":"stdout","time":231.524472255,"data":"[215s] seed0 f=0.1 xgb C0: val 0.8548 matched 0.7246 full 0.8436 (22s)\n"}
+,{"stream_name":"stdout","time":280.613473152,"data":"[264s] seed0 f=0.1 shallow_cnn-128: val 0.8347 matched 0.6904 full 0.8278 (60 pe, 1920 steps, 49s)\n"}
+,{"stream_name":"stdout","time":356.191253322,"data":"[339s] seed0 f=0.1 shallow_cnn-256: val 0.8458 matched 0.7171 full 0.8399 (49 pe, 1568 steps, 76s)\n"}
+,{"stream_name":"stdout","time":409.017303853,"data":"[392s] seed0 f=0.3 xgb C0: val 0.8685 matched 0.7522 full 0.8607 (52s)\n"}
+,{"stream_name":"stdout","time":476.124488412,"data":"[459s] seed0 f=0.3 shallow_cnn-128: val 0.8588 matched 0.7443 full 0.8551 (43 pe, 4128 steps, 67s)\n"}
+,{"stream_name":"stdout","time":576.346397407,"data":"[560s] seed0 f=0.3 shallow_cnn-256: val 0.8683 matched 0.7662 full 0.8662 (34 pe, 3264 steps, 100s)\n"}
+,{"stream_name":"stdout","time":778.456895579,"data":"[762s] seed0 f=1.0 xgb C0: val 0.8802 matched 0.7744 full 0.8719 (201s)\n"}
+,{"stream_name":"stdout","time":951.333778498,"data":"[935s] seed0 f=1.0 shallow_cnn-128: val 0.8742 matched 0.7706 full 0.8683 (42 pe, 13314 steps, 173s)\n"}
+,{"stream_name":"stdout","time":1160.333685064,"data":"[1144s] seed0 f=1.0 shallow_cnn-256: val 0.8810 matched 0.7866 full 0.8759 (27 pe, 8559 steps, 209s)\n"}
+,{"stream_name":"stdout","time":1160.340014372,"data":"[1144s] seed 0 round took 1123s\n"}
+,{"stream_name":"stdout","time":1166.925378547,"data":"[1150s] seed1 f=0.01 xgb C0: val 0.8062 matched 0.6545 full 0.7956 (6s)\n"}
+,{"stream_name":"stdout","time":1183.271137803,"data":"[1166s] seed1 f=0.01 shallow_cnn-128: val 0.8084 matched 0.6436 full 0.7999 (22 pe, 550 steps, 16s)\n"}
+,{"stream_name":"stdout","time":1219.705383019,"data":"[1203s] seed1 f=0.01 shallow_cnn-256: val 0.8146 matched 0.6499 full 0.8066 (26 pe, 650 steps, 36s)\n"}
+,{"stream_name":"stdout","time":1228.594367402,"data":"[1212s] seed1 f=0.03 xgb C0: val 0.8321 matched 0.6899 full 0.8219 (8s)\n"}
+,{"stream_name":"stdout","time":1262.302264497,"data":"[1246s] seed1 f=0.03 shallow_cnn-128: val 0.8168 matched 0.6560 full 0.8096 (46 pe, 1150 steps, 34s)\n"}
+,{"stream_name":"stdout","time":1305.476411255,"data":"[1289s] seed1 f=0.03 shallow_cnn-256: val 0.8264 matched 0.6715 full 0.8179 (31 pe, 775 steps, 43s)\n"}
+,{"stream_name":"stdout","time":1318.733749468,"data":"[1302s] seed1 f=0.1 xgb C0: val 0.8561 matched 0.7236 full 0.8450 (12s)\n"}
+,{"stream_name":"stdout","time":1361.818865426,"data":"[1345s] seed1 f=0.1 shallow_cnn-128: val 0.8314 matched 0.6830 full 0.8229 (53 pe, 1696 steps, 43s)\n"}
+,{"stream_name":"stdout","time":1447.716302833,"data":"[1431s] seed1 f=0.1 shallow_cnn-256: val 0.8466 matched 0.7130 full 0.8395 (56 pe, 1792 steps, 86s)\n"}
+,{"stream_name":"stdout","time":1483.685209709,"data":"[1467s] seed1 f=0.3 xgb C0: val 0.8701 matched 0.7545 full 0.8602 (35s)\n"}
+,{"stream_name":"stdout","time":1539.606750281,"data":"[1523s] seed1 f=0.3 shallow_cnn-128: val 0.8499 matched 0.7277 full 0.8464 (36 pe, 3456 steps, 56s)\n"}
+,{"stream_name":"stdout","time":1645.069193661,"data":"[1628s] seed1 f=0.3 shallow_cnn-256: val 0.8663 matched 0.7629 full 0.8639 (36 pe, 3456 steps, 105s)\n"}
+,{"stream_name":"stdout","time":1751.218207864,"data":"[1734s] seed1 f=1.0 xgb C0: val 0.8794 matched 0.7730 full 0.8714 (105s)\n"}
+,{"stream_name":"stdout","time":1923.862579879,"data":"[1907s] seed1 f=1.0 shallow_cnn-128: val 0.8729 matched 0.7685 full 0.8685 (42 pe, 13314 steps, 173s)\n"}
+,{"stream_name":"stdout","time":2225.105904307,"data":"[2208s] seed1 f=1.0 shallow_cnn-256: val 0.8804 matched 0.7873 full 0.8758 (39 pe, 12363 steps, 301s)\n"}
+,{"stream_name":"stdout","time":2225.112442067,"data":"[2208s] seed 1 round took 1065s\n"}
+,{"stream_name":"stdout","time":2230.656593449,"data":"[2214s] seed2 f=0.01 xgb C0: val 0.8013 matched 0.6365 full 0.7906 (4s)\n"}
+,{"stream_name":"stdout","time":2244.849996686,"data":"[2228s] seed2 f=0.01 shallow_cnn-128: val 0.8080 matched 0.6286 full 0.7967 (19 pe, 475 steps, 14s)\n"}
+,{"stream_name":"stdout","time":2277.214185716,"data":"[2260s] seed2 f=0.01 shallow_cnn-256: val 0.8172 matched 0.6463 full 0.8073 (23 pe, 575 steps, 32s)\n"}
+,{"stream_name":"stdout","time":2286.678795991,"data":"[2270s] seed2 f=0.03 xgb C0: val 0.8364 matched 0.6925 full 0.8264 (8s)\n"}
+,{"stream_name":"stdout","time":2306.669853628,"data":"[2290s] seed2 f=0.03 shallow_cnn-128: val 0.8181 matched 0.6602 full 0.8118 (27 pe, 675 steps, 20s)\n"}
+,{"stream_name":"stdout","time":2358.096292158,"data":"[2341s] seed2 f=0.03 shallow_cnn-256: val 0.8283 matched 0.6817 full 0.8241 (37 pe, 925 steps, 51s)\n"}
+,{"stream_name":"stdout","time":2372.601292025,"data":"[2356s] seed2 f=0.1 xgb C0: val 0.8569 matched 0.7290 full 0.8469 (13s)\n"}
+,{"stream_name":"stdout","time":2421.351794235,"data":"[2405s] seed2 f=0.1 shallow_cnn-128: val 0.8368 matched 0.7058 full 0.8322 (60 pe, 1920 steps, 49s)\n"}
+,{"stream_name":"stdout","time":2487.541579357,"data":"[2471s] seed2 f=0.1 shallow_cnn-256: val 0.8490 matched 0.7271 full 0.8474 (43 pe, 1376 steps, 66s)\n"}
+,{"stream_name":"stdout","time":2522.074075316,"data":"[2505s] seed2 f=0.3 xgb C0: val 0.8712 matched 0.7552 full 0.8613 (33s)\n"}
+,{"stream_name":"stdout","time":2602.785088295,"data":"[2586s] seed2 f=0.3 shallow_cnn-128: val 0.8569 matched 0.7458 full 0.8532 (52 pe, 4992 steps, 81s)\n"}
+,{"stream_name":"stdout","time":2722.587715439,"data":"[2706s] seed2 f=0.3 shallow_cnn-256: val 0.8663 matched 0.7657 full 0.8650 (41 pe, 3936 steps, 120s)\n"}
+,{"stream_name":"stdout","time":2831.43206911,"data":"[2815s] seed2 f=1.0 xgb C0: val 0.8797 matched 0.7723 full 0.8702 (108s)\n"}
+,{"stream_name":"stdout","time":3016.938853481,"data":"[3000s] seed2 f=1.0 shallow_cnn-128: val 0.8727 matched 0.7694 full 0.8679 (45 pe, 14265 steps, 186s)\n"}
+,{"stream_name":"stdout","time":3357.046001336,"data":"[3340s] seed2 f=1.0 shallow_cnn-256: val 0.8794 matched 0.7867 full 0.8759 (44 pe, 13948 steps, 340s)\n"}
+,{"stream_name":"stdout","time":3357.047127105,"data":"[3340s] seed 2 round took 1132s\n"}
+,{"stream_name":"stdout","time":3357.130872801,"data":"          model  frac  n_seeds  n_train  matched  matched_min  matched_max   full    val  seconds\n"}
+,{"stream_name":"stdout","time":3357.130892784,"data":"shallow_cnn_128  0.01        3    810.0   0.6354       0.6286       0.6436 0.7981 0.8086       58\n"}
+,{"stream_name":"stdout","time":3357.130899029,"data":"shallow_cnn_128  0.03        3   2432.0   0.6481       0.6279       0.6602 0.8049 0.8131       62\n"}
+,{"stream_name":"stdout","time":3357.130904168,"data":"shallow_cnn_128  0.10        3   8108.0   0.6930       0.6830       0.7058 0.8276 0.8343      141\n"}
+,{"stream_name":"stdout","time":3357.130909158,"data":"shallow_cnn_128  0.30        3  24324.0   0.7393       0.7277       0.7458 0.8516 0.8552      204\n"}
+,{"stream_name":"stdout","time":3357.130913536,"data":"shallow_cnn_128  1.00        3  81079.0   0.7695       0.7685       0.7706 0.8682 0.8732      532\n"}
+,{"stream_name":"stdout","time":3357.130917967,"data":"shallow_cnn_256  0.01        3    810.0   0.6457       0.6410       0.6499 0.8058 0.8156      107\n"}
+,{"stream_name":"stdout","time":3357.130922433,"data":"shallow_cnn_256  0.03        3   2432.0   0.6768       0.6715       0.6817 0.8211 0.8283      168\n"}
+,{"stream_name":"stdout","time":3357.130926711,"data":"shallow_cnn_256  0.10        3   8108.0   0.7191       0.7130       0.7271 0.8423 0.8471      228\n"}
+,{"stream_name":"stdout","time":3357.130931131,"data":"shallow_cnn_256  0.30        3  24324.0   0.7649       0.7629       0.7662 0.8650 0.8670      325\n"}
+,{"stream_name":"stdout","time":3357.13093535,"data":"shallow_cnn_256  1.00        3  81079.0   0.7869       0.7866       0.7873 0.8759 0.8803      850\n"}
+,{"stream_name":"stdout","time":3357.130939659,"data":"       xgb_6mer  0.01        3    810.0   0.6438       0.6365       0.6545 0.7925 0.8050       19\n"}
+,{"stream_name":"stdout","time":3357.130943951,"data":"       xgb_6mer  0.03        3   2432.0   0.6865       0.6771       0.6925 0.8229 0.8333       28\n"}
+,{"stream_name":"stdout","time":3357.130948409,"data":"       xgb_6mer  0.10        3   8108.0   0.7258       0.7236       0.7290 0.8452 0.8559       47\n"}
+,{"stream_name":"stdout","time":3357.130952698,"data":"       xgb_6mer  0.30        3  24324.0   0.7539       0.7522       0.7552 0.8607 0.8699      120\n"}
+,{"stream_name":"stdout","time":3357.130972169,"data":"       xgb_6mer  1.00        3  81079.0   0.7732       0.7723       0.7744 0.8712 0.8798      414\n"}
+,{"stream_name":"stdout","time":3357.130995876,"data":"shallow_cnn_128 -\u003e H0a (not CNN ahead at 100%) | crossover from frac None | {0.01: (-0.0084, 'k-mer ahead'), 0.03: (-0.0384, 'k-mer ahead'), 0.1: (-0.0327, 'k-mer ahead'), 0.3: (-0.0147, 'k-mer ahead'), 1.0: (-0.0037, 'tie')}\n"}
+,{"stream_name":"stdout","time":3357.15223808,"data":"shallow_cnn_256 -\u003e H1 (crossover) | crossover from frac 0.3 | {0.01: (0.002, 'tie'), 0.03: (-0.0097, 'tie'), 0.1: (-0.0067, 'k-mer ahead'), 0.3: (0.011, 'CNN ahead'), 1.0: (0.0137, 'CNN ahead')}\n"}
+,{"stream_name":"stdout","time":3357.299801719,"data":"matched AUROC gain 30% -\u003e 100%: {'xgb_6mer': 0.0193, 'shallow_cnn_128': 0.0302, 'shallow_cnn_256': 0.0219}\n"}
+,{"stream_name":"stdout","time":3357.299831118,"data":"done 3340 s\n"}
+,{"stream_name":"stdout","time":3357.339340456,"data":"==== tcell ====\n"}
+,{"stream_name":"stdout","time":3358.342447367,"data":"[3342s] tcell: train 59568 (pos 29788) val 13190 test 12422\n"}
+,{"stream_name":"stdout","time":3359.403036632,"data":"test sets: {'full': 12422, 'gc_cpg_matched': 6514}\n"}
+,{"stream_name":"stdout","time":3370.795277193,"data":"[3354s] 6-mer features (85180, 4096)\n"}
+,{"stream_name":"stdout","time":3379.769638852,"data":"[3363s] seed0 f=0.01 xgb C0: val 0.8262 matched 0.6158 full 0.8158 (7s)\n"}
+,{"stream_name":"stdout","time":3395.521504017,"data":"[3379s] seed0 f=0.01 shallow_cnn-128: val 0.8334 matched 0.6110 full 0.8275 (25 pe, 625 steps, 16s)\n"}
+,{"stream_name":"stdout","time":3417.62043147,"data":"[3401s] seed0 f=0.01 shallow_cnn-256: val 0.8373 matched 0.6149 full 0.8333 (18 pe, 450 steps, 22s)\n"}
+,{"stream_name":"stdout","time":3429.312818434,"data":"[3413s] seed0 f=0.03 xgb C0: val 0.8543 matched 0.6557 full 0.8478 (11s)\n"}
+,{"stream_name":"stdout","time":3435.157006374,"data":"[3418s] seed0 f=0.03 shallow_cnn-128: val 0.8271 matched 0.6089 full 0.8251 (9 pe, 225 steps, 6s)\n"}
+,{"stream_name":"stdout","time":3482.115011226,"data":"[3465s] seed0 f=0.03 shallow_cnn-256: val 0.8480 matched 0.6337 full 0.8455 (40 pe, 1000 steps, 47s)\n"}
+,{"stream_name":"stdout","time":3503.097632499,"data":"[3486s] seed0 f=0.1 xgb C0: val 0.8765 matched 0.6967 full 0.8690 (20s)\n"}
+,{"stream_name":"stdout","time":3508.95942969,"data":"[3492s] seed0 f=0.1 shallow_cnn-128: val 0.8241 matched 0.6156 full 0.8200 (9 pe, 225 steps, 6s)\n"}
+,{"stream_name":"stdout","time":3579.234072433,"data":"[3562s] seed0 f=0.1 shallow_cnn-256: val 0.8638 matched 0.6730 full 0.8619 (60 pe, 1500 steps, 70s)\n"}
+,{"stream_name":"stdout","time":3627.776615932,"data":"[3611s] seed0 f=0.3 xgb C0: val 0.8865 matched 0.7231 full 0.8804 (48s)\n"}
+,{"stream_name":"stdout","time":3669.167538296,"data":"[3652s] seed0 f=0.3 shallow_cnn-128: val 0.8793 matched 0.7111 full 0.8756 (36 pe, 2520 steps, 41s)\n"}
+,{"stream_name":"stdout","time":3749.446284175,"data":"[3733s] seed0 f=0.3 shallow_cnn-256: val 0.8861 matched 0.7352 full 0.8858 (37 pe, 2590 steps, 80s)\n"}
+,{"stream_name":"stdout","time":3938.267014612,"data":"[3921s] seed0 f=1.0 xgb C0: val 0.8994 matched 0.7510 full 0.8923 (188s)\n"}
+,{"stream_name":"stdout","time":4065.245243794,"data":"[4048s] seed0 f=1.0 shallow_cnn-128: val 0.8890 matched 0.7394 full 0.8860 (42 pe, 9786 steps, 127s)\n"}
+,{"stream_name":"stdout","time":4281.519193176,"data":"[4265s] seed0 f=1.0 shallow_cnn-256: val 0.8983 matched 0.7591 full 0.8927 (38 pe, 8854 steps, 216s)\n"}
+,{"stream_name":"stdout","time":4281.52215238,"data":"[4265s] seed 0 round took 910s\n"}
+,{"stream_name":"stdout","time":4286.999089857,"data":"[4270s] seed1 f=0.01 xgb C0: val 0.8182 matched 0.6162 full 0.8163 (5s)\n"}
+,{"stream_name":"stdout","time":4300.884290819,"data":"[4284s] seed1 f=0.01 shallow_cnn-128: val 0.8335 matched 0.6100 full 0.8273 (22 pe, 550 steps, 14s)\n"}
+,{"stream_name":"stdout","time":4322.517202463,"data":"[4306s] seed1 f=0.01 shallow_cnn-256: val 0.8407 matched 0.6184 full 0.8359 (18 pe, 450 steps, 22s)\n"}
+,{"stream_name":"stdout","time":4329.579701343,"data":"[4313s] seed1 f=0.03 xgb C0: val 0.8528 matched 0.6618 full 0.8508 (6s)\n"}
+,{"stream_name":"stdout","time":4350.289938212,"data":"[4333s] seed1 f=0.03 shallow_cnn-128: val 0.8451 matched 0.6392 full 0.8438 (33 pe, 825 steps, 21s)\n"}
+,{"stream_name":"stdout","time":4395.098303575,"data":"[4378s] seed1 f=0.03 shallow_cnn-256: val 0.8570 matched 0.6659 full 0.8540 (38 pe, 950 steps, 45s)\n"}
+,{"stream_name":"stdout","time":4410.943827553,"data":"[4394s] seed1 f=0.1 xgb C0: val 0.8766 matched 0.7014 full 0.8691 (15s)\n"}
+,{"stream_name":"stdout","time":4443.35391034,"data":"[4427s] seed1 f=0.1 shallow_cnn-128: val 0.8640 matched 0.6786 full 0.8605 (52 pe, 1300 steps, 32s)\n"}
+,{"stream_name":"stdout","time":4498.663725602,"data":"[4482s] seed1 f=0.1 shallow_cnn-256: val 0.8760 matched 0.7023 full 0.8716 (47 pe, 1175 steps, 55s)\n"}
+,{"stream_name":"stdout","time":4524.947000089,"data":"[4508s] seed1 f=0.3 xgb C0: val 0.8885 matched 0.7237 full 0.8815 (25s)\n"}
+,{"stream_name":"stdout","time":4569.535428096,"data":"[4553s] seed1 f=0.3 shallow_cnn-128: val 0.8801 matched 0.7167 full 0.8775 (39 pe, 2730 steps, 45s)\n"}
+,{"stream_name":"stdout","time":4653.639097494,"data":"[4637s] seed1 f=0.3 shallow_cnn-256: val 0.8869 matched 0.7373 full 0.8846 (39 pe, 2730 steps, 84s)\n"}
+,{"stream_name":"stdout","time":4720.27691715,"data":"[4703s] seed1 f=1.0 xgb C0: val 0.8969 matched 0.7432 full 0.8904 (66s)\n"}
+,{"stream_name":"stdout","time":4813.980117841,"data":"[4797s] seed1 f=1.0 shallow_cnn-128: val 0.8908 matched 0.7398 full 0.8855 (31 pe, 7223 steps, 94s)\n"}
+,{"stream_name":"stdout","time":4968.201920177,"data":"[4951s] seed1 f=1.0 shallow_cnn-256: val 0.8967 matched 0.7581 full 0.8938 (27 pe, 6291 steps, 154s)\n"}
+,{"stream_name":"stdout","time":4968.204866514,"data":"[4951s] seed 1 round took 687s\n"}
+,{"stream_name":"stdout","time":4972.902954223,"data":"[4956s] seed2 f=0.01 xgb C0: val 0.8261 matched 0.6180 full 0.8154 (4s)\n"}
+,{"stream_name":"stdout","time":4983.091661616,"data":"[4966s] seed2 f=0.01 shallow_cnn-128: val 0.8344 matched 0.6132 full 0.8316 (16 pe, 400 steps, 10s)\n"}
+,{"stream_name":"stdout","time":5011.680091377,"data":"[4995s] seed2 f=0.01 shallow_cnn-256: val 0.8409 matched 0.6276 full 0.8378 (24 pe, 600 steps, 29s)\n"}
+,{"stream_name":"stdout","time":5019.349090567,"data":"[5003s] seed2 f=0.03 xgb C0: val 0.8585 matched 0.6548 full 0.8452 (7s)\n"}
+,{"stream_name":"stdout","time":5036.364372848,"data":"[5020s] seed2 f=0.03 shallow_cnn-128: val 0.8444 matched 0.6370 full 0.8419 (27 pe, 675 steps, 17s)\n"}
+,{"stream_name":"stdout","time":5068.437813964,"data":"[5052s] seed2 f=0.03 shallow_cnn-256: val 0.8516 matched 0.6448 full 0.8486 (27 pe, 675 steps, 32s)\n"}
+,{"stream_name":"stdout","time":5081.584046989,"data":"[5065s] seed2 f=0.1 xgb C0: val 0.8776 matched 0.6915 full 0.8678 (12s)\n"}
+,{"stream_name":"stdout","time":5110.272376542,"data":"[5093s] seed2 f=0.1 shallow_cnn-128: val 0.8594 matched 0.6654 full 0.8573 (46 pe, 1150 steps, 29s)\n"}
+,{"stream_name":"stdout","time":5180.586296304,"data":"[5164s] seed2 f=0.1 shallow_cnn-256: val 0.8686 matched 0.6845 full 0.8670 (60 pe, 1500 steps, 70s)\n"}
+,{"stream_name":"stdout","time":5205.877746753,"data":"[5189s] seed2 f=0.3 xgb C0: val 0.8875 matched 0.7222 full 0.8810 (24s)\n"}
+,{"stream_name":"stdout","time":5252.745245687,"data":"[5236s] seed2 f=0.3 shallow_cnn-128: val 0.8786 matched 0.7164 full 0.8777 (41 pe, 2870 steps, 47s)\n"}
+,{"stream_name":"stdout","time":5345.551139113,"data":"[5329s] seed2 f=0.3 shallow_cnn-256: val 0.8867 matched 0.7386 full 0.8861 (43 pe, 3010 steps, 93s)\n"}
+,{"stream_name":"stdout","time":5423.81419425,"data":"[5407s] seed2 f=1.0 xgb C0: val 0.8988 matched 0.7463 full 0.8911 (77s)\n"}
+,{"stream_name":"stdout","time":5544.780374369,"data":"[5528s] seed2 f=1.0 shallow_cnn-128: val 0.8923 matched 0.7478 full 0.8891 (40 pe, 9320 steps, 121s)\n"}
+,{"stream_name":"stdout","time":5744.49672538,"data":"[5728s] seed2 f=1.0 shallow_cnn-256: val 0.8991 matched 0.7656 full 0.8966 (35 pe, 8155 steps, 200s)\n"}
+,{"stream_name":"stdout","time":5744.497778256,"data":"[5728s] seed 2 round took 776s\n"}
+,{"stream_name":"stdout","time":5744.54465113,"data":"          model  frac  n_seeds  n_train  matched  matched_min  matched_max   full    val  seconds\n"}
+,{"stream_name":"stdout","time":5744.544678501,"data":"shallow_cnn_128  0.01        3    596.0   0.6114       0.6100       0.6132 0.8288 0.8337       40\n"}
+,{"stream_name":"stdout","time":5744.544684137,"data":"shallow_cnn_128  0.03        3   1787.0   0.6284       0.6089       0.6392 0.8369 0.8389       44\n"}
+,{"stream_name":"stdout","time":5744.544688622,"data":"shallow_cnn_128  0.10        3   5957.0   0.6532       0.6156       0.6786 0.8459 0.8492       67\n"}
+,{"stream_name":"stdout","time":5744.544693316,"data":"shallow_cnn_128  0.30        3  17870.0   0.7147       0.7111       0.7167 0.8770 0.8793      133\n"}
+,{"stream_name":"stdout","time":5744.544697697,"data":"shallow_cnn_128  1.00        3  59568.0   0.7423       0.7394       0.7478 0.8869 0.8907      342\n"}
+,{"stream_name":"stdout","time":5744.544701945,"data":"shallow_cnn_256  0.01        3    596.0   0.6203       0.6149       0.6276 0.8357 0.8396       73\n"}
+,{"stream_name":"stdout","time":5744.544706342,"data":"shallow_cnn_256  0.03        3   1787.0   0.6481       0.6337       0.6659 0.8494 0.8522      124\n"}
+,{"stream_name":"stdout","time":5744.54471056,"data":"shallow_cnn_256  0.10        3   5957.0   0.6866       0.6730       0.7023 0.8669 0.8695      195\n"}
+,{"stream_name":"stdout","time":5744.544714874,"data":"shallow_cnn_256  0.30        3  17870.0   0.7370       0.7352       0.7386 0.8855 0.8866      257\n"}
+,{"stream_name":"stdout","time":5744.544719157,"data":"shallow_cnn_256  1.00        3  59568.0   0.7609       0.7581       0.7656 0.8944 0.8980      570\n"}
+,{"stream_name":"stdout","time":5744.544723484,"data":"       xgb_6mer  0.01        3    596.0   0.6167       0.6158       0.6180 0.8159 0.8235       16\n"}
+,{"stream_name":"stdout","time":5744.54472785,"data":"       xgb_6mer  0.03        3   1787.0   0.6574       0.6548       0.6618 0.8479 0.8552       24\n"}
+,{"stream_name":"stdout","time":5744.544738303,"data":"       xgb_6mer  0.10        3   5957.0   0.6965       0.6915       0.7014 0.8686 0.8769       47\n"}
+,{"stream_name":"stdout","time":5744.544757307,"data":"       xgb_6mer  0.30        3  17870.0   0.7230       0.7222       0.7237 0.8810 0.8875       97\n"}
+,{"stream_name":"stdout","time":5744.544762705,"data":"       xgb_6mer  1.00        3  59568.0   0.7469       0.7432       0.7510 0.8913 0.8984      331\n"}
+,{"stream_name":"stdout","time":5744.544767794,"data":"shallow_cnn_128 -\u003e H0a (not CNN ahead at 100%) | crossover from frac None | {0.01: (-0.0053, 'k-mer ahead'), 0.03: (-0.0291, 'k-mer ahead'), 0.1: (-0.0433, 'k-mer ahead'), 0.3: (-0.0083, 'k-mer ahead'), 1.0: (-0.0045, 'tie')}\n"}
+,{"stream_name":"stdout","time":5744.56192686,"data":"shallow_cnn_256 -\u003e H1 (crossover) | crossover from frac 0.3 | {0.01: (0.0036, 'tie'), 0.03: (-0.0093, 'tie'), 0.1: (-0.01, 'tie'), 0.3: (0.0141, 'CNN ahead'), 1.0: (0.0141, 'CNN ahead')}\n"}
+,{"stream_name":"stdout","time":5744.687132008,"data":"matched AUROC gain 30% -\u003e 100%: {'xgb_6mer': 0.0239, 'shallow_cnn_128': 0.0276, 'shallow_cnn_256': 0.0239}\n"}
+,{"stream_name":"stdout","time":5744.687160828,"data":"done 5728 s\n"}
+,{"stream_name":"stdout","time":5744.708198219,"data":"done all 5728 s\n"}
+,{"stream_name":"stderr","time":5750.641810079,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5750.641839772,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5750.797286695,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5750.797306661,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5751.573668498,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5751.661039715,"data":"[NbConvertApp] Writing 46027 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5754.120121303,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5754.715858892,"data":"[NbConvertApp] Writing 411010 bytes to __results__.html\n"}
+]

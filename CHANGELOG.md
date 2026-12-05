@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - docs: update CHANGELOG.md (PR #57) ([#58](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/58)) by @github-actions[bot] on 2026-07-23
 
 
+- docs: registry rows for runs 31-33 and HF push status ([#137](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/137)) by @purvanshjoshi on 2026-12-05
 - Notebook 31: label-stratified cluster control for W3.3 (verdict H0, narrow) ([#135](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/135)) by @purvanshjoshi on 2026-12-05
 
 - docs: replace PDFs with Markdown as source of truth ([#82](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/82)) by @purvanshjoshi on 2026-11-18

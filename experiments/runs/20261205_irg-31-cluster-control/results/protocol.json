@@ -1,0 +1,66 @@
+{
+ "verdict": "H0",
+ "h1_counts_full": {
+  "shallow_cnn": 1,
+  "xgb_k6": 2
+ },
+ "h1_counts_matched": {
+  "shallow_cnn": 1,
+  "xgb_k6": 0
+ },
+ "tolerance_met": true,
+ "tau": 0.2,
+ "ls_iters": 200000,
+ "xgb_config": {
+  "tcell": {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "subsample": 0.6,
+   "colsample_bytree": 0.1,
+   "min_child_weight": 5,
+   "reg_lambda": 100.0
+  },
+  "k562": {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "subsample": 0.6,
+   "colsample_bytree": 0.1,
+   "min_child_weight": 5,
+   "reg_lambda": 100.0
+  },
+  "gm12878": {
+   "max_depth": 8,
+   "learning_rate": 0.1,
+   "subsample": 1.0,
+   "colsample_bytree": 0.3,
+   "min_child_weight": 1,
+   "reg_lambda": 20.0
+  }
+ },
+ "xgb_cap": 1000,
+ "xgb_es": 50,
+ "cnn": {
+  "lr": 0.001,
+  "max_epochs": 20,
+  "patience": 5,
+  "bs": 256
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "attn_seeds": [
+  0
+ ],
+ "bootstrap": 500,
+ "smoke": false,
+ "mean_seconds_per_model": {
+  "shallow_cnn": 82.09999137454562,
+  "attn_cnn": 223.40550470352173,
+  "xgb": 52.95930038558112
+ },
+ "torch": "2.11.0+cu130",
+ "xgboost": "3.4.1",
+ "runtime_s": 2059
+}

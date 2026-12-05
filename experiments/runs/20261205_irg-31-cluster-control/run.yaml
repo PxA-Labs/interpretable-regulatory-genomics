@@ -1,0 +1,19 @@
+run_id: 20261205_irg-31-cluster-control
+kernel: purvanshj009/irg-31-cluster-control
+kernel_version: 2
+notebook: kaggle/kernels/31-cluster-control/31_cluster_control.ipynb
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset, kernel_output:purvanshj009/irg-11-xgb-wide, kernel_output:purvanshj009/irg-26a-cluster-validate (cluster_tau0.2 assignments), kernel_output:purvanshj009/irg-26-clustered-resplit (per-window chromosome and unstratified-cluster predictions), dataset:purvanshj009/irg-repeat-coverage]
+split_schemes: [chromosome (read from kernel 26 predictions, not retrained), cluster_unstratified (read from kernel 26 predictions, not retrained), cluster_stratified (new: tau 0.2 components, deterministic greedy + 200,000-proposal local search, seed 0, targets = chromosome-split size and positive count per split)]
+seeds: {xgb_k6: [0, 1, 2], shallow_cnn: [0, 1, 2], attn_cnn: [0]}
+xgboost: notebook-11 selected configuration per biosample with learning_rate 0.1; cap 1000 trees, patience 50 (same as notebook 26)
+cnn: lr 1e-3, AdamW, batch 256, at most 20 epochs, patience 5, reverse-complement augmentation and strand-averaged prediction (same as notebook 26)
+bootstrap: 500 cluster-bootstrap replicates (tau 0.2 components), the three test sets resampled independently (declared deviation from "paired" in the notebook header: the test sets contain different windows)
+accelerator: GPU (Kaggle NvidiaTeslaT4 per kernel-metadata.json; log reports device cuda, xgboost 3.4.1, torch 2.11.0+cu130)
+full_run: true (log prints "device cuda smoke False"; protocol.json smoke=false, seeds [0,1,2], bootstrap 500, ls_iters 200000)
+runtime_s: 2059 (the kernel's own timer, 'done 2059 s' in the log and runtime_s in protocol.json; starts after imports; the full kernel including nbconvert finished about 2,089 s after the first log timestamp; Kaggle queue and container start-up time are not measured)
+gpu_hours_this_track: 0.57 (2,059 s / 3,600, full run only); any earlier smoke run (kernel version 1, not inspected here) is not included and its duration is unmeasured here
+verdict: H0 (precommitted rule applied literally; XGBoost satisfies it in 2 of 3 biosamples, ShallowCNN in 1 of 3)
+results: docs/results/cluster_control_w33.md
+deviations: none from the committed notebook header. The bootstrap deviation from "paired" is declared in the header itself. No amendment was needed. Header budget expectation (about 0.6 GPU-hours) held (0.57).
+models: weights and per-window predictions/assignments are in the Kaggle kernel output (/kaggle/working/models, /kaggle/working/results) only; not downloaded locally. HF push kernel irg-31b-push-cluster-control-to-hf (kaggle/kernels/31b-push-cluster-control-to-hf) has been pushed to Kaggle but NOT run: it needs the HF_TOKEN secret ticked on that kernel and a manual run by the user; target PxALabs/irg-clustered-resplit-models (private, existing; files prefixed control_).
+local_files: results/auroc.csv, gaps.csv, protocol.json, raw_models.csv, stratified_split_sizes.csv, test_composition.csv, irg-31-cluster-control.log (the log is the Kaggle JSON stream, unedited)

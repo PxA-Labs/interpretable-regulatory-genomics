@@ -19,5 +19,5 @@ kaggle_gpu_runs:
 gpu_hours_used: 2.53 (8,633 s full + 459 s smoke script wall-clock = 9,092 s; Kaggle start-up and conversion add a few minutes; quota page not read)
 precommit_outcome: H0 (rule on GC+CpG-matched test AUROC, cnn_conv only)
 results: docs/results/tuning_budget_replication.md
-models: models/k562_{xgb_best.ubj, cnn_conv_best.pt, *_best.json} in the Kaggle kernel output only (not downloaded); to be pushed to PxALabs/irg-tuning-budget by kernel irg-33b-push-tuning-budget-replication-to-hf (pushed to Kaggle, not run by the builder; needs the user's HF_TOKEN secret)
+models: models/k562_{xgb_best.ubj, cnn_conv_best.pt, *_best.json} in the Kaggle kernel output only (not downloaded); pushed to public HF repo PxALabs/irg-tuning-budget on 2026-12-05 by kernel irg-33b-push-tuning-budget-replication-to-hf (file list read back, hashes not compared)
 note: version 1 is a timing smoke and is not a result. Hypotheses, rule, design choices D1-D4 and the guard value were committed before this run. Only small CSV/JSON/log files were downloaded from the kernel output.

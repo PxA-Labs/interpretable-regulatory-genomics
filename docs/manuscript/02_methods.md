@@ -32,7 +32,7 @@ flagged (about 0.4-2.3% of evaluation rows); results are reported with and witho
 Besides the full test set, models are evaluated on (a) the test set without homology-flagged rows; (b) a **GC+CpG-matched** subset: positives and
 negatives are binned by GC content and CpG observed/expected ratio (8 x 8 quantile bins) and an equal number of each is kept per bin;
 (c) a **GC+CpG+repeat-matched** subset adding the fraction of the window covered by repeats (6 x 6 x 6 bins), where repeat coverage is computed from
-the UCSC RepeatMasker track for hg38 [Nassar2023; CITE still open for RepeatMasker itself, see `references.md`]. Composition-only reference models (logistic regression on GC and CpG
+the UCSC RepeatMasker track for hg38 [Nassar2023; Smit2013]. Composition-only reference models (logistic regression on GC and CpG
 o/e, with and without repeat fractions) quantify how much a model could achieve from these features alone. Matched subsets are sub-populations and
 their AUROCs are not comparable with full-task AUROCs. For the four-class analysis each element class is compared with background on its own matched
 subset.

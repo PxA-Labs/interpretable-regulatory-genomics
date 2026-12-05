@@ -58,7 +58,24 @@ Research questions (each is answered by a results document):
 - **RQ9.** Does training-time debiasing against composition help, and do the scores relate to function, conservation and methylation? (`debiasing.md`,
   `k562_functional.md`, `conservation.md`, `cpg_bio_followup.md`)
 
-[TODO for authors: a related-work paragraph with verified references; a statement of what is and is not novel relative to that literature
-(the individual components are standard; the combination of confound controls, baseline parity, FDR-controlled filter matching and full
-run-level reproducibility is the claimed contribution); and a final decision on whether pretrained language models are in scope. They are held back in
-the current work.]
+## 1.1 Related work
+
+**Sequence models of regulatory elements.** Gapped k-mer features and SVMs were introduced because ordinary long k-mers become sparse as k grows [Ghandi2014], and CNNs and
+attention models later became the common choice [Alipanahi2015; Zhou2015; Kelley2016]. Pretrained genomic language models are a further step [Ji2021; Zhou2023; DallaTorre2025;
+Nguyen2023]. A recent evaluation across six regulatory genomics tasks reports that probing current genomic language-model representations gives no substantial advantage over
+conventional methods on one-hot sequence, and that highly tuned supervised models trained from scratch can match or beat them [Tang2025]. That finding concerns language models, a
+different comparison from ours, but it points the same way as ours on tuning: conclusions about model families depend on the strength of the baselines. Large expression-prediction
+models have been reported to capture promoter determinants but to largely miss distal enhancer effects [Karollus2023]; our classification setting differs, and we draw no mechanistic
+conclusion from the similar ordering of promoter-like and distal enhancer-like classes.
+
+**Evaluation pitfalls.** The structure of genomics data can bias performance evaluations, and supervised machine learning in genomics has several common pitfalls [Whalen2022]. More
+generally, many failures of deep learning have been described as symptoms of shortcut learning [Geirhos2020]. Curated benchmark collections for regulatory-element classification
+exist [Gresova2023]. Our contribution is not a new benchmark or model; it is a set of controls (composition matching, matched tuning budgets, interpretation nulls, homology-aware and
+population-matched splits) applied together to one ENCODE-derived task, with every decision rule fixed beforehand.
+
+**Interpretation.** First-layer filters are commonly compared with motif databases using a similarity score such as Tomtom [Gupta2007; Rauluseviciute2024]. Synthetic-sequence experiments
+show that whether first-layer filters represent whole motifs or partial motifs depends on architecture, in particular filter size and max-pooling [Koo2019]. This is a possible reason for
+the low motif-match yield we observe, which we did not test.
+
+**Scope.** Pretrained language models are not evaluated in this work. [TODO for authors: confirm that this related-work section is complete for the venue; other relevant literature
+(for example on GC bias in regulatory-sequence benchmarks and on homology-aware splitting) was not located and verified, and is therefore not cited.]

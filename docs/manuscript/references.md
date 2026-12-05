@@ -28,6 +28,14 @@ finding was checked. Authors should still read each paper before submission.
 | Chen2016 | Chen T, Guestrin C. XGBoost: A Scalable Tree Boosting System. Proc 22nd ACM SIGKDD, pp 785-794 (2016). | doi:10.1145/2939672.2939785 |
 | Benjamini1995 | Benjamini Y, Hochberg Y. Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. J R Stat Soc B 57:289-300 (1995). | doi:10.1111/j.2517-6161.1995.tb02031.x |
 | Nassar2023 | Nassar LR, Barber GP, Benet-Pages A, et al. The UCSC Genome Browser database: 2023 update. Nucleic Acids Res 51(D1):D1188-D1195 (2023). | doi:10.1093/nar/gkac1072 |
+| Smit2013 | Smit AFA, Hubley R, Green P. RepeatMasker Open-4.0. 2013-2015. http://www.repeatmasker.org | Citation text read on 2026-12-06 from https://www.repeatmasker.org/faq.html ("Please use the following for both the website and the RepeatMasker software package") |
+| Whalen2022 | Whalen S, Schreiber J, Noble WS, Pollard KS. Navigating the pitfalls of applying machine learning in genomics. Nat Rev Genet 23:169-181 (2022; Crossref issued year 2021, online first). | doi:10.1038/s41576-021-00434-9 |
+| Geirhos2020 | Geirhos R, Jacobsen J-H, Michaelis C, et al. Shortcut learning in deep neural networks. Nat Mach Intell 2:665-673 (2020). | doi:10.1038/s42256-020-00257-z; arXiv:2004.07780 |
+| Koo2019 | Koo PK, Eddy SR. Representation learning of genomic sequence motifs with convolutional neural networks. PLOS Comput Biol 15:e1007560 (2019). | doi:10.1371/journal.pcbi.1007560 |
+| Ghandi2014 | Ghandi M, Lee D, Mohammad-Noori M, Beer MA. Enhanced regulatory sequence prediction using gapped k-mer features. PLoS Comput Biol 10:e1003711 (2014). | doi:10.1371/journal.pcbi.1003711 |
+| Tang2025 | Tang Z, Somia N, Yu Y, Koo PK. Evaluating the representational power of pre-trained DNA language models for regulatory genomics. Genome Biol 26:203 (2025). | doi:10.1186/s13059-025-03674-8 |
+| Karollus2023 | Karollus A, Mauermeier T, Gagneur J. Current sequence-based models capture gene expression determinants in promoters but mostly ignore distal enhancers. Genome Biol 24:56 (2023). | doi:10.1186/s13059-023-02899-9 |
+| Gresova2023 | Grešová K, Martinek V, Čechák D, Šimeček P, Alexiou P. Genomic benchmarks: a collection of datasets for genomic sequence classification. BMC Genomic Data 24:25 (2023). | doi:10.1186/s12863-023-01123-8 |
 
 Author lists above are truncated with "et al." where the record is long; the Moore2020 and ENCODE2012 records list a consortium author in Crossref/PubMed.
 
@@ -81,6 +89,22 @@ datasets (listed per experiment accession above). Data were obtained from the EN
 "Citing ENCODE" page could not be read (O1), so the authors should replace this with the page's text. The submitting lab named above is read
 from file metadata; the production laboratories of each signal experiment were not looked up (O2).
 
+### Added 2026-12-06 (related work, RepeatMasker)
+
+Records (authors, year, title, venue, volume/pages) were read from Crossref; abstracts from Europe PMC (Whalen2022, Koo2019, Ghandi2014, Tang2025), Crossref (Karollus2023,
+Gresova2023) and the arXiv summary (Geirhos2020, only its first sentences were read). Statements in the Introduction (1.1) are limited to what those abstracts say; full texts were not read.
+
+| Claim in 1.1 | Source read | Result |
+|---|---|---|
+| Gapped k-mers were introduced because long k-mers are sparse | Ghandi2014 abstract | matches |
+| gLM probing gives no substantial advantage over one-hot baselines; tuned from-scratch models can match or beat gLMs | Tang2025 abstract | matches |
+| Expression models capture promoter determinants but largely miss distal enhancer effects | Karollus2023 abstract | matches |
+| Genomics data structure can bias performance evaluations; common pitfalls | Whalen2022 abstract | matches |
+| Many deep-learning failures described as symptoms of shortcut learning | Geirhos2020 arXiv summary (first sentences) | matches the part read |
+| Benchmark collections for regulatory-element classification exist | Gresova2023 abstract | matches |
+| First-layer filters represent whole vs partial motifs depending on filter size and max-pooling | Koo2019 abstract | matches |
+| RepeatMasker citation form | https://www.repeatmasker.org/faq.html | text copied |
+
 ## Counts
 
 - `[CITE: ...]` placeholders in the manuscript text at start: 13 (introduction 6, methods 7; the README and the intro header line only describe the convention). Filled: 11 (introduction 5, methods 6). Partly filled and still open: 1 (RepeatMasker: UCSC paper added, RepeatMasker itself open, O3). Open: 1 (GC-confound literature, O4). The 11 filled placeholders cite 19 distinct references (including the ENCODE ones, which are added to the Data paragraph). Flagged: F1, F2, F3.
@@ -93,7 +117,7 @@ from file metadata; the production laboratories of each signal experiment were n
 - F3. JASPAR release: `docs/data/DATA_CARD.md` line 11 and `kaggle/datasets/encode-regulatory-switches-data/README.md` line 9 say "JASPAR 2026", whereas the code, run record and HF copy use JASPAR 2024 (879 motifs). The manuscript says 2024. The two documents probably contain a typo; not edited here.
 - O1 (partly resolved 2026-12-05: preprint identified as Hitz2023, no journal version found; the link was reported checked by the user; the official acknowledgement text was not re-read). The ENCODE "Citing ENCODE" page is behind a CAPTCHA for automated fetching: https://www.encodeproject.org/help/citing-encode/
 - O2. Production laboratories for each signal experiment (for the acknowledgement) were not looked up.
-- O3. `[CITE: RepeatMasker]` stays open: the RepeatMasker software citation (Smit, Hubley, Green) was not verified from a primary source. Nassar2023 was added for the UCSC browser only.
+- O3. Resolved 2026-12-06: the RepeatMasker citation text (Smit, Hubley and Green, RepeatMasker Open-4.0, 2013-2015) was read on the RepeatMasker FAQ page and is cited as Smit2013 in the Methods. The UCSC `rmsk` track's own RepeatMasker version and library were not looked up.
 - O4. Resolved 2026-12-05 by the authors' delegation: the `[CITE: GC / composition confounds]` placeholder was removed and the point is stated as the project's own observation, supported by `docs/results/phase1_unified_baselines.md` and `docs/results/multiclass_shap.md`. The candidate papers (PMC9040020, PMC7980595, PMC7707526, arXiv 1309.7382) were not opened and are not cited; if one is read and found to support the claim, it can be added.
 - O5. SCREEN registry version 4 has no verified primary citation. Moore2020 describes the earlier registry; the "version 4" wording was dropped from the text (F1).
 - O6. Integrated gradients: not used anywhere in the repo, so that clause was removed with the placeholder.

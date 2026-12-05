@@ -11,7 +11,7 @@ Run `20261119_irg-05-cpg-ablation` (Kaggle v1, XGBoost on GPU, 705 s). GC-matche
 | k562        |    0.85  |     0.841 |    0.863 |     0.842 |
 | tcell       |    0.87  |     0.862 |    0.881 |     0.862 |
 
-Dropping explicit CG k-mers costs only 0.007-0.008 AUROC at k=4 and 0.015-0.021 at k=6. Most of the signal is **not** carried by CG-containing k-mers.
+Dropping explicit CG k-mers costs only 0.007-0.009 AUROC at k=4 (K562 0.850 to 0.841 is 0.009) and 0.015-0.021 at k=6. Most of the signal is **not** carried by CG-containing k-mers.
 
 ## 2. Test subset matched on GC and CpG observed/expected (8 x 8 quantile bins, equal positives and negatives per bin)
 | biosample   |   k4_all |   k4_noCG |   k6_all |   k6_noCG |

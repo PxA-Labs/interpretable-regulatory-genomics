@@ -8,8 +8,9 @@
 **Elements.** Candidate cis-regulatory elements from the ENCODE SCREEN registry [Moore2020], GRCh38, obtained from the ENCODE portal [ENCODE2012; Luo2020; Kagda2025; Hitz2023], in the
 classes promoter-like (PLS), proximal enhancer-like (pELS) and distal enhancer-like (dELS) (class definitions in [Moore2020]). The ENCODE portal
 metadata (checked 2026-12-03) labels the T-cell annotation (ENCSR787LLJ) "ENCODE v4" but the K562 (ENCSR301FDP) and GM12878 (ENCSR820WFY)
-annotations "ENCODE v2"; an earlier draft said "version 4" for all three, which the portal metadata does not support (`references.md`, flag F1).
-[TODO for authors: decide whether to describe the mixed registry versions as a limitation or re-derive K562 and GM12878 from a v4 annotation.]
+annotations "ENCODE v2". The registry versions are therefore mixed across biosamples, and all three biosamples are analysed with the same protocol.
+Because the v2 and v4 annotations may differ in the elements they contain, we do not compare absolute performance across biosamples as if the
+element sets were equivalent; we compare model families within each biosample. Re-deriving K562 and GM12878 from a v4 annotation was not done.
 CTCF-only and CTCF-bound classes are not included.
 Three biosamples were used, identified from ENCODE file metadata: naive CD8+ alpha-beta T cell (file ENCFF726XBE), K562 (ENCFF464BRU) and
 GM12878 (ENCFF590IMH). Each element is represented by the 1,000 bp window centred on it (`docs/data/DATA_CARD.md`).

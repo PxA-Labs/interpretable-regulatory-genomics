@@ -88,12 +88,12 @@ from file metadata; the production laboratories of each signal experiment were n
 
 ## Flags and open items
 
-- F1. Registry version: manuscript said "version 4"; portal metadata gives v4 only for the T-cell file, v2 for K562 and GM12878. Text corrected and a TODO added for the authors. Not a citation matter, but a claim in the draft was unsupported.
+- F1. Registry version: manuscript said "version 4"; portal metadata gives v4 only for the T-cell file, v2 for K562 and GM12878. Text corrected and a TODO added for the authors. Not a citation matter, but a claim in the draft was unsupported. Resolved 2026-12-05: stated in the Methods as mixed versions with within-biosample comparisons; no re-derivation.
 - F2. `docs/05-dataset-strategy.md` accession/biosample mapping looks inconsistent with the portal (see above). Not edited.
 - F3. JASPAR release: `docs/data/DATA_CARD.md` line 11 and `kaggle/datasets/encode-regulatory-switches-data/README.md` line 9 say "JASPAR 2026", whereas the code, run record and HF copy use JASPAR 2024 (879 motifs). The manuscript says 2024. The two documents probably contain a typo; not edited here.
 - O1 (partly resolved 2026-12-05: preprint identified as Hitz2023, no journal version found; the link was reported checked by the user; the official acknowledgement text was not re-read). The ENCODE "Citing ENCODE" page is behind a CAPTCHA for automated fetching: https://www.encodeproject.org/help/citing-encode/
 - O2. Production laboratories for each signal experiment (for the acknowledgement) were not looked up.
 - O3. `[CITE: RepeatMasker]` stays open: the RepeatMasker software citation (Smit, Hubley, Green) was not verified from a primary source. Nassar2023 was added for the UCSC browser only.
-- O4. `[CITE: work documenting GC / composition confounds ...]` in the introduction stays open. A web search returned candidate papers (e.g. PMC9040020 DeepCAPE; PMC7980595 SeqEnhDL; PMC7707526 PLoS One negative-set study; arXiv 1309.7382), but only from snippets; none was opened and checked. The authors should read them, or state the point as the project's own observation.
+- O4. Resolved 2026-12-05 by the authors' delegation: the `[CITE: GC / composition confounds]` placeholder was removed and the point is stated as the project's own observation, supported by `docs/results/phase1_unified_baselines.md` and `docs/results/multiclass_shap.md`. The candidate papers (PMC9040020, PMC7980595, PMC7707526, arXiv 1309.7382) were not opened and are not cited; if one is read and found to support the claim, it can be added.
 - O5. SCREEN registry version 4 has no verified primary citation. Moore2020 describes the earlier registry; the "version 4" wording was dropped from the text (F1).
 - O6. Integrated gradients: not used anywhere in the repo, so that clause was removed with the placeholder.

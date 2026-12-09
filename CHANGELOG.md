@@ -72,6 +72,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 - docs: align pull request template with repo checks and conventions (.github/pull_request_template.md) ([#159](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/159)) by @purvanshjoshi on 2026-12-09
+- docs: rewrite contributing guide to match repo workflow (CONTRIBUTING.md) ([#156](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/156)) by @purvanshjoshi on 2026-12-09
 
 - docs(manuscript): first draft of the results section ([#142](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/142)) by @purvanshjoshi on 2026-12-05
 - docs: record ENCODE uniform pipelines preprint citation ([#139](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/139)) by @purvanshjoshi on 2026-12-05
@@ -83,3 +84,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: registry rows 31-33 record the HF run-record upload ([#147](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/147)) by @purvanshjoshi on 2026-12-05
 - feat: publish run records of notebooks 31-33 to Hugging Face (kernel 34) ([#145](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/145)) by @purvanshjoshi on 2026-12-05
+
+
+### Security
+
+- docs: tidy security policy and note credential handling (SECURITY.md) ([#158](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/158)) by @purvanshjoshi on 2026-12-09
+### Documentation
+
+- docs: add purpose line, attribution and consistent lists (CODE_OF_CONDUCT.md) ([#157](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/157)) by @purvanshjoshi on 2026-12-09

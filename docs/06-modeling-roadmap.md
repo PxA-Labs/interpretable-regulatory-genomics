@@ -1,14 +1,35 @@
-# 06 — Modeling Roadmap
+# 06 - Modeling Roadmap
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Purpose: define the phased modelling plan, the models and experiments in each phase, and the decision gates between phases.
 
 | Field | Value |
 |-------|-------|
-| Document ID | MR-001 |
+| Status | Living document (planned content kept as written; implementation status added per phase from the registry) |
 | Version | 1.0 |
-| Status | Active |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Phases 0-4 of the modelling plan: objectives, models, experiments, deliverables and decision gates |
+| Document ID | MR-001 |
 | Created | 2026-06-07 |
 | Related docs | [Research Design](./04-research-design-document.md), [Compute Memo](./07-compute-feasibility-memo.md), [Roadmap](./10-roadmap-milestones.md) |
+
+> **Notice: implementation status.** This plan was written on 2026-06-07. Executed runs 01-33 are indexed in
+> [`../experiments/REGISTRY.md`](../experiments/REGISTRY.md) (section 1 is the authoritative record) with write-ups in
+> [`results/`](./results/). Experiment IDs in this plan (E1, E2, ...) are planning labels and do not match registry run numbers. The
+> checklists below are the original plan and were not re-ticked; use the status notes and the registry. The registry also records that
+> early claims were corrected later (the original "K562" tables were T-cell elements; see [`data/DATA_CARD.md`](./data/DATA_CARD.md)), so
+> gate thresholds below were not re-evaluated here.
+
+## Contents
+
+1. [Overview](#overview)
+2. [Phase 0: Literature and Data Curation](#phase-0-literature-and-data-curation)
+3. [Phase 1: Classical Interpretable Baseline](#phase-1-classical-interpretable-baseline)
+4. [Phase 2: Lightweight Deep Learning Baseline](#phase-2-lightweight-deep-learning-baseline)
+5. [Phase 3: Pretrained Genomic Embedding Experiments](#phase-3-pretrained-genomic-embedding-experiments)
+6. [Phase 4: Extensibility into Multi-Omics or Cell-Type-Specific Prediction](#phase-4-extensibility-into-multi-omics-or-cell-type-specific-prediction)
+7. [Decision Gate Summary Table](#decision-gate-summary-table)
+8. [Model Selection Decision Tree](#model-selection-decision-tree)
 
 ---
 
@@ -22,7 +43,10 @@ This roadmap defines a four-phase progression from literature review through pre
 
 ## Phase 0: Literature and Data Curation
 
+> **Status (from registry): done.** Data curation and packaging are runs 01 and 02 (`docs/data/DATA_CARD.md`); the annotated bibliography is `docs/annotated_bibliography.md`.
+
 ### Objective
+
 Build the foundational knowledge and data infrastructure required for all subsequent modeling work.
 
 ### Activities
@@ -39,6 +63,7 @@ Build the foundational knowledge and data infrastructure required for all subseq
 | Exploratory data analysis | Notebook with sequence length distributions, GC content, element-type breakdown, chromosomal distribution | 3 days |
 
 ### Deliverables
+
 - [ ] Annotated bibliography
 - [ ] Curated dataset uploaded to Kaggle (private dataset)
 - [ ] Functional data pipeline (sequence extraction, negative sampling, chromosome-holdout split)
@@ -59,16 +84,19 @@ Build the foundational knowledge and data infrastructure required for all subseq
 
 ## Phase 1: Classical Interpretable Baseline
 
+> **Status (from registry): executed** as runs 03 (LR / RF / XGBoost, k-mer sweep, cross-negative and cross-cell-type), 05 (CpG ablation), 08 (repeat control), 09 and 11 (tuned XGBoost) and 12 (multiclass SHAP); write-ups in `docs/results/`. Registry headline: random negatives inflate AUROC (0.93-0.96 versus 0.82-0.87 GC-matched). Read the write-ups for caveats.
+
 ### Objective
+
 Train and evaluate interpretable classical ML models that serve as the project's primary baseline and first research contribution.
 
 ### Models
 
 | Model | Features | Interpretability mechanism | Kaggle feasible? |
 |-------|----------|---------------------------|------------------|
-| **Logistic Regression** (L1/L2) | k-mer frequencies (k=4,5,6) | Coefficient magnitudes; per-feature weights | ✓ (CPU, minutes) |
-| **Random Forest** (500–1000 trees) | k-mer + GC + dinucleotide | Gini importance; permutation importance | ✓ (CPU, 5–20 min) |
-| **XGBoost / LightGBM** | k-mer + GC + dinucleotide + motif scores | SHAP values; feature importance | ✓ (CPU, 5–20 min) |
+| **Logistic Regression** (L1/L2) | k-mer frequencies (k=4,5,6) | Coefficient magnitudes; per-feature weights | Yes (CPU, minutes) |
+| **Random Forest** (500–1000 trees) | k-mer + GC + dinucleotide | Gini importance; permutation importance | Yes (CPU, 5–20 min) |
+| **XGBoost / LightGBM** | k-mer + GC + dinucleotide + motif scores | SHAP values; feature importance | Yes (CPU, 5–20 min) |
 
 ### Experiment Plan
 
@@ -90,6 +118,7 @@ Train and evaluate interpretable classical ML models that serve as the project's
 | Compute per-feature permutation importance | Importance ranking with confidence intervals |
 
 ### Deliverables
+
 - [ ] Trained LogReg, RF, XGBoost models with logged metrics
 - [ ] Model comparison table
 - [ ] Feature importance analysis per model
@@ -113,16 +142,19 @@ Train and evaluate interpretable classical ML models that serve as the project's
 
 ## Phase 2: Lightweight Deep Learning Baseline
 
+> **Status (from registry): executed** as runs 06 (superseded), 07 (tuned CNNs), 10 (filter-to-JASPAR matching under FDR control), 14 (shuffle ladder), 22-23 and 33 (planted-grammar benchmark and tuning-budget comparisons), 27 (debiasing) and 29 and 32 (learning curves). The registry records that the CNN advantage over tuned XGBoost is mostly gone except in GM12878. Integrated Gradients and attention-weight analyses listed below: not verified as run <!-- TODO(verify): confirm whether Integrated Gradients and attention-weight visualisation were executed -->.
+
 ### Objective
+
 Train shallow CNNs on one-hot encoded sequences to learn sequence features automatically, and compare their predictions and interpretability to classical baselines.
 
 ### Models
 
 | Model | Architecture | Parameters | Input | Kaggle feasible? |
 |-------|-------------|------------|-------|------------------|
-| **Shallow CNN** | 2 conv layers (64, 128 filters), global max pool, 2 FC layers | ~200K–500K | One-hot (1000 × 4) | ✓ (GPU, 30–90 min) |
-| **Deeper CNN** | 3–4 conv layers with batch norm | ~500K–2M | One-hot (1000 × 4) | ✓ (GPU, 1–3 hr) |
-| **CNN + Attention** | CNN encoder + single attention layer | ~500K–2M | One-hot (1000 × 4) | ✓ (GPU, 1–3 hr) |
+| **Shallow CNN** | 2 conv layers (64, 128 filters), global max pool, 2 FC layers | ~200K–500K | One-hot (1000 × 4) | Yes (GPU, 30–90 min) |
+| **Deeper CNN** | 3–4 conv layers with batch norm | ~500K–2M | One-hot (1000 × 4) | Yes (GPU, 1–3 hr) |
+| **CNN + Attention** | CNN encoder + single attention layer | ~500K–2M | One-hot (1000 × 4) | Yes (GPU, 1–3 hr) |
 
 ### Architecture: Shallow CNN (Reference Design)
 
@@ -148,6 +180,7 @@ Train shallow CNNs on one-hot encoded sequences to learn sequence features autom
 | E6d: CNN vs. classical | Side-by-side: accuracy, interpretability, compute cost | Comparison matrix |
 
 ### Deliverables
+
 - [ ] Trained CNN model with logged metrics
 - [ ] CNN filter visualization and motif comparison
 - [ ] Saliency maps / integrated gradients for selected test regions
@@ -170,7 +203,10 @@ Train shallow CNNs on one-hot encoded sequences to learn sequence features autom
 
 ## Phase 3: Pretrained Genomic Embedding Experiments
 
+> **Status (from registry): not started.** Language-model embeddings and fine-tuning are held back by decision (registry, "Still not done"). The legacy embedding experiments `exp_008` and `exp_009` are not reproducible from the repository and must not be cited.
+
 ### Objective
+
 Explore whether pretrained genomic model embeddings improve regulatory classification, and compare interpretability between pretrained-embedding pipelines and the project's interpretable baselines.
 
 > **Critical note**: This phase involves using pretrained models for inference/embedding extraction only. Training a genomic foundation model from scratch is out of scope. This is a later-stage exploration, not a day-one requirement.
@@ -199,6 +235,7 @@ Explore whether pretrained genomic model embeddings improve regulatory classific
 | E8e: Limited fine-tuning | Fine-tune last 2 layers + classifier (if memory allows) | AUROC; training time |
 
 ### Deliverables
+
 - [ ] Embeddings extracted and cached
 - [ ] Embedding-based classifier trained and evaluated
 - [ ] Comparison: pretrained vs. classical vs. CNN
@@ -218,7 +255,10 @@ Explore whether pretrained genomic model embeddings improve regulatory classific
 
 ## Phase 4: Extensibility into Multi-Omics or Cell-Type-Specific Prediction
 
+> **Status (from registry): partly explored, not a commitment.** Three biosamples (T cell, K562, GM12878) are in use. Related runs: 24 (K562 functional readouts), 25 (conservation) and 28 (CpG gradient against methylation and TF occupancy). Expression-linked scoring, cross-species and variant-effect extensions are not in the registry.
+
 ### Objective
+
 Extend the system beyond sequence-only, single-cell-type prediction to incorporate additional data modalities and broader biological questions.
 
 > **Note**: This phase is aspirational. It requires a stable baseline from Phases 1–3 and potentially additional data access (e.g., GTEx). It is documented for continuity, not as a commitment.
@@ -233,7 +273,8 @@ Extend the system beyond sequence-only, single-cell-type prediction to incorpora
 | **Variant effect prediction** | Predict how SNPs in non-coding regions alter regulatory predictions | dbSNP / ClinVar | High |
 | **Single-cell accessibility** | Cell-type-specific accessibility at single-cell resolution | Published scATAC-seq datasets | High |
 
-### Phase 4 is NOT a Commitment
+### Phase 4 is not a commitment
+
 This phase exists to document where the project could go. It does not imply that the team will reach this phase. The project is successful if it completes Phases 1–2 with strong results.
 
 ---
@@ -255,5 +296,4 @@ This phase exists to document where the project could go. It does not imply that
 
 ---
 
-*End of Document 06 — Modeling Roadmap*  
-*Next: [07 — Compute & Feasibility Memo](./07-compute-feasibility-memo.md)*
+End of Document 06. Next: [07 - Compute and Feasibility Memo](./07-compute-feasibility-memo.md)

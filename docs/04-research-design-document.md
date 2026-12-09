@@ -1,14 +1,33 @@
-# 04 — Research Design Document
+# Research Design Document
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Define the scientific background, hypotheses, research questions, experimental design, baselines and evaluation rules planned for the Interpretable Regulatory Genomics project (ENCODE cCRE classification).
 
 | Field | Value |
 |-------|-------|
 | Document ID | RDD-001 |
+| Status | Living document (original plan retained; later outcomes are cross-referenced in "Status" notes) |
 | Version | 1.0 |
-| Status | Active |
 | Created | 2026-06-07 |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Background, hypotheses H1-H6, research questions RQ1-RQ6, experiments E1-E8, baselines, metrics, validity threats, limitations |
 | Related docs | [Charter](./01-project-charter.md), [Dataset Strategy](./05-dataset-strategy.md), [Modeling Roadmap](./06-modeling-roadmap.md) |
+
+> **Status as of 2026-12-09.** The hypotheses, experiments and evaluation rules below are the original plan and are kept unchanged. Runs 01-33 are complete and published. The executed work later narrowed and tightened the plan (composition-matched test sets, tuning-parity checks, precommitted per-run hypotheses written in each notebook header), and several early claims were corrected. The authoritative record is [experiments/REGISTRY.md](../experiments/REGISTRY.md), with write-ups in [docs/results/](./results/) and the manuscript draft in [docs/manuscript/](./manuscript/). Where this document and those sources disagree, they win. Language-model and foundation-model work (H6, E8) is deliberately held back and has not started. Planned cell types differ from those used: the runs use naive CD8+ T cell, K562 and GM12878 (not HepG2); see [data/DATA_CARD.md](./data/DATA_CARD.md).
+
+## Table of contents
+
+1. [Scientific Background](#1-scientific-background)
+2. [Hypothesis Framing](#2-hypothesis-framing)
+3. [Research Questions](#3-research-questions)
+4. [Experimental Design](#4-experimental-design)
+5. [Dataset Strategy](#5-dataset-strategy)
+6. [Baselines](#6-baselines)
+7. [Model Comparison Plan](#7-model-comparison-plan)
+8. [Evaluation Metrics](#8-evaluation-metrics)
+9. [Validity Threats](#9-validity-threats)
+10. [Limitations](#10-limitations)
+11. [Future Publication Potential](#11-future-publication-potential)
 
 ---
 
@@ -88,6 +107,19 @@ ENCODE's candidate cis-regulatory elements (cCREs) are specifically designed to 
 | H5 | Shallow CNN filters learn motif-like patterns that overlap with known TF motifs. | Visualize CNN filters; compare to JASPAR PWMs |
 | H6 | Combining interpretable features with pretrained embeddings improves prediction without destroying interpretability. | Stage 3 experiment |
 
+### 2.3 Status of the Operational Hypotheses
+
+Pointers only. The hypotheses above were not tested under these exact wordings; each pointer names the run write-up that addresses the same question and states what that write-up reports. Read the write-up for caveats.
+
+| ID | Where addressed | What the write-up reports |
+|----|-----------------|---------------------------|
+| H1 | [results/phase1_unified_baselines.md](./results/phase1_unified_baselines.md) (run 03) | Test AUROC with k=4 features on GC-matched negatives is 0.79-0.87 across LR, RF and XGBoost and three biosamples; random negatives give higher values and a GC-only model scores about 0.51 on GC-matched sets. Later runs show composition accounts for a large share ([results/cpg_ablation.md](./results/cpg_ablation.md), [results/repeat_control.md](./results/repeat_control.md)). |
+| H2 | [results/motif_fdr.md](./results/motif_fdr.md) (run 10), [results/planted_motif_w13.md](./results/planted_motif_w13.md) (run 20) | For CNN filters: 16 of 3,699 (0.4%) match a JASPAR motif at q < 0.05 with the project's own matcher (not Tomtom); the calibration run shows this rules out strong, frequent motifs but not weak or rare ones. Top-k-mer overlap with motif cores is not tested as worded. |
+| H3 | [results/phase1_unified_baselines.md](./results/phase1_unified_baselines.md), [results/transfer_by_class.md](./results/transfer_by_class.md), [results/wave1_uncertainty.md](./results/wave1_uncertainty.md) | Biosample AUROCs differ (for example XGBoost k=4, GC-matched: GM12878 0.823, K562 0.849, T cell 0.870); the GM12878 CNN-over-XGBoost edge on matched sets is reported as real beyond test-sampling noise in run 13. HepG2 was not used. |
+| H4 | [results/multiclass_shap.md](./results/multiclass_shap.md) (run 12) | Four-class (background, PLS, pELS, dELS) analysis; composition explains most of the promoter advantage, and SHAP drivers form a CpG gradient. Label definition is partly circular with CpG ([results/cpg_bio_followup.md](./results/cpg_bio_followup.md)). |
+| H5 | [results/motif_fdr.md](./results/motif_fdr.md) (run 10) | See H2: 0.4% of filters match a JASPAR motif under FDR control; the earlier claim that filters definitively match real TF sites is reported as not supported. |
+| H6 | None | Not started; held back by decision. |
+
 ---
 
 ## 3. Research Questions
@@ -124,6 +156,8 @@ ENCODE's candidate cis-regulatory elements (cCREs) are specifically designed to 
 | **E6**: CNN motif discovery | — | Learned filter similarity to JASPAR | Fixed architecture |
 | **E7**: Negative set sensitivity | Negative sampling strategy | AUROC variation | Same model, same positives |
 | **E8**: Pretrained embeddings | Feature source (k-mer vs. pretrained) | AUROC, interpretability | Same classifier head |
+
+> **Status.** Mapping of planned experiments to executed runs (all in [experiments/REGISTRY.md](../experiments/REGISTRY.md)): E1, E3 and E7 are covered by run 03 ([results/phase1_unified_baselines.md](./results/phase1_unified_baselines.md)); E2 by runs 03 and 05 ([results/cpg_ablation.md](./results/cpg_ablation.md)); E4 by runs 03, 04 and 13; E5 by run 12 ([results/multiclass_shap.md](./results/multiclass_shap.md)); E6 by runs 10 and 20 ([results/motif_fdr.md](./results/motif_fdr.md)); E8 not started. The mapping is approximate: runs were redesigned around composition controls rather than executed as written.
 
 ### 4.2 Experiment Execution Order
 
@@ -190,6 +224,8 @@ Detailed in [Document 05 — Dataset Strategy](./05-dataset-strategy.md). Summar
 
 These are reference points only. The project does not aim to beat state-of-the-art large models but to achieve competitive performance with interpretable methods.
 
+> **Status.** The expected AUROC ranges in 6.1-6.3 were planning estimates. Measured values and the finding that composition-only baselines and negative-set choice change them substantially are in [results/phase1_unified_baselines.md](./results/phase1_unified_baselines.md). The literature figures in 6.4 were written from memory at planning time and have not been re-verified against the primary papers. <!-- TODO(verify): check the DeepSEA, Basset and gkmSVM reported AUROC values against the primary publications (see docs/manuscript/references.md). -->
+
 ---
 
 ## 7. Model Comparison Plan
@@ -200,7 +236,7 @@ Every model evaluated using:
 
 1. **Same data**: Identical train/val/test split (chromosome-holdout).
 2. **Same metrics**: AUROC, AUPRC, accuracy, F1, precision, recall.
-3. **Same seed**: Random seed = 42 for all stochastic operations.
+3. **Same seed**: Random seed = 42 for all stochastic operations. *(Original plan. The executed runs use seed-averaged ensembles, for example five seeds for XGBoost and the CNNs, and report the seed standard deviation; see [manuscript/02_methods.md](./manuscript/02_methods.md).)*
 4. **Same reporting**: Standardized metrics table + interpretability report.
 
 ### 7.2 Comparison Dimensions
@@ -316,5 +352,5 @@ Every model evaluated using:
 
 ---
 
-*End of Document 04 — Research Design Document*  
+*End of Document 04 — Research Design Document*
 *Next: [05 — Dataset Strategy](./05-dataset-strategy.md)*

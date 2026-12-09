@@ -6,7 +6,7 @@ Inputs for the interpretable-regulatory-genomics project (github.com/PxA-Labs/in
 - `phase3_processed/` chr19 subset used for the embedding experiments.
 - `chr22_demo/` 200-row chr22 demo subsets (K562, GM12878) used by unit-style scripts.
 - `raw/` ENCODE SCREEN registry V4 (ENCFF726XBE), K562 (ENCFF464BRU), GM12878 (ENCFF590IMH) cCRE beds.
-- `reference/` JASPAR 2026 CORE vertebrates non-redundant PFMs.
+- `reference/` JASPAR 2024 CORE vertebrates non-redundant PFMs (879 motifs).
 
 The GRCh38 genome is NOT included: attach Kaggle dataset aliabedimadiseh/grch38-human-genome-dna.
 Sources: ENCODE (public), JASPAR (CC BY 4.0).

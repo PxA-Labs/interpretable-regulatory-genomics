@@ -70,7 +70,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Dependabot config and semantic-release version ([#26](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/26))
 
 
-### Documentation
+
+- docs: align pull request template with repo checks and conventions (.github/pull_request_template.md) ([#159](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/159)) by @purvanshjoshi on 2026-12-09
+- docs: rewrite contributing guide to match repo workflow (CONTRIBUTING.md) ([#156](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/156)) by @purvanshjoshi on 2026-12-09
 
 - docs(manuscript): first draft of the results section ([#142](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/142)) by @purvanshjoshi on 2026-12-05
 - docs: record ENCODE uniform pipelines preprint citation ([#139](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/139)) by @purvanshjoshi on 2026-12-05
@@ -87,3 +89,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Documentation
 
 - docs: add document control and implementation status to PRD (docs/02-product-requirements-document.md) ([#163](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/163)) by @purvanshjoshi on 2026-12-09
+- docs: add document control and goal status to charter (docs/01-project-charter.md) ([#162](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/162)) by @purvanshjoshi on 2026-12-09
+- docs: refresh beginner guide with current scope and links (docs/00-explain-like-im-new.md) ([#161](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/161)) by @purvanshjoshi on 2026-12-09
+- docs: add document control, current-source pointers and full index (docs/README.md) ([#160](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/160)) by @purvanshjoshi on 2026-12-09
+### Security
+
+- docs: tidy security policy and note credential handling (SECURITY.md) ([#158](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/158)) by @purvanshjoshi on 2026-12-09
+### Documentation
+
+- docs: add purpose line, attribution and consistent lists (CODE_OF_CONDUCT.md) ([#157](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/157)) by @purvanshjoshi on 2026-12-09

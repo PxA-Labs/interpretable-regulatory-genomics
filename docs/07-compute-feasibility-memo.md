@@ -1,14 +1,32 @@
-# 07 — Compute and Feasibility Memo
+# 07 - Compute and Feasibility Memo
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Purpose: show that the project can be completed on free Kaggle compute, define the compute limits, and record the mitigation and prioritization rules used when planning experiments.
 
 | Field | Value |
 |-------|-------|
 | Document ID | CFM-001 |
-| Version | 1.0 |
-| Status | Active |
+| Status | Living document (planning content from 2026-06-07; "Actual" notes record what the project did) |
+| Version | 1.1 |
 | Created | 2026-06-07 |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Compute budget, platform choice, bottlenecks, mitigation and scaling rules for the whole project |
 | Related docs | [Charter](./01-project-charter.md), [Technical Design](./03-technical-design-document.md), [Modeling Roadmap](./06-modeling-roadmap.md) |
+
+> **Actual (2026-12-09):** Runs 01-33 are done and published. All compute ran on Kaggle (free tier, private kernels), and results were published to Hugging Face (`PxALabs`) from inside Kaggle. No cloud, Colab or local-GPU compute was used for the runs. Language-model (foundation-model) experiments are held back by decision, so the Phase 3 compute plans below were not exercised. The measured figures are in [Section 8](#8-actual-compute-use-runs-01-33). The index of runs is [`experiments/REGISTRY.md`](../experiments/REGISTRY.md); the run protocol is [`kaggle/README.md`](../kaggle/README.md).
+
+## Contents
+
+1. [Why this project is feasible](#1-why-this-project-is-feasible)
+2. [Why full genomic transformer training is not feasible initially](#2-why-full-genomic-transformer-training-is-not-feasible-initially)
+3. [Expected compute bottlenecks](#3-expected-compute-bottlenecks)
+4. [Mitigation strategies](#4-mitigation-strategies)
+5. [Cost-conscious experimentation strategy](#5-cost-conscious-experimentation-strategy)
+6. [Platform comparison](#6-platform-comparison)
+7. [Scaling scenarios](#7-scaling-scenarios)
+8. [Actual compute use (runs 01-33)](#8-actual-compute-use-runs-01-33)
+
+<!-- TODO(verify): External figures in Sections 1, 2 and 6 (published model parameter counts, training hardware and cost estimates for DNABERT, DNABERT-2, Nucleotide Transformer, HyenaDNA, Enformer; Kaggle quotas, RAM and disk; Colab and cloud prices) are planning estimates from 2026-06-07 and were not re-checked against primary sources. -->
 
 ---
 
@@ -30,13 +48,13 @@
 
 | Project type | Typical compute | Feasible here? |
 |-------------|----------------|----------------|
-| This project (interpretable regulatory prediction) | 1 CPU/GPU session, 2–4 hours | ✓ Yes |
-| Training DeepSEA-scale CNN from scratch | 1 GPU, several hours | ✓ Feasible but not the primary approach |
-| Fine-tuning DNABERT-2 (117M params) on small data | 1 GPU, 1–4 hours (limited fine-tuning) | ✓ Feasible in Phase 3 |
-| Training Enformer from scratch (249M params, 196 kb inputs) | Multi-GPU/TPU, days–weeks | ✗ Not feasible |
-| Training Nucleotide Transformer (2.5B params) | 128+ GPUs, weeks | ✗ Not feasible |
-| Training HyenaDNA-large (6.6M–1.6B params, 1M+ bp) | Multi-GPU, days | ✗ Not feasible (larger versions) |
-| Pretraining a genomic foundation model | Institutional HPC, $10K–$100K+ compute | ✗ Not feasible |
+| This project (interpretable regulatory prediction) | 1 CPU/GPU session, 2–4 hours | Yes |
+| Training DeepSEA-scale CNN from scratch | 1 GPU, several hours | Feasible but not the primary approach |
+| Fine-tuning DNABERT-2 (117M params) on small data | 1 GPU, 1–4 hours (limited fine-tuning) | Feasible in Phase 3 |
+| Training Enformer from scratch (249M params, 196 kb inputs) | Multi-GPU/TPU, days–weeks | No |
+| Training Nucleotide Transformer (2.5B params) | 128+ GPUs, weeks | No |
+| Training HyenaDNA-large (6.6M–1.6B params, 1M+ bp) | Multi-GPU, days | No (larger versions) |
+| Pretraining a genomic foundation model | Institutional HPC, $10K–$100K+ compute | No |
 
 ---
 
@@ -131,9 +149,9 @@ Large transformer-based genomic models require substantial computational resourc
 
 ### 5.1 Experiment Prioritization
 
-Run the cheapest experiments first to validate assumptions before investing GPU time.
+Run the cheapest experiments first to validate assumptions before investing GPU time. Every notebook is first run as a smoke test (small subsample, 1 epoch, 1 seed) before the full push; see the run protocol in [`kaggle/README.md`](../kaggle/README.md).
 
-```
+```text
 Priority 1 (CPU, minutes):
   └── LogReg on k=4 k-mers → Sanity check. Is the task learnable?
 
@@ -153,6 +171,8 @@ Priority 6 (GPU, 2–4 hr):
   └── Pretrained embedding extraction + classifier → Foundation model test.
 ```
 
+> **Actual:** Priorities 1-5 were executed (runs 03, 06-15 and later). Priority 6 (pretrained embeddings) is held back by decision and was not run.
+
 ### 5.2 Fail-Fast Checkpoints
 
 | Checkpoint | If result is bad... | Action |
@@ -163,6 +183,8 @@ Priority 6 (GPU, 2–4 hr):
 | Pretrained embedding doesn't improve | Embeddings may not capture regulatory info at this scale | Stay with CNN or tree-based; document negative result |
 
 ### 5.3 Compute Budget (Monthly)
+
+> **Actual:** No monthly budget was tracked against the Kaggle quota page. GPU use is recorded per run in `run.yaml` as wall-clock hours ([Section 8](#8-actual-compute-use-runs-01-33)).
 
 | Resource | Monthly budget | How used |
 |----------|---------------|----------|
@@ -178,28 +200,30 @@ Priority 6 (GPU, 2–4 hr):
 
 | Platform | GPU | RAM | Disk | Session limit | Cost | Best for |
 |----------|-----|-----|------|---------------|------|----------|
-| **Kaggle** (recommended) | T4 (16 GB) or P100 (16 GB) | 16 GB (GPU), 30 GB (CPU) | ~20 GB | 12 hr; 30 hr/week GPU | Free | All Phase 0–2 work |
+| **Kaggle** (recommended) | T4 (16 GB) or P100 (16 GB) | 16 GB (GPU), 30 GB (CPU) | ~20 GB | 12 hr; 30 hr/week GPU | Free | All Phase 0–2 work (used for all of runs 01-33) |
 | Google Colab (free) | T4 (15 GB) | 12.7 GB | ~100 GB (temp) | Variable; may disconnect | Free | Backup option |
 | Google Colab Pro | V100 or A100 | Up to 52 GB | ~100 GB | Longer sessions | $12/month | Phase 3 if needed |
 | Local laptop (no GPU) | None | 8–16 GB | Variable | Unlimited | $0 | Development, testing |
 | AWS/GCP spot instances | V100/A100 | Configurable | Configurable | Unlimited | $0.50–3/hr | Phase 3–4 if funded |
 
-**Recommendation**: Start with Kaggle for all initial work. Only consider Colab Pro or cloud instances if Phase 3 pretrained experiments require more memory.
+**Recommendation:** Start with Kaggle for all initial work. Only consider Colab Pro or cloud instances if Phase 3 pretrained experiments require more memory.
 
 ---
 
 ## 7. Scaling Scenarios
 
-### 7.1 If the project needs more compute in the future:
+### 7.1 If the project needs more compute in the future
 
 | Scenario | Trigger | Recommended action |
 |----------|---------|-------------------|
 | Pretrained model doesn't fit in Kaggle GPU memory | Loading DNABERT-2 or larger model | Use smallest checkpoint; try float16; consider Colab Pro |
 | Need to run > 30 GPU hours/week | Many CNN experiments or hyperparameter sweeps | Spread across team members' Kaggle accounts; use CPU where possible |
-| Need persistent experiment tracking server | Too many experiments for file-based logging | Set up free-tier W&B account |
+| Need persistent experiment tracking server | Too many experiments for file-based logging | Set up free-tier W&B account (not needed so far; see [08](./08-experiment-tracking-mlops.md)) |
 | Need to process more cell types | Expanding from 2 to 10+ cell types | Batch processing; pre-compute features locally |
 
-### 7.2 What would require leaving Kaggle entirely:
+<!-- TODO(verify): Spreading GPU work across team members' Kaggle accounts may conflict with Kaggle terms of use; check before relying on it. -->
+
+### 7.2 What would require leaving Kaggle entirely
 
 - Training a model with > 500M parameters (not planned).
 - Processing sequences > 10 kb at scale (not planned in initial phases).
@@ -210,5 +234,31 @@ None of these are in scope for the initial project build.
 
 ---
 
-*End of Document 07 — Compute and Feasibility Memo*  
-*Next: [08 — Experiment Tracking & MLOps Lite](./08-experiment-tracking-mlops.md)*
+---
+
+## 8. Actual compute use (runs 01-33)
+
+Source: `runtime_s` and GPU-hour fields in `experiments/runs/*/run.yaml`. Runtimes are script wall-clock; Kaggle queue and start-up time are not included, and the Kaggle quota page was not read, so GPU hours are an accounting estimate and not the quota figure.
+
+| Item | Measured |
+|------|----------|
+| Platform | Kaggle only; kernel metadata sets `machine_shape` to `NvidiaTeslaT4` for GPU kernels |
+| CPU-only runs | Runs 01 (6,465 s), 17, 18, 21 (428 s), 24 (584 s), 26a (4,936 s), 28 (934 s) |
+| Classical baselines (run 03) | 1,501 s total; XGBoost on GPU (`device=cuda`), LR and RF on CPU |
+| CNN baselines (run 06) | 3,802 s for 30 CNN runs (5 seeds, 15 epochs); the 90-minute estimate in Section 1 held per notebook |
+| CNN tuning sweep (run 07) | 11,663 s (60-epoch cap with learning-rate sweep), exceeding the single-model plan in Section 1 |
+| Largest single run | Run 23 (tuning budget): 14,720 s, about 4.2 GPU hours including a timing run |
+| Typical per-track GPU use | 0 (CPU runs) to about 4.2 hours; for example run 29: 2.24 h, run 32: 1.59 h, run 33 K562: 2.53 h, run 33 T cell: 1.81 h |
+| Hyperparameter search size | Run 23 used up to 64 trials per family, larger than the 20-trial random search in Section 4.2 |
+| Large artifacts | Model weights go to Hugging Face model repositories (one per experiment); they are not committed to git |
+
+Observations:
+
+- The feasibility claim held: every executed run fit one Kaggle session on a single T4 or on CPU.
+- The hardest budget constraint was wall-clock time of CNN sweeps, not memory. Run 23 stopped one CNN family early with a time guard (`time_guard_s: 15000`) after 36 of 64 trials.
+
+---
+
+*End of Document 07 - Compute and Feasibility Memo*
+
+Next: [08 - Experiment Tracking and MLOps](./08-experiment-tracking-mlops.md)

@@ -1,24 +1,33 @@
 ## Description
-Provide a brief summary of the changes introduced by this PR and the problem it solves.
 
-## Related Issue / Spec Document
-- Connects to issue # or references docs file (e.g. `docs/03-technical-design-document.pdf`)
+Summarize the change and the problem it solves.
 
-## Type of Change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Refactoring (code cleanup, formatting, or optimization)
-- [ ] Documentation update (PDF/markdown adjustments)
+## Related issue or document
 
-## Verification & Testing
-Describe how you verified these changes. Include:
-1. Steps to run or test the code.
-2. The runtime environment (e.g. Kaggle GPU T4x2, local CPU).
-3. Metric outputs (e.g. AUROC, training time) if applicable.
+Link the issue (for example `Closes #123`) or the document the change follows (for example `docs/03-technical-design-document.md`).
+
+## Type of change
+
+- [ ] Bug fix (non-breaking change that fixes an issue)
+- [ ] New feature or experiment (non-breaking change that adds functionality)
+- [ ] Refactoring (cleanup, formatting or optimization)
+- [ ] Documentation update
+
+## Verification
+
+Describe how you verified the change:
+
+1. Steps to run or test the code (for example `python -m pytest tests/`).
+2. The runtime environment (for example Kaggle GPU T4x2, local CPU).
+3. Metric outputs (for example AUROC, training time), if applicable.
 
 ## Checklist
-- [ ] My code follows the PEP 8 style guide for Python.
-- [ ] I have documented my code, particularly complex biological modeling details or assumptions.
-- [ ] I have verified that no random split is used, and the canonical chromosome-holdout partition (train chr1-14+X, val chr15-18, test chr19-22) is strictly preserved to prevent leakage.
-- [ ] Jupyter Notebooks have been run sequentially and cleared of temporary execution cells.
-- [ ] I have updated the documentation or run-scripts if necessary.
+
+- [ ] `ruff check .` and `ruff format --check .` pass.
+- [ ] Tests pass with `python -m pytest tests/`.
+- [ ] I documented complex biological modeling details and assumptions.
+- [ ] I used no random split and preserved the canonical chromosome-holdout partition (train chr1-14, X, Y; validation chr15-18; test chr19-22), or I report the deviation.
+- [ ] For an experiment, the hypotheses and decision rule were written before the run, and the registry row, run record and write-up are updated.
+- [ ] Notebooks run top to bottom and contain no temporary cells.
+- [ ] I committed no large files, data or credentials.
+- [ ] I updated the documentation or run scripts where needed.

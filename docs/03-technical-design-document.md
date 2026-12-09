@@ -1,14 +1,35 @@
-# 03 — Technical Design Document / Architecture Doc
+# Technical Design Document
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Define the architecture, pipelines, storage layout and execution pattern planned for the Interpretable Regulatory Genomics project (ENCODE cCRE classification).
 
 | Field | Value |
 |-------|-------|
 | Document ID | TDD-001 |
+| Status | Living document (planning-stage design; implementation drift is flagged in "Implementation status" notes) |
 | Version | 1.0 |
-| Status | Active |
 | Created | 2026-06-07 |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Planned architecture, data pipeline, training, validation, storage and Kaggle execution pattern |
 | Related docs | [PRD](./02-product-requirements-document.md), [Dataset Strategy](./05-dataset-strategy.md), [MLOps](./08-experiment-tracking-mlops.md) |
+
+> **Implementation status (2026-12-09).** This document records the design written at project start. Runs 01-33 are complete and published; the authoritative record of what was actually run is [experiments/REGISTRY.md](../experiments/REGISTRY.md), with write-ups in [docs/results/](./results/). The executed pipeline lives mainly in Kaggle kernels ([kaggle/kernels/](../kaggle/kernels/)), tools ([tools/](../tools/)) and run folders ([experiments/runs/](../experiments/runs/)), not in the full module tree below. Differences are noted per section. Language-model and foundation-model work (Stage 3 items) is deliberately held back and has not started.
+
+## Table of contents
+
+1. [System Architecture](#1-system-architecture)
+2. [Data Pipeline](#2-data-pipeline)
+3. [Training Workflow](#3-training-workflow)
+4. [Validation Workflow](#4-validation-workflow)
+5. [Inference Workflow](#5-inference-workflow)
+6. [Interpretability Workflow](#6-interpretability-workflow)
+7. [Storage and Artifact Strategy](#7-storage-and-artifact-strategy)
+8. [Notebook vs. Modular Code Structure](#8-notebook-vs-modular-code-structure)
+9. [Recommended Stack](#9-recommended-stack)
+10. [Kaggle-Oriented Execution Pattern](#10-kaggle-oriented-execution-pattern)
+11. [Configuration Management](#11-configuration-management)
+12. [Security and Access Considerations](#12-security-and-access-considerations)
+13. [Future Architecture Extensions (Later Phases Only)](#13-future-architecture-extensions-later-phases-only)
 
 ---
 
@@ -28,6 +49,8 @@
 | **Interpretability Layer** | Extract and visualize feature importance, SHAP values, saliency maps, motif enrichment | `interpret/importance.py`, `interpret/shap_analysis.py`, `interpret/saliency.py`, `interpret/motif_enrichment.py` |
 | **Reporting Layer** | Generate evaluation reports, comparison tables, publication-ready figures | `reports/metrics_report.py`, `reports/motif_report.py`, `reports/comparison.py` |
 | **Experiment Tracking Layer** | Log hyperparameters, metrics, data versions; manage model artifacts | `tracking/logger.py`, `tracking/artifact_store.py` |
+
+> **Implementation status.** `src/` currently contains `data/` (`dataset.py`, `download.py`, `negative_sampling.py`, `parse_encode.py`, `sequence_extractor.py`), `features/` (`dinucleotide.py`, `embeddings.py`, `gc_content.py`, `kmer.py`, `motifs.py`, `onehot.py`), `models/` (`base_model.py`, `cnn.py`, `logistic.py`, `registry.py`, `train_nn.py`, `tree_ensemble.py`), `interpret/` (`cnn_interpretability.py`, `shap_analysis.py`) and `tracking/logger.py`. There is no `reports/` package, `utils/` package, `interpret/importance.py`, `interpret/saliency.py`, `interpret/motif_enrichment.py` or `tracking/artifact_store.py`; reporting and most analysis for runs 01-33 live in the Kaggle kernels and in `tools/analysis/`.
 
 ---
 
@@ -64,6 +87,8 @@ Negative regions require careful design to avoid trivially separable datasets.
 
 This ensures no region in the test set shares a chromosome with any training region, eliminating leakage from nearby regulatory elements.
 
+> **Implementation status.** The split actually used in runs 01-33 is train chr1-14, X, Y; validation chr15-18; test chr19-22 (see [README.md](../README.md) and [experiments/REGISTRY.md](../experiments/REGISTRY.md)). It differs from the table above only by including chrY in training. A chromosome split does not by itself rule out homology leakage; see [results/clustered_resplit.md](./results/clustered_resplit.md) and [results/cluster_control_w33.md](./results/cluster_control_w33.md). The negative strategies actually built are three per biosample, with `gc_matched` as the primary set ([data/DATA_CARD.md](./data/DATA_CARD.md)).
+
 ---
 
 ## 3. Training Workflow
@@ -97,6 +122,8 @@ class BaseModel(ABC):
     def save(self, path: str): ...
     def load(cls, path: str): ...
 ```
+
+> **Implementation status.** `src/models/registry.py` implements this pattern and additionally registers `shallow_cnn`, `deep_cnn` and `attention_cnn` (PyTorch wrapper in `src/models/train_nn.py`). `BaseModel` declares `fit`, `predict`, `predict_proba` and `get_feature_importance` as abstract and implements `save` and `load` with pickle.
 
 ---
 
@@ -153,7 +180,9 @@ For batch inference on new/unseen genomic regions:
 
 ### 7.1 Directory Structure
 
-```
+> **Implementation status.** The tree below is the original plan. The repository today has `src/`, `tests/` (two test files: `test_phase1_updates.py`, `test_phase2_multiclass.py`), `notebook/` (singular; five legacy notebooks), `kaggle/` (kernels and datasets), `tools/`, `scripts/`, `configs/`, `docs/` and `experiments/` (`REGISTRY.md`, `runs/<run_id>/`, plus legacy `logs/`, `models/`, `figures/`, `reports/`). `data/` is git-ignored and local only; see [data/DATA_CARD.md](./data/DATA_CARD.md). There is no `setup.py` or `pyproject.toml`.
+
+```text
 project-root/
 ├── data/
 │   ├── raw/                    # Downloaded ENCODE files (BED, narrowPeak)
@@ -199,7 +228,9 @@ project-root/
 
 ### 7.2 Artifact Naming Convention
 
-```
+> **Implementation status.** Runs 01-33 use run folders `experiments/runs/<run_id>/` (`run.yaml`, log, `results/`) with IDs such as `20261119_irg-03-classical-baselines`; see [experiments/REGISTRY.md](../experiments/REGISTRY.md). The convention below applies to the legacy `experiments/logs/` layout.
+
+```text
 experiments/models/{experiment_name}/{model_family}_{timestamp}_{dataset_version}.pkl
 experiments/logs/{experiment_name}/metrics_{timestamp}.json
 experiments/figures/{experiment_name}/{plot_type}_{model_family}_{timestamp}.png
@@ -207,7 +238,7 @@ experiments/figures/{experiment_name}/{plot_type}_{model_family}_{timestamp}.png
 
 ### 7.3 Kaggle Dataset Integration
 
-On Kaggle, datasets are mounted at `/kaggle/input/`. The project should:
+On Kaggle, datasets are mounted at `/kaggle/input/`. The plan was to:
 
 1. Package curated ENCODE subsets as Kaggle datasets (private or public).
 2. Reference genome chromosomes as a separate Kaggle dataset.
@@ -239,6 +270,8 @@ On Kaggle, datasets are mounted at `/kaggle/input/`. The project should:
 ## 9. Recommended Stack
 
 ### 9.1 Core Dependencies
+
+> **Implementation status.** The pinned minimums actually used are in [requirements.txt](../requirements.txt): numpy, pandas, scipy, scikit-learn, xgboost, torch, transformers, accelerate, shap, captum, logomaker, matplotlib, seaborn, jupyter. `pysam`, `pybedtools`, `biopython`, `lightgbm` and `pyyaml` are not listed there. The version constraints in the table below are the original plan and are lower than some current pins.
 
 | Category | Package | Version constraint | Purpose |
 |----------|---------|-------------------|---------|
@@ -274,7 +307,9 @@ On Kaggle, datasets are mounted at `/kaggle/input/`. The project should:
 
 ### 10.1 Recommended Kaggle Setup
 
-```
+> **Implementation status.** Kernel sources are in [kaggle/kernels/](../kaggle/kernels/) (one folder per notebook, 01-34) and dataset definitions in [kaggle/datasets/](../kaggle/datasets/). The input names in the sketch below are illustrative; see [kaggle/README.md](../kaggle/README.md) for the datasets actually used.
+
+```text
 Kaggle Notebook
 ├── Inputs (mounted datasets):
 │   ├── encode-regulatory-annotations-v1/    # Curated BED files
@@ -291,6 +326,8 @@ Kaggle Notebook
 ```
 
 ### 10.2 Kaggle Session Budget
+
+Estimates made at planning time; for measured runtimes see the run records in [experiments/runs/](../experiments/runs/).
 
 | Task | Estimated time | GPU needed? |
 |------|---------------|-------------|
@@ -318,6 +355,8 @@ Kaggle Notebook
 ## 11. Configuration Management
 
 ### 11.1 Default Configuration File
+
+> **Implementation status.** [configs/default_config.yaml](../configs/default_config.yaml) currently contains only the `project`, `data` and `features` sections shown below. The `splits`, `models`, `training`, `interpretability` and `paths` sections are planned but absent. The T-cell biosample (naive CD8+ T cell) used in the runs is not in the file's `cell_types` list.
 
 ```yaml
 # configs/default_config.yaml
@@ -377,7 +416,7 @@ paths:
 ## 12. Security and Access Considerations
 
 - All data is public. No authentication or access control is required for data.
-- Kaggle API keys should be stored in Kaggle Secrets, not hardcoded.
+- Kaggle API keys and Hugging Face tokens should be stored in Kaggle Secrets or environment variables, not hardcoded or committed.
 - No PHI (Protected Health Information) is involved.
 - Model artifacts do not contain sensitive information (they contain learned weights, not raw sequences).
 
@@ -385,7 +424,7 @@ paths:
 
 ## 13. Future Architecture Extensions (Later Phases Only)
 
-> **Note**: The following are documented for planning purposes only. They are not part of the initial build.
+> **Note**: The following are documented for planning purposes only. They are not part of the initial build. None has started; language/foundation-model work (Stage 3) is deliberately held back.
 
 | Extension | Architecture impact | Phase |
 |-----------|-------------------|-------|
@@ -397,5 +436,5 @@ paths:
 
 ---
 
-*End of Document 03 — Technical Design Document*  
+*End of Document 03 — Technical Design Document*
 *Next: [04 — Research Design Document](./04-research-design-document.md)*

@@ -89,6 +89,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- docs: align contributor onboarding with current repo workflow (docs/12-contributor-onboarding.md) ([#173](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/173)) by @purvanshjoshi on 2026-12-09
 - docs: add evaluation terms and flag changed decisions in glossary (docs/11-glossary-project-memory.md) ([#172](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/172)) by @purvanshjoshi on 2026-12-09
 - docs: add verified milestone status and document control (docs/10-roadmap-milestones.md) ([#171](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/171)) by @purvanshjoshi on 2026-12-09
 - docs: add status review and materialised risks to risk register (docs/09-risk-register.md) ([#170](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/170)) by @purvanshjoshi on 2026-12-09

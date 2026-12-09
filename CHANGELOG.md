@@ -71,6 +71,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
+- docs: describe actual run tracking and publishing practice (docs/08-experiment-tracking-mlops.md) ([#169](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/169)) by @purvanshjoshi on 2026-12-09
 - docs: align pull request template with repo checks and conventions (.github/pull_request_template.md) ([#159](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/159)) by @purvanshjoshi on 2026-12-09
 - docs: rewrite contributing guide to match repo workflow (CONTRIBUTING.md) ([#156](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/156)) by @purvanshjoshi on 2026-12-09
 

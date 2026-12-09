@@ -88,6 +88,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- docs: add document control and implementation status to PRD (docs/02-product-requirements-document.md) ([#163](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/163)) by @purvanshjoshi on 2026-12-09
 - docs: add document control and goal status to charter (docs/01-project-charter.md) ([#162](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/162)) by @purvanshjoshi on 2026-12-09
 - docs: refresh beginner guide with current scope and links (docs/00-explain-like-im-new.md) ([#161](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/161)) by @purvanshjoshi on 2026-12-09
 - docs: add document control, current-source pointers and full index (docs/README.md) ([#160](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/160)) by @purvanshjoshi on 2026-12-09

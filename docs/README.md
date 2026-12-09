@@ -1,14 +1,38 @@
-# Project-Definition Pack — Index
+# Project Documentation Index
+
+Index of the project-definition pack, the results write-ups and the supporting material in this directory.
+
+| Field | Value |
+|-------|-------|
+| Status | Active index; documents 01-12 are the original planning pack (2026-06-07) and are not updated with results |
+| Version | 1.0 |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Navigation of everything under `docs/` |
+
+## Contents
+
+- [Current sources of truth](#current-sources-of-truth)
+- [Project-definition pack](#project-definition-pack)
+- [How to use the pack](#how-to-use-the-pack)
+- [Scope lock](#scope-lock-reproduced-for-visibility)
+- [Other documentation](#other-documentation)
 
 ## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
 
-> **Project Identity**: A Kaggle-friendly, interpretable ML research pipeline for identifying candidate regulatory switch-like patterns in non-coding DNA, built on public datasets such as ENCODE.
+> **Project identity**: A Kaggle-friendly, interpretable ML research pipeline for identifying candidate regulatory switch-like patterns in non-coding DNA, built on public datasets such as ENCODE.
 
-This directory contains the complete project-definition pack. Each document is self-contained but cross-referential. Together they form the operating manual for the project.
+## Current sources of truth
 
----
+The planning pack below records the original design. For current results and decisions, use:
 
-## Document Index
+- [README.md](../README.md) for the project summary and headline findings.
+- [experiments/REGISTRY.md](../experiments/REGISTRY.md) for the authoritative list of runs.
+- [results/](results/) for one write-up per experiment.
+
+## Project-definition pack
+
+Each document is self-contained but cross-referential. Together they form the operating manual for the project.
 
 | # | Document | Purpose | File |
 |---|----------|---------|------|
@@ -25,16 +49,14 @@ This directory contains the complete project-definition pack. Each document is s
 | 11 | [Glossary & Project Memory](./11-glossary-project-memory.md) | Definitions, locked decisions, forbidden scope | `11-glossary-project-memory.md` |
 | 12 | [Contributor Onboarding Brief](./12-contributor-onboarding.md) | How to join, what's decided, expectations | `12-contributor-onboarding.md` |
 
----
-
-## How to Use This Pack
+## How to use the pack
 
 1. **New contributors** — start with Document 12 (Onboarding Brief), then read Document 01 (Charter) and Document 11 (Glossary).
 2. **Technical contributors** — additionally read Documents 03, 05, 06, and 08.
 3. **Research contributors** — additionally read Documents 04, 05, and 06.
 4. **Project leads / advisors** — read Documents 01, 02, 09, and 10 for governance and milestones.
 
-## Scope Lock (Reproduced for Visibility)
+## Scope lock (reproduced for visibility)
 
 - **Domain**: Non-coding regulatory genomics.
 - **Core Objective**: Discover and interpret candidate regulatory switch-like patterns in non-coding DNA.
@@ -44,6 +66,17 @@ This directory contains the complete project-definition pack. Each document is s
 - **Preferred Data Sources**: Public datasets such as ENCODE.
 - **Long-Term Evolution**: Stronger models, richer interpretation, broader generalization — but only after a working baseline exists.
 
----
+## Other documentation
 
-*Last updated: 2026-06-07*
+| Path | Content |
+|------|---------|
+| [results/](results/) | Per-experiment write-ups |
+| [manuscript/](manuscript/README.md) | Manuscript draft |
+| [data/DATA_CARD.md](data/DATA_CARD.md) | Data card for the ENCODE regulatory-element tables |
+| [figures/](figures/README.md) | Figures regenerated from committed run records |
+| [research/novelty_and_next_experiments.md](research/novelty_and_next_experiments.md) | Literature scan and prioritised experiment programme |
+| [annotated_bibliography.md](annotated_bibliography.md) | Annotated bibliography |
+| [phase1_internal_report.md](phase1_internal_report.md), [gate_1_to_2.md](gate_1_to_2.md), [phase3_discussion.md](phase3_discussion.md) | Phase reports and decision gate |
+| [phase1_phase2_completion_checklist.md](phase1_phase2_completion_checklist.md) | Phase 1 and 2 completion checklist |
+| [discussions/](discussions/README.md) | Archive of GitHub Discussions |
+| [sessions/](sessions/) | Cleaned session transcripts |

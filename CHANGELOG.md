@@ -88,6 +88,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- docs: add control block, contents and implementation status (docs/06-modeling-roadmap.md) ([#167](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/167)) by @purvanshjoshi on 2026-12-09
 - docs: add control block, contents and superseded-by notes (docs/05-dataset-strategy.md) ([#166](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/166)) by @purvanshjoshi on 2026-12-09
 - docs: add document control, contents and status pointers (docs/04-research-design-document.md) ([#165](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/165)) by @purvanshjoshi on 2026-12-09
 - docs: add document control, contents and implementation-status notes (docs/03-technical-design-document.md) ([#164](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/164)) by @purvanshjoshi on 2026-12-09

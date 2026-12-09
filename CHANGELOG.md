@@ -89,6 +89,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- docs: add verified milestone status and document control (docs/10-roadmap-milestones.md) ([#171](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/171)) by @purvanshjoshi on 2026-12-09
 - docs: add status review and materialised risks to risk register (docs/09-risk-register.md) ([#170](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/170)) by @purvanshjoshi on 2026-12-09
 - docs: restructure compute memo and add actual compute use (docs/07-compute-feasibility-memo.md) ([#168](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/168)) by @purvanshjoshi on 2026-12-09
 - docs: add control block, contents and implementation status (docs/06-modeling-roadmap.md) ([#167](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/167)) by @purvanshjoshi on 2026-12-09

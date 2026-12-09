@@ -89,6 +89,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- docs: correct JASPAR version and list all tools subfolders ([#175](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/175)) by @purvanshjoshi on 2026-12-09
 - docs: restructure data card as datasheet and correct JASPAR version (docs/data/DATA_CARD.md) ([#174](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/174)) by @purvanshjoshi on 2026-12-09
 - docs: align contributor onboarding with current repo workflow (docs/12-contributor-onboarding.md) ([#173](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/173)) by @purvanshjoshi on 2026-12-09
 - docs: add evaluation terms and flag changed decisions in glossary (docs/11-glossary-project-memory.md) ([#172](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/172)) by @purvanshjoshi on 2026-12-09

@@ -1,14 +1,35 @@
-# 02 — Product Requirements Document (PRD)
+# 02 - Product Requirements Document (PRD)
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Purpose: specify the requirements for the interpretable regulatory-genomics research pipeline: users, use cases, features, requirements and acceptance criteria.
 
 | Field | Value |
 |-------|-------|
+| Status | Living document. Original requirements preserved; implementation status added 2026-12-09 in [Section 13](#13-implementation-status-2026-12-09) |
+| Version | 1.0 (status section added 2026-12-09) |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Researcher personas, use cases, features, functional and non-functional requirements, acceptance criteria |
 | Document ID | PRD-001 |
-| Version | 1.0 |
-| Status | Active |
 | Created | 2026-06-07 |
 | Related docs | [Charter](./01-project-charter.md), [Technical Design](./03-technical-design-document.md), [Research Design](./04-research-design-document.md) |
+
+> **Current state (2026-12-09).** Runs 01-33 are complete and published ([registry](../experiments/REGISTRY.md), [results](./results/)). The project's working question has narrowed to shortcut-controlled evaluation of k-mer and CNN models on ENCODE cCREs ([README](../README.md)). The requirements below are the original plan; the registry wins where they disagree. Phase 3 (pretrained embeddings, F-ML-06, AC-3.x) is on hold by decision and has not been started.
+
+## Contents
+
+1. [Overview](#1-overview)
+2. [User Types / Researcher Personas](#2-user-types--researcher-personas)
+3. [Problem to Solve](#3-problem-to-solve)
+4. [Use Cases](#4-use-cases)
+5. [Core Features](#5-core-features)
+6. [Data Inputs](#6-data-inputs)
+7. [Outputs](#7-outputs)
+8. [Functional Requirements](#8-functional-requirements)
+9. [Non-Functional Requirements](#9-non-functional-requirements)
+10. [Assumptions](#10-assumptions)
+11. [Dependencies](#11-dependencies)
+12. [Acceptance Criteria](#12-acceptance-criteria)
+13. [Implementation Status (2026-12-09)](#13-implementation-status-2026-12-09)
 
 ---
 
@@ -48,34 +69,40 @@ Existing large-scale genomic models provide strong accuracy but lack interpretab
 ## 4. Use Cases
 
 ### UC-1: Regulatory Region Classification
-**Actor**: Core Builder / Research Advisor  
-**Flow**: User provides a set of non-coding genomic coordinates → system extracts sequences → system runs trained classifier → system returns regulatory/non-regulatory predictions with confidence scores.  
-**Output**: Prediction table (region ID, prediction label, probability, cell-type context).
+
+- **Actor:** Core Builder / Research Advisor
+- **Flow:** User provides a set of non-coding genomic coordinates → system extracts sequences → system runs trained classifier → system returns regulatory/non-regulatory predictions with confidence scores.
+- **Output:** Prediction table (region ID, prediction label, probability, cell-type context).
 
 ### UC-2: Motif Importance Analysis
-**Actor**: Core Builder / Research Advisor  
-**Flow**: User selects a predicted-regulatory region → system runs interpretability module → system identifies top contributing sequence features → system cross-references with known motif databases.  
-**Output**: Ranked feature importance list, motif logos (if applicable), overlap with JASPAR/HOCOMOCO motifs.
+
+- **Actor:** Core Builder / Research Advisor
+- **Flow:** User selects a predicted-regulatory region → system runs interpretability module → system identifies top contributing sequence features → system cross-references with known motif databases.
+- **Output:** Ranked feature importance list, motif logos (if applicable), overlap with JASPAR/HOCOMOCO motifs.
 
 ### UC-3: Cross-Cell-Type Comparison
-**Actor**: Research Advisor / External Researcher  
-**Flow**: User selects two or more cell types → system runs classifiers trained per cell type → system compares which motifs are important in each → system highlights cell-type-specific regulatory patterns.  
-**Output**: Comparative motif importance table, differential feature heatmap.
+
+- **Actor:** Research Advisor / External Researcher
+- **Flow:** User selects two or more cell types → system runs classifiers trained per cell type → system compares which motifs are important in each → system highlights cell-type-specific regulatory patterns.
+- **Output:** Comparative motif importance table, differential feature heatmap.
 
 ### UC-4: Model Benchmarking
-**Actor**: Core Builder  
-**Flow**: User defines a set of models (logistic regression, random forest, CNN, etc.) → system trains all on the same data split → system produces a standardized evaluation report.  
-**Output**: AUROC, AUPRC, accuracy, F1 per model; interpretability comparison matrix.
+
+- **Actor:** Core Builder
+- **Flow:** User defines a set of models (logistic regression, random forest, CNN, etc.) → system trains all on the same data split → system produces a standardized evaluation report.
+- **Output:** AUROC, AUPRC, accuracy, F1 per model; interpretability comparison matrix.
 
 ### UC-5: Reproducible Experiment Execution
-**Actor**: Core Builder / Future Contributor  
-**Flow**: User opens a Kaggle notebook → notebook loads data from versioned dataset → notebook trains model with logged hyperparameters → notebook saves metrics and artifacts to designated output.  
-**Output**: Logged experiment, saved model, reproducible notebook.
+
+- **Actor:** Core Builder / Future Contributor
+- **Flow:** User opens a Kaggle notebook → notebook loads data from versioned dataset → notebook trains model with logged hyperparameters → notebook saves metrics and artifacts to designated output.
+- **Output:** Logged experiment, saved model, reproducible notebook.
 
 ### UC-6: Research Report Generation
-**Actor**: Research Advisor  
-**Flow**: User triggers report generation → system aggregates experiment results, top motifs, model comparisons → system produces a structured markdown or HTML report.  
-**Output**: Formatted research summary with tables, figures, and interpretability highlights.
+
+- **Actor:** Research Advisor
+- **Flow:** User triggers report generation → system aggregates experiment results, top motifs, model comparisons → system produces a structured markdown or HTML report.
+- **Output:** Formatted research summary with tables, figures, and interpretability highlights.
 
 ---
 
@@ -264,5 +291,34 @@ Existing large-scale genomic models provide strong accuracy but lack interpretab
 
 ---
 
-*End of Document 02 — Product Requirements Document*  
-*Next: [03 — Technical Design Document](./03-technical-design-document.md)*
+## 13. Implementation Status (2026-12-09)
+
+Status of selected requirements, checked against the repository. Items not listed are not verified. Source of truth: [registry](../experiments/REGISTRY.md) and [results](./results/).
+
+| Requirement | Status | Evidence |
+|-------------|--------|----------|
+| F-ML-01 to F-ML-03, FR-04 | Met (XGBoost; LightGBM not used) | Logistic regression, random forest and XGBoost on k-mer features, run 03 ([write-up](./results/phase1_unified_baselines.md)) |
+| F-ML-04 | Met | Shallow CNN, runs 06-07 ([cnn_tuned](./results/cnn_tuned.md)) |
+| F-ML-05 | Met (attention CNN) | AttnCNN in runs 06-07 and later |
+| F-ML-06, AC-3.1 to AC-3.3 | Not started (on hold by decision) | [Registry](../experiments/REGISTRY.md), "Still not done" |
+| F-DP-07, F-IX-06 | Met in part | Filter-to-JASPAR matching with a project-specific matcher, not Tomtom ([run 10](./results/motif_fdr.md)) |
+| F-IX-04, FR-08 | Met | SHAP, runs 12 and later ([write-up](./results/multiclass_shap.md)) |
+| F-IX-05 | Not verified | `src/interpret/cnn_interpretability.py` exists. <!-- TODO(verify): confirm saliency / integrated-gradients outputs in a recorded run --> |
+| F-IX-08, AC-2.4 | Met | Three biosamples (naive CD8+ T cell, K562, GM12878); cross-biosample transfer in runs 03-04 |
+| F-IX-09, A-05 | Not verified for HOCOMOCO | Only JASPAR (2024 release dataset `irg-jaspar2024`) is used in recorded runs. <!-- TODO(verify): confirm HOCOMOCO is not used --> |
+| F-EV-04, FR-06, NFR-06, AC-2.5 | Met | Split by chromosome: train chr1-14, X, Y; validation chr15-18; test chr19-22. Beyond chromosome holdout, [run 26](./results/clustered_resplit.md) and [run 31](./results/cluster_control_w33.md) test homology leakage with a clustered split |
+| F-EV-03 | Not verified | <!-- TODO(verify): confirm whether stratified k-fold cross-validation is used anywhere --> |
+| FR-02, F-DP-03 | Changed | Three negative strategies per biosample; `gc_matched` is the primary set, random negatives are not used as the headline. Evaluation also uses GC+CpG and GC+CpG+repeat matched test sets ([README](../README.md)) |
+| FR-03 | Met | k-mer frequency vectors for k = 3-6 ([manuscript methods](./manuscript/02_methods.md)); k = 8 and spaced k-mers were also tried ([run 15](./results/longk_xgb.md)) |
+| FR-07, F-EM-02 | Met | Each run folder holds `run.yaml`, a log and result files under `experiments/runs/` |
+| F-EM-05 (W&B / MLflow) | Not used | No use found in the repository. <!-- TODO(verify): confirm no W&B / MLflow integration --> |
+| AC-1.1 | Met | AUROC 0.82-0.87 with GC-matched negatives |
+| AC-2.2 | Met on full test sets | AUROC 0.82-0.87; lower on matched sets (a further 0.09-0.17 drop with GC+CpG matching) |
+| AC-2.1 | Met | Logistic regression, random forest, XGBoost and two CNNs on the same split |
+| NFR-01 | Met | Experiments run on Kaggle T4 GPU or CPU ([README](../README.md)) |
+| NFR-02 | Not verified | Bit-identical re-run was not checked in general; one re-score reproduced recorded AUROCs within 4.71e-08 ([run 17](./results/longk_rescore.md)) |
+| NFR-03 | Partly met | `src/` has five subpackages (`data`, `features`, `interpret`, `models`, `tracking`); some experiments live in notebooks under `kaggle/kernels/` |
+
+Interpretation note: several early claims were corrected by later runs (for example the legacy "K562" tables were T-cell elements, and Discussion #11's motif claim was not supported by run 10). Read the registry before citing a result.
+
+End of Document 02 - Product Requirements Document. Next: [03 - Technical Design Document](./03-technical-design-document.md).

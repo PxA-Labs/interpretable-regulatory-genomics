@@ -1,14 +1,50 @@
-# 05 — Dataset Strategy Document
+# 05 - Dataset Strategy
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Purpose: define the candidate datasets, labels, negative sampling, preprocessing, split policy and data governance for the project.
 
 | Field | Value |
 |-------|-------|
-| Document ID | DSS-001 |
+| Status | Living document (planning-stage content; superseded in places by the data card and results, see the notice below) |
 | Version | 1.0 |
-| Status | Active |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Dataset selection, label and negative-set design, preprocessing, splits, leakage, licensing and versioning |
+| Document ID | DSS-001 |
 | Created | 2026-06-07 |
 | Related docs | [Technical Design](./03-technical-design-document.md), [Research Design](./04-research-design-document.md), [Compute Memo](./07-compute-feasibility-memo.md) |
+
+> **Notice: planning document, partly superseded.** This document records the dataset plan as written on 2026-06-07. Verified
+> accessions, biosample identities, row counts and known issues are in [`data/DATA_CARD.md`](./data/DATA_CARD.md); the data and split
+> description used by the manuscript is in [`manuscript/02_methods.md`](./manuscript/02_methods.md); executed runs are indexed in
+> [`../experiments/REGISTRY.md`](../experiments/REGISTRY.md). Where this document disagrees with those sources, use those sources.
+>
+> Known discrepancies with the implemented pipeline (the planned text below is kept unchanged):
+>
+> - **Accessions (flag F2).** The experiment accessions in section 1.1 (ENCSR000EMT labelled K562, ENCSR000EMU labelled GM12878)
+>   do not match the ENCODE portal: `manuscript/references.md` reports that ENCSR000EMT is a GM12878 signal experiment (ENCSR000EMU was
+>   not checked). Do not use these accessions. The cCRE files actually used are ENCFF726XBE (naive CD8+ alpha-beta T cell), ENCFF464BRU
+>   (K562) and ENCFF590IMH (GM12878); see the data card.
+> - **Cell type.** The data card reports that the original "K562" tables were T-cell elements; the corrected tables cover three biosamples
+>   (T cell, K562, GM12878) with three negative strategies.
+> - **SCREEN version.** The data card cites SCREEN V4 annotations; the manuscript Methods report mixed registry versions across biosamples.
+>   Section 2 below names SCREEN V3.
+> - **Split.** The registry records the canonical split as train chr1-14, X, Y, validation chr15-18, test chr19-22 (chrY is included in
+>   training); section 6.1 lists chr1-14 and chrX only.
+> - **Classes.** The current data-card tables contain PLS and dELS positives (the registry also reports a PLS / pELS / dELS multiclass run);
+>   CTCF-only is not in the current tables.
+
+## Contents
+
+1. [Candidate Datasets](#1-candidate-datasets)
+2. [Which Dataset to Start With](#2-which-dataset-to-start-with)
+3. [Label Strategy](#3-label-strategy)
+4. [Positive / Negative Set Design](#4-positive--negative-set-design)
+5. [Preprocessing Steps](#5-preprocessing-steps)
+6. [Train / Validation / Test Split Policy](#6-train--validation--test-split-policy)
+7. [Leakage Risks](#7-leakage-risks)
+8. [Ethics and Licensing Considerations](#8-ethics-and-licensing-considerations)
+9. [Data Versioning](#9-data-versioning)
+10. [Data Budget (Kaggle Constraints)](#10-data-budget-kaggle-constraints)
 
 ---
 
@@ -20,11 +56,11 @@
 
 | Property | Detail |
 |----------|--------|
-| **Source** | ENCODE portal (https://www.encodeproject.org/) and ENCODE SCREEN (https://screen.encodeproject.org/) |
+| **Source** | ENCODE portal (<https://www.encodeproject.org/>) and ENCODE SCREEN (https://screen.encodeproject.org/) |
 | **What it provides** | Pre-classified candidate regulatory regions in the human genome: promoter-like signatures (PLS), proximal enhancer-like signatures (pELS), distal enhancer-like signatures (dELS), CTCF-only, DNase-H3K4me3 |
 | **Genome assembly** | hg38 (GRCh38) |
 | **Format** | BED files downloadable from SCREEN or ENCODE portal |
-| **Size** | ~926,535 human cCREs (as of ENCODE phase 3); varies by filter |
+| **Size** | ~926,535 human cCREs (as of ENCODE phase 3); varies by filter <!-- TODO(verify): count not checked against the registry version actually used --> |
 | **Why it matters** | Provides ready-made, expert-curated labels for regulatory regions; eliminates need for raw signal processing |
 | **Licensing** | ENCODE data use policy: freely available for research; requires citation |
 
@@ -37,7 +73,7 @@
 | **Format** | BED / narrowPeak |
 | **Size** | ~50–200 MB per experiment (peaks); hundreds of experiments available |
 | **Why it matters** | Enables cell-type-specific regulatory classification (a region is "regulatory in K562" if it has a DNase peak in K562) |
-| **Recommended experiments** | Start with well-characterized cell types: K562 (ENCSR000EMT), GM12878 (ENCSR000EMU) |
+| **Recommended experiments** | Start with well-characterized cell types: K562 (ENCSR000EMT), GM12878 (ENCSR000EMU) <!-- TODO(verify): accession/biosample mapping looks wrong (flag F2 in manuscript/references.md); see notice at top and data/DATA_CARD.md --> |
 
 #### ENCODE Histone ChIP-seq Peak Files
 
@@ -157,7 +193,7 @@ A region may be:
 
 ### 4.1 Positive Set Construction
 
-```
+```text
 ENCODE cCREs (BED)
     │
     ├── Filter by cell-type activity (e.g., K562-active)
@@ -171,7 +207,7 @@ ENCODE cCREs (BED)
 
 ### 4.2 Negative Set Construction
 
-```
+```text
 hg38 genome
     │
     ├── Generate random non-overlapping 1 kb regions
@@ -330,15 +366,14 @@ For any experiment result, the following must be recoverable:
 
 | Data item | Size on disk | Fits in Kaggle? |
 |-----------|-------------|-----------------|
-| Curated cCRE BED (K562 + GM12878) | ~50 MB | ✓ |
-| hg38 per-chromosome FASTA (chr1–22, X) | ~3.1 GB | ✓ (as Kaggle dataset) |
-| Processed sequences (100K regions × 1 kb, one-hot) | ~400 MB | ✓ |
-| k-mer features (100K × 4096, sparse) | ~200 MB | ✓ |
-| JASPAR PFMs | ~10 MB | ✓ |
-| GENCODE GTF | ~50 MB | ✓ |
-| **Total estimated** | **~4–5 GB** | **✓ (within 20 GB Kaggle limit)** |
+| Curated cCRE BED (K562 + GM12878) | ~50 MB | Yes |
+| hg38 per-chromosome FASTA (chr1–22, X) | ~3.1 GB | Yes (as Kaggle dataset) |
+| Processed sequences (100K regions × 1 kb, one-hot) | ~400 MB | Yes |
+| k-mer features (100K × 4096, sparse) | ~200 MB | Yes |
+| JASPAR PFMs | ~10 MB | Yes |
+| GENCODE GTF | ~50 MB | Yes |
+| **Total estimated** | **~4–5 GB** | **Yes (within 20 GB Kaggle limit)** <!-- TODO(verify): Kaggle limit not checked here; see 07-compute-feasibility-memo.md --> |
 
 ---
 
-*End of Document 05 — Dataset Strategy*  
-*Next: [06 — Modeling Roadmap](./06-modeling-roadmap.md)*
+End of Document 05. Next: [06 - Modeling Roadmap](./06-modeling-roadmap.md)

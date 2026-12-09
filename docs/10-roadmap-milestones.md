@@ -1,20 +1,38 @@
 # 10 — Roadmap and Milestones
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Lay out the planned 12-month delivery roadmap for "Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA", with success criteria and verified status per milestone.
 
 | Field | Value |
 |-------|-------|
+| Status | Active; progress table reviewed against repo evidence |
+| Version | 1.1 |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Planned milestones M1.1-M12.8 as written on 2026-06-07 (targets and criteria unchanged) plus a verified progress table; no future schedule is set here |
 | Document ID | RM-001 |
-| Version | 1.0 |
-| Status | Active |
 | Created | 2026-06-07 |
 | Related docs | [Charter](./01-project-charter.md), [Modeling Roadmap](./06-modeling-roadmap.md), [Risk Register](./09-risk-register.md) |
+
+> **Current state (2026-12-09).** Runs 01-33 are complete and published; the authoritative record is [experiments/REGISTRY.md](../experiments/REGISTRY.md). Execution followed waves of experiments described in [novelty_and_next_experiments.md](./research/novelty_and_next_experiments.md) rather than the month-by-month plan below, and the plan's calendar targets were never mapped to dates. Language-model and foundation-model work (Phase 3 in this plan) is held back by decision and has not been started. The milestone tables below are the original plan, kept for history; see [Progress Tracking](#progress-tracking) for status.
+
+## Contents
+
+- [Roadmap Overview](#roadmap-overview)
+- [Month 1: Foundation](#month-1-foundation)
+- [Month 3: Interpretable Baseline Complete](#month-3-interpretable-baseline-complete)
+- [Month 6: Deep Learning and Cross-Cell-Type Analysis](#month-6-deep-learning-and-cross-cell-type-analysis)
+- [Month 12 Vision: Research-Ready Platform](#month-12-vision-research-ready-platform)
+- [What "Success" Means at Each Stage](#what-success-means-at-each-stage)
+- [Milestone Dependency Graph](#milestone-dependency-graph)
+- [Progress Tracking](#progress-tracking)
 
 ---
 
 ## Roadmap Overview
 
 ![Gantt Chart Timeline](images/gantt_chart.png)
+
+> The chart shows the original 2026-06-07 plan. Actual execution differs; see Progress Tracking.
 
 ---
 
@@ -114,6 +132,8 @@ Complete Phase 2 (CNN) and cross-cell-type experiments. Begin research writing.
 
 ## Month 12 Vision: Research-Ready Platform
 
+> **Note (2026-12-09):** Pretrained-embedding items (M12.1, M12.2) are held back by decision; see Progress Tracking.
+
 ### Objective
 Complete remaining phases (as time allows), submit or post publication, and ensure the project is documented for long-term continuity.
 
@@ -178,40 +198,41 @@ This can be published as a workshop paper or technical report.
 
 ## Progress Tracking
 
-This section should be updated as milestones are completed.
+Status values: Done, Partial, Superseded, Not started, No evidence. Dates come from run folder names in `experiments/runs/` or git history; "run NN" refers to [experiments/REGISTRY.md](../experiments/REGISTRY.md). The deliverable checkboxes in the sections above are not updated; this table is the status record.
 
-| Milestone | Status | Date completed | Notes |
-|-----------|--------|---------------|-------|
-| M1.1 | ☐ Not started | — | — |
-| M1.2 | ☐ Not started | — | — |
-| M1.3 | ☐ Not started | — | — |
-| M1.4 | ☐ Not started | — | — |
-| M3.1 | ☐ Not started | — | — |
-| M3.2 | ☐ Not started | — | — |
-| M3.3 | ☐ Not started | — | — |
-| M3.4 | ☐ Not started | — | — |
-| M3.5 | ☐ Not started | — | — |
-| M3.6 | ☐ Not started | — | — |
-| M3.7 | ☐ Not started | — | — |
-| M3.8 | ☐ Not started | — | — |
-| M6.1 | ☐ Not started | — | — |
-| M6.2 | ☐ Not started | — | — |
-| M6.3 | ☐ Not started | — | — |
-| M6.4 | ☐ Not started | — | — |
-| M6.5 | ☐ Not started | — | — |
-| M6.6 | ☐ Not started | — | — |
-| M6.7 | ☐ Not started | — | — |
-| M6.8 | ☐ Not started | — | — |
-| M12.1 | ☐ Not started | — | — |
-| M12.2 | ☐ Not started | — | — |
-| M12.3 | ☐ Not started | — | — |
-| M12.4 | ☐ Not started | — | — |
-| M12.5 | ☐ Not started | — | — |
-| M12.6 | ☐ Not started | — | — |
-| M12.7 | ☐ Not started | — | — |
-| M12.8 | ☐ Not started | — | — |
+| Milestone | Status | Date | Evidence and notes |
+|-----------|--------|------|--------------------|
+| M1.1 | Done | 2026-06-15 | Docs pack committed 2026-06-07; `requirements.txt` added 2026-06-15. Team review of the docs pack is not recorded. |
+| M1.2 | Partial | — | `docs/annotated_bibliography.md` is a placeholder (repeated stub entries), not a 20-paper survey. The verified literature scan is [novelty_and_next_experiments.md](./research/novelty_and_next_experiments.md) and [manuscript/references.md](./manuscript/references.md). |
+| M1.3 | Done | 2026-11-19 | Runs 01-02 built and packaged the v2.1 tables with chromosome-holdout split. The earlier "K562" tables were T-cell elements and are not used. |
+| M1.4 | Superseded | 2026-11-19 | The legacy `exp_001` baseline is unreliable; run 03 (LR, RF, XGBoost on k-mers) replaces it. |
+| M3.1 | Done | 2026-11-19 | Run 03. |
+| M3.2 | Partial | 2026-11-19 | CNN filter-to-JASPAR matching under FDR control is run 10; a top-20 k-mer-to-JASPAR overlap table is not recorded in the repo. |
+| M3.3 | Partial | 2026-11-19 | Multiclass SHAP is run 12; the five force plots in the criterion are not verified. |
+| M3.4 | Done, criterion not met | 2026-11-19 | Run 03 compared negative strategies; AUROC is not stable across them (random 0.93-0.96 vs GC-matched 0.82-0.87), so the "Δ < 0.05" gate fails. This was the central finding, not a defect. |
+| M3.5 | Done | 2026-11-20 | k-mer sweep in run 03; 8-mer and spaced k-mers in run 15 (6-mers remain best). |
+| M3.6 | Partial | 2026-11-19 | CpG ablation is run 05 and repeat control is run 08; the original E2 feature-group ablation (k-mer, +GC, +motif) is not recorded. |
+| M3.7 | Superseded | — | `docs/gate_1_to_2.md` records "approved" without a date and was written on legacy results. It was not re-assessed on the v2.1 tables. |
+| M3.8 | Superseded | — | `docs/phase1_internal_report.md` reports legacy numbers (chr22 table). The current Phase 1 write-up is `docs/results/phase1_unified_baselines.md`. |
+| M6.1 | Done | 2026-11-19 | Runs 06 (epoch-capped) and 07 (tuned) on Kaggle GPU. |
+| M6.2 | Done, interpretation limited | 2026-11-19 | Run 10: 16 of 3,699 filters (0.4%) match a JASPAR motif at q < 0.05, so the numeric "≥ 3 filters" criterion is met, but this does not support a motif-discovery claim (see run 20 for matcher sensitivity). |
+| M6.3 | Partial | 2026-12-03 | CNN attribution is used in run 25; a saliency gallery for 100+ test regions is not recorded. |
+| M6.4 | Done | 2026-11-19 | Runs 03-04 (cross-biosample transfer; T cell, K562, GM12878). HepG2 was not used. |
+| M6.5 | Done | 2026-11-19 | Run 12 (PLS / pELS / dELS multiclass) replaces the planned enhancer-vs-promoter classifier. |
+| M6.6 | Partial | 2026-11-20 | Accuracy comparisons are in runs 07, 09, 11, 13 and 23; a single trade-off document is not recorded. |
+| M6.7 | Superseded | — | Gate 2→3 outcome is not recorded in the repo; foundation-model work is held back by decision. |
+| M6.8 | Done | 2026-12-06 | Manuscript drafts (introduction, methods, results, abstract, discussion, related work) are in `docs/manuscript/`; they are drafts for author review. |
+| M12.1 | Not started | — | Held back by decision (planning only, W4.1). Legacy embedding experiments `exp_008` and `exp_009` are not reproducible and are not cited. |
+| M12.2 | Not started | — | Depends on M12.1. |
+| M12.3 | Partial | 2026-12-06 | First drafts of all sections exist; they need author review (`docs/manuscript/README.md`). |
+| M12.4 | Partial | — | Hugging Face model repositories exist and each card states its licence and limitations (README); a model card for a single "best model" is not recorded. |
+| M12.5 | Partial | — | README, MIT `LICENSE`, `requirements.txt` and `CONTRIBUTING.md` exist. <!-- TODO(verify): confirm the GitHub repository visibility and the release date. --> |
+| M12.6 | Not started | — | No submission or preprint is recorded in the repo. |
+| M12.7 | No evidence | — | No demo or visualisation tool is recorded. |
+| M12.8 | Partial | — | `docs/12-contributor-onboarding.md` and `CONTRIBUTING.md` exist; verification with a new team member is not recorded. |
 
 ---
 
-*End of Document 10 — Roadmap and Milestones*  
-*Next: [11 — Glossary & Project Memory](./11-glossary-project-memory.md)*
+*End of Document 10 — Roadmap and Milestones*
+
+Next: [11 — Glossary & Project Memory](./11-glossary-project-memory.md)

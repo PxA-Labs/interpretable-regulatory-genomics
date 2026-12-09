@@ -1,20 +1,38 @@
-# 01 — Project Charter
+# 01 - Project Charter
 
-## Interpretable Machine Learning for Discovering Hidden Regulatory Switches in Non-Coding DNA
+Purpose: define the problem, vision, goals, non-goals, constraints and governance of the Interpretable Regulatory Genomics project.
 
 | Field | Value |
 |-------|-------|
+| Status | Living document. Original charter text is preserved; goal status notes added 2026-12-09 |
+| Version | 1.0 (status notes added 2026-12-09) |
+| Last reviewed | 2026-12-09 |
+| Owner | Project maintainers |
+| Scope | Project problem statement, goals and non-goals, constraints, stakeholders and scope lock |
 | Document ID | CHARTER-001 |
-| Version | 1.0 |
-| Status | Active |
 | Created | 2026-06-07 |
 | Related docs | [PRD](./02-product-requirements-document.md), [Technical Design](./03-technical-design-document.md), [Glossary](./11-glossary-project-memory.md) |
+
+> **Current state (2026-12-09).** Runs 01-33 are complete and published; see [experiments/REGISTRY.md](../experiments/REGISTRY.md) (authoritative) and [docs/results/](./results/). The project's working question has narrowed to shortcut-controlled evaluation of sequence models on ENCODE cCREs (see the [README](../README.md)). Language-model and foundation-model work is deliberately on hold and has not been started. Where this charter disagrees with the registry, the registry wins.
+
+## Contents
+
+1. [Problem Statement](#1-problem-statement)
+2. [Vision](#2-vision)
+3. [Mission](#3-mission)
+4. [Goals and Non-Goals](#4-goals-and-non-goals)
+5. [Stakeholders](#5-stakeholders)
+6. [Long-Term Impact](#6-long-term-impact)
+7. [Project Constraints](#7-project-constraints)
+8. [Success Criteria (Summary)](#8-success-criteria-summary)
+9. [Governance](#9-governance)
+10. [Scope Lock Statement](#10-scope-lock-statement)
 
 ---
 
 ## 1. Problem Statement
 
-The human genome is approximately 3.2 billion base pairs long, yet only about 1.5–2% encodes proteins. The remaining ~98% — the non-coding genome — contains regulatory elements (enhancers, promoters, silencers, insulators) that control when, where, and how genes are expressed. Many disease-associated genetic variants identified by genome-wide association studies (GWAS) fall in non-coding regions, yet we lack systematic, interpretable methods to understand which non-coding sequences act as regulatory "switches" and why.
+The human genome is approximately 3.2 billion base pairs long, yet only about 1.5-2% encodes proteins. The remaining ~98% — the non-coding genome — contains regulatory elements (enhancers, promoters, silencers, insulators) that control when, where, and how genes are expressed. Many disease-associated genetic variants identified by genome-wide association studies (GWAS) fall in non-coding regions, yet we lack systematic, interpretable methods to understand which non-coding sequences act as regulatory "switches" and why.
 
 Current computational approaches face a tension:
 
@@ -57,11 +75,22 @@ Develop and maintain an interpretable machine learning pipeline that:
 | G5 | Publish reproducible experiment artifacts | All experiments tracked with logged hyperparameters, metrics, and versioned data references |
 | G6 | Create a research-ready codebase | Modular code with tests, documentation, and clear contribution guidelines |
 
+**Status of goals (2026-12-09).** Verified against the [registry](../experiments/REGISTRY.md) and [results](./results/):
+
+| ID | Status | Evidence |
+|----|--------|----------|
+| G1 | Met on full test sets, not on composition-matched sets | AUROC 0.82-0.87 with GC-matched negatives (0.93-0.96 with random negatives); matching on GC and CpG lowers AUROC by a further 0.09-0.17 ([run 03](./results/phase1_unified_baselines.md), [run 05](./results/cpg_ablation.md)) |
+| G2 | Partly met | Per-model and class-level importance and SHAP exist ([run 12](./results/multiclass_shap.md)); per-region attribution for every test region is not verified. <!-- TODO(verify): confirm whether per-region attribution is produced for every test region --> |
+| G3 | Not met as written | 0.4% of CNN filters match JASPAR motifs under FDR control, and the planted-motif calibration shows this rules out only strong, frequent motifs ([run 10](./results/motif_fdr.md), [run 20](./results/planted_motif_w13.md)). A top-10 k-mer/motif overlap analysis against JASPAR/HOCOMOCO was not verified. <!-- TODO(verify): confirm whether the top-10 motif overlap criterion was ever measured --> |
+| G4 | Met | Runs execute as Kaggle notebooks on free-tier T4 GPU or CPU ([README](../README.md)) |
+| G5 | Met | Every run has `run.yaml`, a log, a results write-up and a registry row; artefacts are published on Hugging Face ([README](../README.md)) |
+| G6 | Partly met | `src/` modules, `tests/` and [CONTRIBUTING.md](../CONTRIBUTING.md) exist; test coverage and documentation completeness are not assessed here. <!-- TODO(verify): assess test coverage --> |
+
 ### 4.2 Non-Goals (Explicit Exclusions)
 
 | ID | Non-Goal | Rationale |
 |----|----------|-----------|
-| NG1 | Train a genomic foundation model from scratch | Requires compute far beyond student-accessible infrastructure |
+| NG1 | Train a genomic foundation model from scratch | Requires compute far beyond student-accessible infrastructure. Language-model probes and fine-tuning are also on hold by decision (not started) |
 | NG2 | Build a medical diagnostic product | No clinical validation pathway; regulatory and ethical barriers |
 | NG3 | Perform wet-lab experimental validation | No lab access; computational prediction only |
 | NG4 | Create a universal genome understanding system | Scope is limited to non-coding regulatory prediction |
@@ -100,6 +129,8 @@ If successful, this project:
 
 ### 7.1 Compute Constraints
 
+Note: the Kaggle quotas below were written in 2026-06 and have not been re-checked. <!-- TODO(verify): confirm current Kaggle GPU quota, RAM, disk, session limits and TPU availability -->
+
 > **Critical constraint.** This shapes every technical decision.
 
 | Resource | Available | Limit |
@@ -136,6 +167,8 @@ If successful, this project:
 
 ### 7.5 Timeline Constraints
 
+These targets are the original plan. They are not tracked against actual dates here; see [Roadmap & Milestones](./10-roadmap-milestones.md) for the current plan.
+
 - Initial working baseline: within 3 months.
 - Research-grade results: within 6 months.
 - Publication-ready work: within 12 months.
@@ -152,13 +185,13 @@ If successful, this project:
 | 6 months | Multi-model comparison complete; interpretability report generated; draft research write-up |
 | 12 months | Platform extensible; potential publication submitted; documented for handoff |
 
-Detailed milestones are in [Document 10 — Roadmap & Milestones](./10-roadmap-milestones.md).
+Detailed milestones are in [Document 10 - Roadmap & Milestones](./10-roadmap-milestones.md). A draft manuscript is in [docs/manuscript/](./manuscript/).
 
 ---
 
 ## 9. Governance
 
-- **Scope changes** require documented justification and team consensus (see [Glossary — Scope Lock](./11-glossary-project-memory.md)).
+- **Scope changes** require documented justification and team consensus (see [Glossary - Scope Lock](./11-glossary-project-memory.md)).
 - **Model upgrades** beyond lightweight architectures must pass decision gates defined in [Modeling Roadmap](./06-modeling-roadmap.md).
 - **Data additions** must be reviewed for licensing, size, and relevance before integration.
 - **Claims** in any report or publication must distinguish between computational prediction and biological causality.
@@ -181,5 +214,4 @@ This section is canonical. It must be preserved and referenced in all project do
 
 ---
 
-*End of Document 01 — Project Charter*
-*Next: [02 — Product Requirements Document](./02-product-requirements-document.md)*
+End of Document 01 - Project Charter. Next: [02 - Product Requirements Document](./02-product-requirements-document.md).

@@ -1,0 +1,8 @@
+run_id: 20261211_irg-35b-caduceus-hf-jobs-test
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace)
+kind: install and plumbing smoke on random DNA (256 random 1,000 bp windows, no project data); not a result
+model: kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16 @ b0477522ac5d044ad03578aa724ec8e4bdbd405b
+pins: mamba-ssm==1.2.0.post1, causal-conv1d==1.2.0.post2, transformers==4.44.2, torch 2.2.0
+jobs: [6b1b25bc1d2c2e31c0b2e1b9 (failed: causal-conv1d 1.1.3.post1 too old for mamba-ssm 1.2.0.post1), 6b1b26901d2c2e31c0b2e5b3 (identical rerun, my sed edit had not applied), 6b1b26c01d2c2e31c0b2e68a (COMPLETED)]
+result: {pip_rc: 0, install_s: 22, dim: 256, nan: 0, sec_per_window: 0.0289, peak_gpu_gib: 0.63}
+note: 0.0289 s per window on random sequence includes warm-up; scaled to 328,505 windows that is about 9,500 s (2.6 h, roughly $1 at the listed t4-small rate). Estimate only, to be replaced by the measured stage 1 time. Resolves the Kaggle mamba-ssm build failure from notebook 35: Caduceus runs on HF Jobs with these pins. Credits used: about three short T4 jobs (a few cents each); exact amount to be read from the billing page.

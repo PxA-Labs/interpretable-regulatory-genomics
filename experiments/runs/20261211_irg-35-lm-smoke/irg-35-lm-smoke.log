@@ -1,0 +1,68 @@
+[{"stream_name":"stderr","time":6.899436311,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.899502397,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.899509033,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.899512726,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.452696293,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.452726225,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.452731181,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.452740664,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.207487851,"data":"device cuda Tesla T4 torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":17.816143006,"data":"windows 1024 1024 lengths [1000.0, 1000.0]\n"}
+,{"stream_name":"stderr","time":33.907984743,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":33.908006906,"data":"\n"}
+,{"stream_name":"stderr","time":33.908011138,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":36.813842907,"data":"[transformers] \u001b[1mHyenaDNAModel LOAD REPORT\u001b[0m from: LongSafari/hyenadna-small-32k-seqlen-hf\n"}
+,{"stream_name":"stderr","time":36.813872645000004,"data":"Key            | Status     |  | \n"}
+,{"stream_name":"stderr","time":36.813878577,"data":"---------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":36.813882935,"data":"lm_head.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":36.813887521,"data":"\n"}
+,{"stream_name":"stderr","time":36.813892027,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":36.813896017,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":36.813900265,"data":"\n"}
+,{"stream_name":"stderr","time":36.813903994,"data":"[transformers] \u001b[1mHyenaDNAModel LOAD REPORT\u001b[0m from: LongSafari/hyenadna-small-32k-seqlen-hf\n"}
+,{"stream_name":"stderr","time":36.81390812,"data":"Key            | Status     |  | \n"}
+,{"stream_name":"stderr","time":36.813911858,"data":"---------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":36.813915649,"data":"lm_head.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":36.81391948,"data":"\n"}
+,{"stream_name":"stderr","time":36.813929841,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":36.813933651,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":37.108536478,"data":"[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!\n"}
+,{"stream_name":"stderr","time":37.108568107,"data":"\n"}
+,{"stream_name":"stderr","time":37.108572444,"data":"[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!\n"}
+,{"stream_name":"stdout","time":46.535730833,"data":"hyenadna_small_32k {\n"}
+,{"stream_name":"stdout","time":46.535768247,"data":" \"repo\": \"LongSafari/hyenadna-small-32k-seqlen-hf\",\n"}
+,{"stream_name":"stdout","time":46.535794497,"data":" \"revision\": \"8fe770c78eb13fe33bf81501612faeddf4d6f331\",\n"}
+,{"stream_name":"stdout","time":46.53579932,"data":" \"status\": \"PASS\",\n"}
+,{"stream_name":"stdout","time":46.535815559,"data":" \"load_seconds\": 2.8,\n"}
+,{"stream_name":"stdout","time":46.53581926,"data":" \"n_params\": 3277568,\n"}
+,{"stream_name":"stdout","time":46.535822395,"data":" \"embedding_dim\": 256,\n"}
+,{"stream_name":"stdout","time":46.535825909,"data":" \"nan_count\": 0,\n"}
+,{"stream_name":"stdout","time":46.535829913,"data":" \"seconds_per_window\": 0.004509316175244749,\n"}
+,{"stream_name":"stdout","time":46.535833945,"data":" \"peak_gpu_gib\": 1.25,\n"}
+,{"stream_name":"stdout","time":46.535837403,"data":" \"extrapolated_seconds_all_windows\": 1481,\n"}
+,{"stream_name":"stdout","time":46.535841189,"data":" \"sanity_probe_auroc_NOT_A_RESULT\": 0.8253,\n"}
+,{"stream_name":"stdout","time":46.53584504,"data":" \"random_init_control_loads\": true,\n"}
+,{"stream_name":"stdout","time":46.535848827,"data":" \"random_init_params\": 3277568\n"}
+,{"stream_name":"stdout","time":46.535852985,"data":"}\n"}
+,{"stream_name":"stderr","time":51.629314936,"data":"[transformers] Encountered exception while importing mamba_ssm: No module named 'mamba_ssm'\n"}
+,{"stream_name":"stderr","time":51.629354515,"data":"\n"}
+,{"stream_name":"stderr","time":51.62935844,"data":"[transformers] Encountered exception while importing mamba_ssm: No module named 'mamba_ssm'\n"}
+,{"stream_name":"stdout","time":51.63217849,"data":"caduceus_ph_131k {\n"}
+,{"stream_name":"stdout","time":51.632197967,"data":" \"repo\": \"kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16\",\n"}
+,{"stream_name":"stdout","time":51.632202637,"data":" \"revision\": \"b0477522ac5d044ad03578aa724ec8e4bdbd405b\",\n"}
+,{"stream_name":"stdout","time":51.632206133,"data":" \"status\": \"FAILED\",\n"}
+,{"stream_name":"stdout","time":51.632209432,"data":" \"pip_mamba_seconds\": 5,\n"}
+,{"stream_name":"stdout","time":51.632212961,"data":" \"pip_mamba_returncode\": 1,\n"}
+,{"stream_name":"stdout","time":51.632217222,"data":" \"pip_mamba_tail\": \"  error: subprocess-exited-with-error\\n  \\n  \\u00d7 Getting requirements to build wheel did not run successfully.\\n  \\u2502 exit code: 1\\n  \\u2570\\u2500\u003e No available output.\\n  \\n  note: This error originates from a subprocess, and is likely not a problem with pip.\\nERROR: Failed to build 'mamba-ssm' when getting requirements to build wheel\\n\",\n"}
+,{"stream_name":"stdout","time":51.632223463,"data":" \"error\": \"ImportError('This modeling file requires the following packages that were not found in your environment: mamba_ssm. Run `pip install mamba_ssm`')\"\n"}
+,{"stream_name":"stdout","time":51.632227336,"data":"}\n"}
+,{"stream_name":"stdout","time":51.633239935,"data":"SMOKE VERDICTS: {'hyenadna_small_32k': 'PASS', 'caduceus_ph_131k': 'FAILED'} runtime 36 s\n"}
+,{"stream_name":"stderr","time":57.208272108,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":57.20831819,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":57.350772287,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":57.350797861,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":58.064455004,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":58.154152709,"data":"[NbConvertApp] Writing 189553 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":60.616743143,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":61.182328511,"data":"[NbConvertApp] Writing 453804 bytes to __results__.html\n"}
+]

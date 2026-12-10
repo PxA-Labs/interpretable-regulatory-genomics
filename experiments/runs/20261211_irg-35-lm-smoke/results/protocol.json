@@ -1,0 +1,35 @@
+{
+ "models": {
+  "hyenadna_small_32k": {
+   "repo": "LongSafari/hyenadna-small-32k-seqlen-hf",
+   "revision": "8fe770c78eb13fe33bf81501612faeddf4d6f331",
+   "status": "PASS",
+   "load_seconds": 2.8,
+   "n_params": 3277568,
+   "embedding_dim": 256,
+   "nan_count": 0,
+   "seconds_per_window": 0.004509316175244749,
+   "peak_gpu_gib": 1.25,
+   "extrapolated_seconds_all_windows": 1481,
+   "sanity_probe_auroc_NOT_A_RESULT": 0.8253,
+   "random_init_control_loads": true,
+   "random_init_params": 3277568
+  },
+  "caduceus_ph_131k": {
+   "repo": "kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16",
+   "revision": "b0477522ac5d044ad03578aa724ec8e4bdbd405b",
+   "status": "FAILED",
+   "pip_mamba_seconds": 5,
+   "pip_mamba_returncode": 1,
+   "pip_mamba_tail": "  error: subprocess-exited-with-error\n  \n  \u00d7 Getting requirements to build wheel did not run successfully.\n  \u2502 exit code: 1\n  \u2570\u2500> No available output.\n  \n  note: This error originates from a subprocess, and is likely not a problem with pip.\nERROR: Failed to build 'mamba-ssm' when getting requirements to build wheel\n",
+   "error": "ImportError('This modeling file requires the following packages that were not found in your environment: mamba_ssm. Run `pip install mamba_ssm`')",
+   "traceback_tail": "pretrained\n    model_class = get_class_from_dynamic_module(\n        class_ref, pretrained_model_name_or_path, code_revision=code_revision, **hub_kwargs, **kwargs\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/dynamic_module_utils.py\", line 611, in get_class_from_dynamic_module\n    final_module = get_cached_module_file(\n        repo_id,\n    ...<7 lines>...\n        repo_type=repo_type,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/dynamic_module_utils.py\", line 439, in get_cached_module_file\n    modules_needed = check_imports(resolved_module_file)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/dynamic_module_utils.py\", line 258, in check_imports\n    raise ImportError(\n    ...<2 lines>...\n    )\nImportError: This modeling file requires the following packages that were not found in your environment: mamba_ssm. Run `pip install mamba_ssm`\n"
+  }
+ },
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "smoke_windows": 2048,
+ "total_windows_planned": 328505,
+ "runtime_s": 36
+}

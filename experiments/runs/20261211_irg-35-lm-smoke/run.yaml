@@ -1,0 +1,18 @@
+run_id: 20261211_irg-35-lm-smoke
+kernel: purvanshj009/irg-35-lm-smoke
+kernel_version: 1
+notebook: kaggle/kernels/35-lm-smoke/35_lm_smoke.ipynb
+kind: smoke (stage 0 of the DNA language-model work); not an experiment, no result may be quoted from it
+inputs: [kernel_output:purvanshj009/irg-02-package-dataset (tcell_gc_matched.parquet)]
+models_tried: [LongSafari/hyenadna-small-32k-seqlen-hf @ 8fe770c78eb13fe33bf81501612faeddf4d6f331, kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16 @ b0477522ac5d044ad03578aa724ec8e4bdbd405b]
+accelerator: Tesla T4, torch 2.11.0+cu130
+runtime_s: 36 (script timer; excludes start-up and model-repo download time outside the timer)
+verdicts: {hyenadna_small_32k: PASS, caduceus_ph_131k: FAILED}
+findings:
+  hyenadna: loads at the pinned revision; 256-dim mean-pooled embeddings; 0 NaNs; 0.0045 s per window; 1.25 GiB peak GPU memory; extrapolated 1,481 s for all 328,505 windows (limit 3,600 s). AutoModel parameter count 3,277,568 (the 4,069,168 on the model card counts the full checkpoint). Random-initialised control loads from config.
+  caduceus: FAILED. pip install of mamba-ssm and causal-conv1d returned code 1 after 5 s ("Failed to build 'mamba-ssm' when getting requirements to build wheel"); the model file then raised ImportError for mamba_ssm. Feasibility finding for this platform, not retried in this notebook.
+  sanity_probe: HyenaDNA logistic-regression AUROC 0.8253 on 1,024 train / 1,024 test windows is a plumbing check only (no rule, no claim; composition is not controlled here).
+results: experiments/runs/20261211_irg-35-lm-smoke/results/protocol.json
+local_files: results/protocol.json, irg-35-lm-smoke.log
+models_published: none
+note: language-model work approved by the project owner on 2026-12-11; plan is staged (0 smoke, 1 frozen-embedding probes, 2 stacking/complementarity test, 3 gate and debiasing). Nothing from this run is published to Hugging Face.

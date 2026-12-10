@@ -1,0 +1,57 @@
+# Plan: composition-controlled evaluation and gated mixture of frozen DNA models for cCRE classification
+
+Status: **planning document, not a result.** Nothing in section 4 has been run. Written 2026-12-11. Rules in section 5 are fixed before any stage 1 run; changes are made only as dated amendments.
+
+## 1. How far to trust section 2
+
+Prior-work notes were collected by four reading agents working from page text through summarising fetchers. PMC, bioRxiv and Nature pages were blocked in places, PDFs were not parsed, and parts of two papers (the tail of HetMoE, DART-Eval appendices) were not read. **Treat every entry as provisional until the paper's own tables have been read by a person.** "Not found" means not found in this reading, not that it does not exist.
+
+## 2. Prior work and what it leaves open (provisional)
+
+| Work | What it does | What it does not do |
+|---|---|---|
+| HetMoE, Mathematics 14(14):2489, 2026 | Gate over frozen CNN experts plus a fine-tuned DNABERT-6, for transcription-factor binding; GC- and repeat-matched negatives; entropy term against gate collapse | No composition term in the gate; no k-mer baseline; splits not stated as chromosome-held-out |
+| SPACE, arXiv 2506.01833 (ICML 2025 per its abstract page) | Mixture-of-experts layers inside one trained model; gate loss concerns species | Experts are not external frozen models; no k-mer baseline; no GC/CpG/repeat control found |
+| "What DNA Foundation Models Learn Beyond Sequence Composition", arXiv 2610.15711 (NeurIPS 2026 E&D per its abstract) | Frozen HyenaDNA, Caduceus, DNABERT-2, NTv3, Evo2 against 6-mer composition; tests concatenating 6-mers with embeddings | Generic benchmark sets, not cCRE; no chromosome-held-out splits; no tuned XGBoost; no stacking |
+| DART-Eval, arXiv 2412.05430 | ENCODE cCRE tasks against shuffled or GC-matched backgrounds; finds no consistent LM advantage | No tuned k-mer baseline; no ensembling |
+| Feng et al., Nature Communications 16:10780, 2025 | 57 classification datasets with frozen embeddings; mean pooling best | No composition control; no k-mer baseline; ensembling only as future work |
+
+Not read: GROVER's GC statements (full text blocked). Do not cite them.
+
+**Open, to our knowledge:** (i) frozen DNA models against tuned k-mer models on cCRE labels with GC, CpG and repeat matched, chromosome-held-out test sets; (ii) a gate trained to ignore composition, compared across ways of doing so.
+
+## 3. Models
+
+| Wave | Model | Licence seen | Note |
+|---|---|---|---|
+| 1 | HyenaDNA small-32k, rev 8fe770c7 | BSD-3-Clause | Passed notebook 35 smoke |
+| 1 | Caduceus ph 131k, rev b0477522 | Apache-2.0 | Needs mamba-ssm 1.2.0.post1 and causal-conv1d 1.2.0.post2; runs on HF Jobs (run 35b), not on Kaggle |
+| 1 | Mistral-DNA 138M hg38 | Apache-2.0 | Not yet smoke-tested; pin a revision first |
+| 2 | DNABERT-2, DNABERT-S | Apache-2.0 per GitHub / card | Repo tags missing for DNABERT-2; confirm before use |
+| out | Nucleotide Transformer | CC BY-NC-SA 4.0 / custom non-commercial | Excluded |
+| out | Evo 2 1B | Apache-2.0 | Reported to need Hopper GPUs |
+| out | Caduceus 1k repos, GENA-LM | no licence tag | GENA-LM is also T2T, not hg38 |
+
+All models run repository code (trust_remote_code); pin exact revisions. HyenaDNA and Caduceus were pretrained on hg38 including chr19-22, which are our test chromosomes. Overlap for every model must be stated in any write-up; chromosome splits of each model are UNVERIFIED.
+
+## 4. Stages
+
+- **Stage 0 (done):** load and cost smoke, notebooks 35 and 35b.
+- **Stage 1a (HF Jobs, GPU):** embed all 328,505 windows with each model (mean-pooled last hidden state), plus a random-initialised copy of each as control. Output to a private HF repo.
+- **Stage 1b (small):** probes and baselines, rules in section 5.
+- **Stage 2:** stacking and complementarity of experts (6-mer XGBoost, CNN, each LM), including the 6-mer-plus-embedding baseline.
+- **Stage 3, only if stage 2 shows gain:** gated mixture with three composition controls compared against no control: (a) gate learns the residual of a composition-only model; (b) gradient-reversal penalty on GC/CpG bins; (c) training on data resampled to make label and GC independent. HetMoE's entropy term is an option against gate collapse. Report where the gate trusts each expert by GC and CpG bin.
+
+## 5. Stage 1 precommitted design
+
+Data: GC-matched tables from notebook 02 (PxALabs/irg-lm-windows); train chr1-14,X,Y, validation chr15-18, test chr19-22 touched once. Primary metric: test AUROC on the GC+CpG 8x8 matched set (matching code identical to notebooks 05-07), per biosample, with window-bootstrap 95% CI.
+
+Same learner and budget for all feature sets: XGBoost, 32 random-search trials as in notebook 33, selected on validation. Feature sets: (a) 6-mer frequencies; (b) LM embedding; (c) 6-mer plus LM embedding; (d) GC and CpG o/e only (composition floor); (e) embedding of the random-initialised copy.
+
+- **Gain G** = AUROC(c) minus AUROC(a), per model and biosample.
+- **H1 for a model:** the lower 95% bound of G is above 0 in at least 2 of 3 biosamples, and the pretrained embedding beats its random-initialised control (b minus e, same rule).
+- **H0 otherwise.** A model failing H1 is reported as adding nothing over 6-mers at matched composition.
+- Reported, no rule: ridge decodability of GC and CpG o/e from each embedding (validation fit, test R2); embedding AUROC on the unmatched test set; seconds and cost per run.
+- Stage 2 proceeds only if at least one model meets H1. If none does, that is the finding.
+
+Cost estimate (unmeasured): about 0.4 GPU-h for HyenaDNA-small, about 2.6 GPU-h for Caduceus from the 35b test; at $0.40-1.00 per hour of t4/l4 hardware, roughly $10-20 for the wave 1 models including controls. Credits expire 2026-12-25.

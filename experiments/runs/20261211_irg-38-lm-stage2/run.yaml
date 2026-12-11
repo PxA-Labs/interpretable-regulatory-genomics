@@ -1,0 +1,13 @@
+run_id: 20261211_irg-38-lm-stage2
+platform: Hugging Face Jobs (t4-small, one job per biosample); script stage2.py in this folder
+kind: experiment (stage 2); design and rule precommitted in docs/research/lm_mixture_plan.md section 6 before any run
+experts: E1 6-mer XGBoost, E2 CNN (notebook 33 cnn_conv space, 32 trials), E3 HyenaDNA-embedding XGBoost, E4 Caduceus-embedding XGBoost; combiners fitted on validation chromosomes only
+jobs: {tcell: 6b1c2690cc12545d65616700, k562: 6b1c26b283f78225c49d0297, gm12878: 6b1c26d5cc12545d6561688d}
+primary_C2_minus_C1_cluster: {tcell: [0.0024, 0.0008, 0.0042], k562: [0.0007, -0.0014, 0.0026], gm12878: [0.0011, -0.0002, 0.0024]}   # point, lo, hi
+biosamples_with_lower_bound_above_0: 1
+verdict_by_precommitted_rule: H0
+secondary: {C2_minus_C4_cluster_point: [0.0100, 0.0030, 0.0188], C3_average_minus_C1_point: [-0.0295, -0.0145, -0.0234], C2_minus_C1_heldout_intervals_point: [0.0024, 0.0001, 0.0006]}
+matched_auc: {E1_6mer: [0.7407, 0.7694, 0.7550], E2_cnn: [0.7698, 0.7858, 0.7839], C1_stack_without_LM: [0.7757, 0.7909, 0.7928], C2_stack_with_LM: [0.7782, 0.7916, 0.7939]}
+reading: language-model experts add at most 0.002 AUROC to a stack of 6-mer and CNN experts and the interval excludes 0 in one biosample only; stage 3 (composition-free gate) is not started, as the precommitted rule requires. Stacking with trained weights beats a plain average (the plain average hurts) and beats the single 6-mer + embedding model.
+results: experiments/runs/20261211_irg-38-lm-stage2/results/
+limitations: base experts and the stacker both use the validation chromosomes (experts selected on them, stacker fitted on them), so the stack's inputs are mildly optimistic on validation but test chromosomes are untouched; single embedding set; pretraining overlap for HyenaDNA and Caduceus (see 37c); window-based GC terciles reported, no gate trained

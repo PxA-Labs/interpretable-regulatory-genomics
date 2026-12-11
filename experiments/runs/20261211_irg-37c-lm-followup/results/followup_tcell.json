@@ -1,0 +1,116 @@
+{
+ "biosample": "tcell",
+ "exploratory": true,
+ "matched_test_in_pretraining_heldout_intervals": 2472,
+ "heldout_note": "intervals from sequences_human.bed split valid/test; meaningful for HyenaDNA and Caduceus only (Mistral-DNA split not stated)",
+ "n_clusters_matched_test": 4593,
+ "a_6mer": {
+  "val_auc": 0.8982281795770379,
+  "matched_auc": 0.7406740391187862
+ },
+ "hyenadna_small": {
+  "c_6mer_emb": {
+   "val_auc": 0.9012302241797632,
+   "matched_auc": 0.7521456584523695
+  },
+  "c_rand_6mer_random_emb": {
+   "val_auc": 0.8991660095649002,
+   "matched_auc": 0.7498490061650356
+  },
+  "G_c_minus_a_cluster": {
+   "point": 0.011471619333583316,
+   "lo": 0.004626749771452135,
+   "hi": 0.019894554268920256
+  },
+  "G_c_minus_a_window": {
+   "point": 0.011471619333583316,
+   "lo": 0.0065205413876724735,
+   "hi": 0.016551811803840435
+  },
+  "R_c_minus_crand_cluster": {
+   "point": 0.002296652287333889,
+   "lo": -0.0031441976968286543,
+   "hi": 0.007579188318655164
+  },
+  "G_c_minus_a_heldout_intervals_cluster": {
+   "point": 0.011153144093252965,
+   "lo": 0.0015307818696968956,
+   "hi": 0.020167501505878423
+  },
+  "crand_minus_a_cluster": {
+   "point": 0.009174967046249427,
+   "lo": 0.0031007763254610548,
+   "hi": 0.016938470573408512
+  }
+ },
+ "caduceus_ph": {
+  "c_6mer_emb": {
+   "val_auc": 0.9071946067809223,
+   "matched_auc": 0.7681874395565104
+  },
+  "c_rand_6mer_random_emb": {
+   "val_auc": 0.8982368359386568,
+   "matched_auc": 0.7473458125994704
+  },
+  "G_c_minus_a_cluster": {
+   "point": 0.02751340043772421,
+   "lo": 0.020651563153836476,
+   "hi": 0.03510293700384121
+  },
+  "G_c_minus_a_window": {
+   "point": 0.02751340043772421,
+   "lo": 0.02194675690185251,
+   "hi": 0.033002420017605935
+  },
+  "R_c_minus_crand_cluster": {
+   "point": 0.02084162695703995,
+   "lo": 0.014582046418475329,
+   "hi": 0.027519607030520168
+  },
+  "G_c_minus_a_heldout_intervals_cluster": {
+   "point": 0.028213820863548622,
+   "lo": 0.018110867003318036,
+   "hi": 0.039676590489892916
+  },
+  "crand_minus_a_cluster": {
+   "point": 0.006671773480684262,
+   "lo": 0.001247649577863802,
+   "hi": 0.013368263701204785
+  }
+ },
+ "mistral_dna": {
+  "c_6mer_emb": {
+   "val_auc": 0.8944880910536124,
+   "matched_auc": 0.7371416742136089
+  },
+  "c_rand_6mer_random_emb": {
+   "val_auc": 0.8934754346942008,
+   "matched_auc": 0.7302667059701553
+  },
+  "G_c_minus_a_cluster": {
+   "point": -0.0035323649051772765,
+   "lo": -0.008550601939771913,
+   "hi": 0.0023624878136805742
+  },
+  "G_c_minus_a_window": {
+   "point": -0.0035323649051772765,
+   "lo": -0.007285023472492233,
+   "hi": 0.00026204914103322827
+  },
+  "R_c_minus_crand_cluster": {
+   "point": 0.006874968243453572,
+   "lo": 0.003018857744186626,
+   "hi": 0.010803884262315197
+  },
+  "G_c_minus_a_heldout_intervals_cluster": {
+   "point": -0.001048205676154823,
+   "lo": -0.00733047967312585,
+   "hi": 0.005555167658324611
+  },
+  "crand_minus_a_cluster": {
+   "point": -0.010407333148630848,
+   "lo": -0.014631739072351647,
+   "hi": -0.005947900314066502
+  }
+ }
+}

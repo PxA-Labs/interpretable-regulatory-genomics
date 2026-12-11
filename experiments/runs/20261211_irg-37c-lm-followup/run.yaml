@@ -1,0 +1,10 @@
+run_id: 20261211_irg-37c-lm-followup
+platform: Hugging Face Jobs (t4-small, one job per biosample); script probe2.py in this folder
+kind: EXPLORATORY follow-up to 37b; not precommitted, not part of any rule
+adds: paired cluster bootstrap (8-mer Jaccard clusters, tau 0.2, from PxALabs/irg-cluster-assignments); control c_rand = 6-mer + embedding of the random-initialised copy; sensitivity on matched test windows inside sequences_human.bed valid/test intervals (HyenaDNA and Caduceus pretraining; checkpoint use of that file UNVERIFIED; Mistral-DNA split not stated)
+jobs: {tcell: 6b1c15d6cc12545d6560fd95, k562: 6b1c15f8cc12545d6560fe8d, gm12878: 6b1c161c83f78225c49c980b}
+gain_c_minus_a_cluster_point: {hyenadna_small: [0.0115, 0.0084, 0.0112], caduceus_ph: [0.0275, 0.0192, 0.0201], mistral_dna: [-0.0035, -0.0062, -0.0048]}   # tcell, k562, gm12878; point estimates equal 37b, so the search is reproducible here
+pretrained_minus_random_with_6mer: {hyenadna_small: [0.0023, 0.0041, 0.0081], caduceus_ph: [0.0208, 0.0167, 0.0177], mistral_dna: [0.0069, 0.0030, 0.0058]}
+reading: Caduceus gain survives the cluster bootstrap in all three biosamples, clearly exceeds the random-embedding control, and is unchanged on windows outside the pretraining train intervals. HyenaDNA's gain is mostly reproduced by a random embedding in T cell and K562 (difference intervals include 0). Mistral-DNA adds nothing.
+results: experiments/runs/20261211_irg-37c-lm-followup/results/
+limitations: single embedding set and search per feature set; bed-file overlap analysis assumes the file produced the released checkpoints; held-out subset is half or less of the matched test windows

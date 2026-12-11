@@ -27,7 +27,7 @@ api = HfApi(token=tok_hf)
 
 if cfg["pip"]:
     r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-build-isolation", *cfg["pip"]], capture_output=True, text=True)
-    print("pip rc", r.returncode, r.stderr[-300:])
+    print("pip rc", r.returncode, r.stderr[-3000:], flush=True)
     assert r.returncode == 0
 from transformers import AutoConfig, AutoModel, AutoTokenizer
 
@@ -61,7 +61,8 @@ for b in bios:
     torch.cuda.reset_peak_memory_stats()
     for i in range(0, len(seqs), cfg["bs"]):
         enc = tok(seqs[i:i + cfg["bs"]], return_tensors="pt", padding=True, add_special_tokens=False)
-        ids, m = enc["input_ids"].to(dev), enc["attention_mask"].to(dev)
+        ids = enc["input_ids"].to(dev)
+        m = (enc["attention_mask"] if "attention_mask" in enc else torch.ones_like(enc["input_ids"])).to(dev)
         with torch.no_grad():
             h = model(input_ids=ids)
             h = h.last_hidden_state if hasattr(h, "last_hidden_state") else h[0]

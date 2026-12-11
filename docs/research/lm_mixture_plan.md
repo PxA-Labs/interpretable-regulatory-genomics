@@ -55,3 +55,29 @@ Same learner and budget for all feature sets: XGBoost, 32 random-search trials a
 - Stage 2 proceeds only if at least one model meets H1. If none does, that is the finding.
 
 Cost estimate (unmeasured): about 0.4 GPU-h for HyenaDNA-small, about 2.6 GPU-h for Caduceus from the 35b test; at $0.40-1.00 per hour of t4/l4 hardware, roughly $10-20 for the wave 1 models including controls. Credits expire 2026-12-25.
+
+## 6. Stage 1 outcome and stage 2 precommitted design (added 2026-12-11, after stage 1b, before any stage 2 run)
+
+**Stage 1 outcome (record: `experiments/runs/20261211_irg-37b-lm-probes/`).** By the rule in section 5: HyenaDNA H1, Caduceus H1, Mistral-DNA H0. Gains of 6-mer+embedding over 6-mers on the matched test set were +0.008 to +0.012 (HyenaDNA) and +0.019 to +0.028 (Caduceus), with window-bootstrap lower bounds above 0 in all three biosamples; Mistral-DNA's were -0.006 to -0.004. GC and CpG o/e are almost fully decodable from HyenaDNA and Caduceus embeddings, also in the random-initialised copies. Stage 2 proceeds because at least one model met H1.
+
+**Known weaknesses, handled in stage 2 and in the exploratory follow-up (run 37c, not part of any rule):** window-only bootstrap (follow-up adds a cluster bootstrap); no "6-mer + random embedding" control (follow-up adds it); pretraining overlap with test chromosomes. For HyenaDNA and Caduceus, `sequences_human.bed` (the interval file their code points to; whether it produced the released checkpoints is UNVERIFIED) labels train, valid and test intervals; chr19, 20 and 22 contain both train and held-out intervals, chr21 is train only. Mistral-DNA states no split. The follow-up reports the gain on matched test windows lying inside valid/test intervals as a sensitivity analysis.
+
+**Stage 2 question.** Does a combination of experts that includes a language model beat the best combination of non-language-model experts, at matched composition?
+
+**Experts (all frozen after training on train chromosomes):** E1 tuned 6-mer XGBoost (stage 1b search, selected on validation); E2 tuned convolutional network (notebook 33 `cnn_conv` search space, 32 trials, selected on validation); E3 HyenaDNA-embedding model; E4 Caduceus-embedding model (each E3, E4 an XGBoost on the embedding alone, 32 trials, as feature set b). Mistral-DNA is excluded (H0).
+
+**Combiners (trained on validation chromosomes only, using expert outputs on validation windows; test chromosomes untouched until all choices are fixed):**
+- C0: best single non-LM expert (E1 or E2, chosen on validation).
+- C1: non-LM stack: logistic regression on logits of E1, E2.
+- C2: LM stack: logistic regression on logits of E1, E2, E3, E4.
+- C3: simple average of rank-normalised outputs of E1-E4 (no trained combiner).
+- C4: stage 1's best 6-mer+embedding concatenation model (feature set c; Caduceus unless validation says otherwise).
+Combiners see expert outputs only, no composition features.
+
+**Primary comparison:** matched-test AUROC of C2 minus C1, per biosample, with paired cluster-bootstrap 95% intervals (clusters from `PxALabs/irg-cluster-assignments`, tau 0.2, B=2000).
+- **H1 (stage 2):** the lower bound of C2 minus C1 is above 0 in at least 2 of 3 biosamples.
+- **H0 otherwise:** language-model experts add nothing to the non-LM stack at matched composition.
+- Secondary, no rule: C2 minus C4; C3 against C1; the same comparison restricted to windows inside pretraining valid/test intervals (HyenaDNA and Caduceus experts only; Mistral-DNA excluded); and which expert each stack weights, split by GC and CpG bin.
+- Stage 3 (composition-controlled gate) starts only if stage 2 is H1 and the C2 minus C1 gain is not confined to the pretraining-overlap windows; otherwise the finding is reported as it stands.
+
+**Cost note (estimate).** Expert E2 training is the new GPU cost; E1, E3, E4 reuse the stage 1b recipe. Roughly 1-2 GPU-hours per biosample at $0.40-$0.60/h. Credits expire 2026-12-25.

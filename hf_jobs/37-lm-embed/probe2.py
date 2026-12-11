@@ -96,16 +96,30 @@ cid = cl["cluster_tau0.2"].values[te][MK]
 ucl, inv = np.unique(cid, return_inverse=True)
 print("matched test windows", int(MK.sum()), "clusters", len(ucl), flush=True)
 
-def cluster_ci(pa, pb):  # paired cluster bootstrap of AUROC(pb) - AUROC(pa) on the matched test set
-    y, a, b = yte[MK], pa[MK], pb[MK]; rng = np.random.default_rng(0); members = [np.where(inv == k)[0] for k in range(len(ucl))]; g = []
+# Windows inside the HyenaDNA/Caduceus pretraining valid/test intervals (sequences_human.bed, split column), i.e. not seen in their pretraining if that file was the one used (UNVERIFIED for the released checkpoints).
+import urllib.request, io
+bed = pd.read_csv(io.BytesIO(urllib.request.urlopen("https://storage.googleapis.com/basenji_barnyard2/sequences_human.bed", timeout=120).read()), sep="\t", header=None, names=["chrom", "s", "e", "split"])
+chm, st, en = d.chrom.values[te], d.start.values[te], d.end.values[te]; held = np.zeros(len(chm), dtype=bool)
+for c in np.unique(chm):
+    b = bed[bed.chrom == c].sort_values("s"); 
+    if len(b) == 0: continue
+    i = np.searchsorted(b.s.values, st[chm == c], side="right") - 1; ok = i >= 0; ii = np.clip(i, 0, len(b) - 1)
+    inside = ok & (en[chm == c] <= b.e.values[ii]) & (b.split.values[ii] != "train")
+    held[chm == c] = inside
+HELD = held[MK]
+print("matched test windows", int(MK.sum()), "of which inside pretraining valid/test intervals", int(HELD.sum()), "positives", int(yte[MK][HELD].sum()), flush=True)
+
+def cluster_ci(pa, pb, sel=None):  # paired cluster bootstrap of AUROC(pb) - AUROC(pa) on the matched test set (optionally restricted to a subset)
+    keep = np.ones(MK.sum(), dtype=bool) if sel is None else sel
+    y, a, b = yte[MK][keep], pa[MK][keep], pb[MK][keep]; rng = np.random.default_rng(0); inv_k = inv[keep]; uk = np.unique(inv_k); members = [np.where(inv_k == k)[0] for k in uk]; ucl_n = len(uk); g = []
     for _ in range(B):
-        ix = np.concatenate([members[k] for k in rng.integers(0, len(ucl), len(ucl))]); yy = y[ix]
+        ix = np.concatenate([members[k] for k in rng.integers(0, ucl_n, ucl_n)]); yy = y[ix]
         if yy.min() == yy.max(): continue
         g.append(fast_auc(yy, b[ix]) - fast_auc(yy, a[ix]))
     g = np.array(g); return {"point": float(fast_auc(y, b) - fast_auc(y, a)), "lo": float(np.percentile(g, 2.5)), "hi": float(np.percentile(g, 97.5))}
 
 Pa = search(KM, "a 6mer")
-rep = {"biosample": bio, "exploratory": True, "n_clusters_matched_test": int(len(ucl)), "a_6mer": {"val_auc": Pa[0], "matched_auc": float(fast_auc(yte[MK], Pa[2][MK]))}}
+rep = {"biosample": bio, "exploratory": True, "matched_test_in_pretraining_heldout_intervals": int(HELD.sum()), "heldout_note": "intervals from sequences_human.bed split valid/test; meaningful for HyenaDNA and Caduceus only (Mistral-DNA split not stated)", "n_clusters_matched_test": int(len(ucl)), "a_6mer": {"val_auc": Pa[0], "matched_auc": float(fast_auc(yte[MK], Pa[2][MK]))}}
 for m in models:
     Ep = np.load(hf_hub_download(OUT, f"{m}_pretrained/{bio}.npy", repo_type="dataset", token=tokn)).astype(np.float32)
     Er = np.load(hf_hub_download(OUT, f"{m}_random/{bio}.npy", repo_type="dataset", token=tokn)).astype(np.float32)
@@ -113,7 +127,7 @@ for m in models:
     Pc, Pr = search(np.hstack([KM, Ep]), f"{m} c 6mer+emb"), search(np.hstack([KM, Er]), f"{m} c_rand 6mer+random emb")
     rep[m] = {"c_6mer_emb": {"val_auc": Pc[0], "matched_auc": float(fast_auc(yte[MK], Pc[2][MK]))}, "c_rand_6mer_random_emb": {"val_auc": Pr[0], "matched_auc": float(fast_auc(yte[MK], Pr[2][MK]))},
               "G_c_minus_a_cluster": cluster_ci(Pa[2], Pc[2]), "G_c_minus_a_window": pair_ci(Pa[2], Pc[2]),
-              "R_c_minus_crand_cluster": cluster_ci(Pr[2], Pc[2]), "crand_minus_a_cluster": cluster_ci(Pa[2], Pr[2])}
+              "R_c_minus_crand_cluster": cluster_ci(Pr[2], Pc[2]), "G_c_minus_a_heldout_intervals_cluster": cluster_ci(Pa[2], Pc[2], HELD) if HELD.sum() > 200 and len(set(yte[MK][HELD])) == 2 else None, "crand_minus_a_cluster": cluster_ci(Pa[2], Pr[2])}
     print(m, json.dumps({k: rep[m][k] for k in rep[m] if k.startswith(("G_", "R_", "crand"))}), flush=True)
     json.dump(rep, open(f"followup_{bio}.json", "w"), indent=1)
 api.upload_file(path_or_fileobj=f"followup_{bio}.json", path_in_repo=f"{PFX}followup_{bio}.json", repo_id=OUT, repo_type="dataset", commit_message=f"exploratory follow-up {bio}")

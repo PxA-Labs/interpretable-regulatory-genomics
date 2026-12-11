@@ -1,0 +1,13 @@
+run_id: 20261211_irg-37b-lm-probes
+platform: Hugging Face Jobs (t4-small, one job per biosample; aggregate on cpu-basic); script probe.py in this folder
+kind: experiment (stage 1b of docs/research/lm_mixture_plan.md); rule precommitted in section 5 of that document before any run
+inputs: PxALabs/irg-lm-windows; PxALabs/irg-lm-embeddings (run 20261211_irg-37a-lm-embed)
+design: same XGBoost learner and 32-trial random search (notebook 33 space) on 6-mer (a), embedding (b), 6-mer+embedding (c), GC+CpG only (d), random-init embedding (e); selection on validation AUROC; test AUROC on the GC+CpG 8x8 matched set; paired window bootstrap B=2000
+jobs: {tcell: 6b1bf02a7e960a4a6339208f, k562: 6b1bf02d7e960a4a633920ae, gm12878: 6b1bf02e1d2c2e31c0b702ae, aggregate: 6b1c0ad783f78225c49c5727}
+verdict_by_precommitted_rule: {hyenadna_small: H1, caduceus_ph: H1, mistral_dna: H0}
+gain_c_minus_a_point: {hyenadna_small: [0.0115, 0.0084, 0.0112], caduceus_ph: [0.0275, 0.0192, 0.0201], mistral_dna: [-0.0035, -0.0062, -0.0048]}   # order tcell, k562, gm12878; all HyenaDNA and Caduceus lower bounds above 0, all Mistral-DNA gains below or touching 0
+baselines_matched_auc: {a_6mer: [0.7407, 0.7694, 0.7550], d_gc_cpg: [0.5348, 0.5380, 0.5348]}
+results: experiments/runs/20261211_irg-37b-lm-probes/results/
+limitations: [HyenaDNA and Caduceus pretrained on hg38 including test chromosomes chr19-22 (Mistral-DNA split UNVERIFIED), so part of any gain may be memorisation; window bootstrap only (understates uncertainty from related sequence), cluster bootstrap not yet run; control is pretrained vs random embedding, not 6-mer+random embedding against 6-mer+pretrained; one embedding set and one search per feature set; GC and CpG decodable from HyenaDNA and Caduceus embeddings with test R2 0.94-1.00 even when untrained; Caduceus float16 storage caveat in run 37a]
+smoke_notes: probe smoke (2 trials) written to results/smoke_stage1b_tcell.json in the embeddings repo; not a result
+models_published: none (private dataset PxALabs/irg-lm-embeddings holds embeddings and results; no card yet)

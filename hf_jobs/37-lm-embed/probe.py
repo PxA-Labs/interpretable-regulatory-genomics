@@ -13,7 +13,9 @@ import numpy as np, pandas as pd
 from huggingface_hub import HfApi, hf_hub_download
 OUT, WIN = "PxALabs/irg-lm-embeddings", "PxALabs/irg-lm-windows"
 tokn = os.environ["HF_TOKEN"]; api = HfApi(token=tokn)
-NT, XCAP, XES, B = 32, 1500, 40, 2000
+SM = os.environ.get("PROBE_TRIALS")  # smoke only: fewer trials, results written under results/smoke_
+NT, XCAP, XES, B = int(SM or 32), 1500, 40, 2000
+PFX = "results/smoke_" if SM else "results/"
 
 def loguni(rng, lo, hi): return float(np.exp(rng.uniform(np.log(lo), np.log(hi))))
 def sample_xgb(rng):
@@ -22,7 +24,7 @@ def sample_xgb(rng):
             "reg_alpha": loguni(rng, 1e-3, 10), "gamma": loguni(rng, 1e-3, 1.0)}
 
 def aggregate(models):
-    res = {b: json.load(open(hf_hub_download(OUT, f"results/stage1b_{b}.json", repo_type="dataset", token=tokn))) for b in ("tcell", "k562", "gm12878")}
+    res = {b: json.load(open(hf_hub_download(OUT, f"{PFX}stage1b_{b}.json", repo_type="dataset", token=tokn))) for b in ("tcell", "k562", "gm12878")}
     rows = {}
     for m in models:
         g_ok = sum(res[b][m]["gain_c_minus_a"]["lo"] > 0 for b in res)
@@ -30,7 +32,7 @@ def aggregate(models):
         rows[m] = {"biosamples_G_lower_bound_above_0": g_ok, "biosamples_control_lower_bound_above_0": c_ok, "verdict": "H1" if (g_ok >= 2 and c_ok >= 2) else "H0",
                    "detail": {b: {"G": res[b][m]["gain_c_minus_a"], "ctrl": res[b][m]["control_b_minus_e"]} for b in res}}
     json.dump(rows, open("stage1b_verdict.json", "w"), indent=1); print(json.dumps(rows, indent=1))
-    api.upload_file(path_or_fileobj="stage1b_verdict.json", path_in_repo="results/stage1b_verdict.json", repo_id=OUT, repo_type="dataset", commit_message="stage 1b verdict")
+    api.upload_file(path_or_fileobj="stage1b_verdict.json", path_in_repo=f"{PFX}stage1b_verdict.json", repo_id=OUT, repo_type="dataset", commit_message="stage 1b verdict")
     sys.exit(0)
 
 if sys.argv[1] == "--aggregate": aggregate(sys.argv[2].split(","))
@@ -119,5 +121,5 @@ for m in models:
     print(m, json.dumps({k: rep[m][k] for k in ("gain_c_minus_a", "control_b_minus_e")}), flush=True)
     json.dump(rep, open(f"stage1b_{bio}.json", "w"), indent=1)
 json.dump(rep, open(f"stage1b_{bio}.json", "w"), indent=1)
-api.upload_file(path_or_fileobj=f"stage1b_{bio}.json", path_in_repo=f"results/stage1b_{bio}.json", repo_id=OUT, repo_type="dataset", commit_message=f"stage 1b results {bio}")
+api.upload_file(path_or_fileobj=f"stage1b_{bio}.json", path_in_repo=f"{PFX}stage1b_{bio}.json", repo_id=OUT, repo_type="dataset", commit_message=f"stage 1b results {bio}")
 print("DONE", bio, flush=True)

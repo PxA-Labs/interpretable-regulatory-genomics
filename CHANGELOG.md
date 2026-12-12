@@ -114,7 +114,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - docs: add purpose line, attribution and consistent lists (CODE_OF_CONDUCT.md) ([#157](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/157)) by @purvanshjoshi on 2026-12-09
 
 
-### Added
+
+- docs: add RQ10/RQ11 and language-model scope to the manuscript introduction ([#204](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/204)) by @purvanshjoshi on 2026-12-12
 
 - feat: stage 0 smoke for DNA language-model probes (notebook 35) ([#196](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/196)) by @purvanshjoshi on 2026-12-12
 

@@ -117,3 +117,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - feat: stage 0 smoke for DNA language-model probes (notebook 35) ([#196](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/196)) by @purvanshjoshi on 2026-12-12
+
+### Security
+
+- docs: restore the 48-hour acknowledgement commitment in SECURITY.md ([#202](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/202)) by @purvanshjoshi on 2026-12-12

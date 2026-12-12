@@ -34,7 +34,7 @@ sequence-similarity clusters, and find that roughly half to two thirds of the ap
 
 We therefore treat this as an evaluation problem rather than a modelling one. **Our contribution is a controlled, reproducible evaluation
 protocol and the negative and nuanced results it produces**, not a new model. Specifically we (1) build confound-aware benchmark tables for three
-biosamples with chromosome-level splits, near-duplicate flags and three negative strategies; (2) evaluate classical and convolutional models under GC-, CpG- and repeat-matched test sets (pretrained language models are not part of this work);
+biosamples with chromosome-level splits, near-duplicate flags and three negative strategies; (2) evaluate classical and convolutional models under GC-, CpG- and repeat-matched test sets (frozen pretrained DNA language models are examined separately, in an extension reported in Section 3.12);
 (3) compare the classical baseline and the CNN under matched hyperparameter-search budgets and report the outcome both ways; (4) test interpretability claims with an
 explicit null and FDR control, calibrated with planted motifs; (5) test the evaluation split with homology clusters and a label-stratified control; and (6) publish every
 run, with logs, code versions and artefacts, so that each number can be reproduced. Each experiment has its decision rule written before the run, and results that
@@ -57,6 +57,9 @@ Research questions (each is answered by a results document):
   `cluster_control_w33.md`)
 - **RQ9.** Does training-time debiasing against composition help, and do the scores relate to function, conservation and methylation? (`debiasing.md`,
   `k562_functional.md`, `conservation.md`, `cpg_bio_followup.md`)
+- **RQ10.** Do frozen embeddings of pretrained DNA language models add information about cCRE status beyond tuned 6-mer features once GC and CpG composition is
+  matched? (Section 3.12; `docs/research/lm_mixture_plan.md`)
+- **RQ11.** Does a stack of experts that includes language-model experts beat the best stack without them under the same conditions? (Section 3.12)
 
 ## 1.1 Related work
 
@@ -77,5 +80,5 @@ population-matched splits) applied together to one ENCODE-derived task, with eve
 show that whether first-layer filters represent whole motifs or partial motifs depends on architecture, in particular filter size and max-pooling [Koo2019]. This is a possible reason for
 the low motif-match yield we observe, which we did not test.
 
-**Scope.** Pretrained language models are not evaluated in this work. [TODO for authors: confirm that this related-work section is complete for the venue; other relevant literature
+**Scope.** Pretrained language models enter only through the frozen-embedding extension of Section 3.12 (RQ10 and RQ11), which uses three models and does not cover fine-tuning. [TODO for authors: confirm that this related-work section is complete for the venue; other relevant literature
 (for example on GC bias in regulatory-sequence benchmarks and on homology-aware splitting) was not located and verified, and is therefore not cited.]

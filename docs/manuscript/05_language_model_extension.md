@@ -1,7 +1,7 @@
 # 3.12 Frozen DNA language-model embeddings and expert stacking (draft, language-model extension)
 
 > Draft status: see `README.md`. Every number below is copied from the run records named in brackets (`experiments/runs/20261211_irg-37a-lm-embed`, `-37b-lm-probes`, `-37c-lm-followup`, `-38-lm-stage2`) and the plan `docs/research/lm_mixture_plan.md`. Stage 1 and stage 2 rules were written before the runs; 37c is exploratory and is labelled so wherever it is used.
-> [TODO for authors: (a) extend the Introduction's research questions with RQ10-RQ11 below; (b) renumber if sections 3.1-3.11 change; (c) the prior-work statements in 3.12.6 were collected through summarising fetchers and must be re-read from the papers before submission; (d) repository names, DOIs and licences for the embeddings repository are provisional and private.]
+> [TODO for authors: (b) renumber if sections 3.1-3.11 change; (c) the prior-work statements in 3.12.6 were collected through summarising fetchers and must be re-read from the papers before submission; (d) repository names, DOIs and licences for the embeddings repository are provisional and private.]
 
 **RQ10.** Do frozen embeddings of pretrained DNA language models add information about cCRE status beyond tuned 6-mer features once GC and CpG composition is matched?
 **RQ11.** Does a stack of experts that includes language-model experts beat the best stack without them under the same conditions?

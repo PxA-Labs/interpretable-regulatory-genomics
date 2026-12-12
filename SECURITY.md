@@ -19,7 +19,7 @@ Do not disclose a vulnerability publicly, for example by opening a public GitHub
 
 1. **Email the maintainers.** Send the report to [security@pxalabs.org](mailto:security@pxalabs.org), or contact the organization administrators.
 2. **Include details.** Describe the vulnerability, include steps or code to reproduce it, and explain the potential impact.
-3. **Expect an acknowledgement.** The maintainers aim to acknowledge receipt within 48 hours and to provide a resolution or patch as quickly as possible.
+3. **Expect an acknowledgement.** We will acknowledge receipt of your report within 48 hours and work to provide a resolution or patch as quickly as possible.
 
 ## Credentials and data
 

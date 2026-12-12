@@ -1,0 +1,19 @@
+run_id: 20261211_irg-37a-lm-embed
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); script hf_jobs/37-lm-embed/embed.py
+kind: feature extraction (stage 1a of docs/research/lm_mixture_plan.md); no result or rule is applied here
+inputs: PxALabs/irg-lm-windows (private; tables verified against MANIFEST.sha256 inside each job)
+outputs: PxALabs/irg-lm-embeddings (private dataset; <model>_<variant>/<biosample>.npy float16 plus .json metadata; *_limit256 folders are smoke outputs and are not data)
+models:
+  hyenadna_small: LongSafari/hyenadna-small-32k-seqlen-hf @ 8fe770c78eb13fe33bf81501612faeddf4d6f331 (256-dim)
+  caduceus_ph: kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16 @ b0477522ac5d044ad03578aa724ec8e4bdbd405b (256-dim; pins mamba-ssm 1.2.0.post1, causal-conv1d 1.2.0.post2, transformers 4.44.2, torch 2.2.0)
+  mistral_dna: RaphaelMourad/Mistral-DNA-v1-138M-hg38 @ 4c3c8c7b44fae10e63b5902d27c8699feeca7a56 (768-dim)
+variants: pretrained, and random (same architecture and config, seed-0 random weights) as the control
+pooling: mean over positions of the last hidden state, attention-mask aware, no special tokens; stored as float16
+jobs: {hyenadna_small/pretrained: 6b1bcd7d1d2c2e31c0b6409e, hyenadna_small/random: 6b1bcd9e7e960a4a63385aeb, mistral_dna/pretrained: 6b1bcdc01d2c2e31c0b641f9, mistral_dna/random: 6b1bcde11d2c2e31c0b64294, caduceus_ph/pretrained: 6b1bce021d2c2e31c0b6435d, caduceus_ph/random: 6b1bce247e960a4a63385d6c}
+checks: all 18 outputs present; rows 85,180 / 114,480 / 128,845; 0 NaNs; peak GPU 1.25 (HyenaDNA), 0.63 (Caduceus), 1.16 GiB (Mistral-DNA)
+seconds_gm12878_pretrained: {hyenadna_small: 472, mistral_dna: 698, caduceus_ph: 1857}
+smoke_failures_before_full_run: [HyenaDNA tokenizer returns no attention mask (fixed: all-ones fallback); Caduceus pip step failed under an MKL threading-layer conflict (fixed: MKL_THREADING_LAYER=GNU); the earlier Caduceus pins causal-conv1d 1.1.3.post1 failed against mamba-ssm 1.2.0.post1 at run time (fixed: 1.2.0.post2)]
+observation: Caduceus pretrained embeddings have 180 of 256 dimensions with standard deviation below 0.001 (checked on T cell), and the same min and max (-0.45, 2.46) in every biosample, caused by those near-constant dimensions. float16 storage (resolution about 0.002 near 2.5) is coarser than the variation in those dimensions; any signal there is lost. Not a pipeline error; noted as a limitation.
+cost_note: about 4.3 GPU-hours of t4-small (15,450 s, my sum of the logged embedding seconds over the 18 outputs, excluding install and model download; about $1.7 at the listed $0.40/h); read the exact figure from the HF billing page.
+pretraining_overlap: HyenaDNA and Caduceus were pretrained on hg38 including the test chromosomes chr19-22; Mistral-DNA is hg38 with chromosome split UNVERIFIED.
+script_note: the jobs ran an earlier revision of hf_jobs/37-lm-embed/embed.py; later edits are behaviour-neutral (file handles closed, table-hash check made an explicit exit instead of an assert so it cannot be skipped under python -O). The git history of the file shows both revisions.

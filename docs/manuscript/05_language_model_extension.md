@@ -1,7 +1,7 @@
 # 3.12 Frozen DNA language-model embeddings and expert stacking (draft, language-model extension)
 
 > Draft status: see `README.md`. Every number below is copied from the run records named in brackets (`experiments/runs/20261211_irg-37a-lm-embed`, `-37b-lm-probes`, `-37c-lm-followup`, `-38-lm-stage2`) and the plan `docs/research/lm_mixture_plan.md`. Stage 1 and stage 2 rules were written before the runs; 37c is exploratory and is labelled so wherever it is used.
-> [TODO for authors: (b) renumber if sections 3.1-3.11 change; (c) the prior-work statements in 3.12.6 were collected through summarising fetchers and must be re-read from the papers before submission; (d) repository names, DOIs and licences for the embeddings repository are provisional and private.]
+> [TODO for authors: (b) renumber if sections 3.1-3.11 change; (c) the prior-work statements in 3.12.6 were checked through a summarising fetch tool on 2026-12-12 and still need a human read of the papers; (d) repository names, DOIs and licences for the embeddings repository are provisional and private.]
 
 **RQ10.** Do frozen embeddings of pretrained DNA language models add information about cCRE status beyond tuned 6-mer features once GC and CpG composition is matched?
 **RQ11.** Does a stack of experts that includes language-model experts beat the best stack without them under the same conditions?
@@ -57,9 +57,16 @@ The lower bound is above 0 in one of three biosamples, so the precommitted rule 
 - Most of that information is already available to a tuned CNN: adding language-model experts to a 6-mer plus CNN stack changes matched AUROC by at most 0.002, and the rule for a useful addition is met in one of three biosamples.
 - The evidence does not support the hypothesis that a gated mixture over language-model experts improves over simpler baselines here. It does not test a gate trained to ignore composition, because stage 2 failed first.
 
-## 3.12.6 Relation to prior work (provisional; re-read before submission)
+## 3.12.6 Relation to prior work (re-read before submission)
 
-Read through summarising fetchers, not yet verified against the full texts: a heterogeneous gated mixture over frozen CNN experts and a DNABERT-6 expert exists for transcription-factor binding (HetMoE, Mathematics 14(14):2489, 2026) without a k-mer baseline or composition-invariant gate; SPACE (ICML 2025, arXiv 2506.01833) places mixture-of-experts layers inside one trained model; a preprint (arXiv 2610.15711) compares frozen models with 6-mer composition on generic benchmark sets; DART-Eval (arXiv 2412.05430) evaluates language models on ENCODE cCRE-based tasks against shuffled or GC-matched backgrounds. To our knowledge, a composition-matched, chromosome-held-out comparison of frozen embeddings with tuned k-mer and CNN baselines on SCREEN cCRE labels, with a precommitted stacking test, was not found; this is stated as "not found in a limited search".
+Checked on 2026-12-12 against the HTML full texts (arXiv HTML pages and the MDPI page) through a summarising fetch tool, so quotes and negative findings ("not seen") are still not verified by a human reading; the arXiv PDFs could not be read.
+
+- **HetMoE** (Tripathi et al., Mathematics 14(14):2489, 2026): a dense soft mixture over frozen transcription-factor-binding experts whose gate sees only 32-dimensional expert embeddings. The selected pool is 21 CNN experts; fine-tuned DNABERT-6 experts are an optional extension (a 28-expert pool did not improve the mean). Its baselines are DeepSEA, DanQ, fine-tuned DNABERT-6, a static average and the best single expert; we did not see a k-mer baseline or any composition-invariance claim or test. Its negatives are described as GC- and repeat-matched in the main text and as dinucleotide-shuffled in an appendix, an inconsistency in that paper.
+- **SPACE** (ICML 2025, arXiv 2506.01833): mixture-of-experts layers replace feed-forward layers inside one model that is pretrained and then fine-tuned; it does not combine separately pretrained frozen models.
+- **Civale, Bagdanov and Magi, "What DNA Foundation Models Learn Beyond Sequence Composition"** (arXiv 2610.15711): frozen representations from five DNA foundation models against normalised k-mer frequencies on 57 classification datasets and 2 regression tasks, with random forest, L2 logistic regression and MLP heads, and a 6-mer plus embedding concatenation. It states that it builds no new chromosome- or locus-disjoint splits. It is the closest prior work to RQ10; it uses no SCREEN cCRE labels, no GC matching, no tuned CNN and no stacking test.
+- **DART-Eval** (arXiv 2412.05430): uses ENCODE cCREs as positives, but its cCRE tasks use dinucleotide-shuffled sequences as negatives; GC-matched backgrounds appear only in a DNase-seq peak task. Its controls are dinucleotide-preserving, not GC-matched, so we must not describe it as using GC-matched cCRE negatives.
+
+To our knowledge, a composition-matched, chromosome-held-out comparison of frozen embeddings with tuned k-mer and CNN baselines on SCREEN cCRE labels, with a precommitted stacking test, was not found; this is stated as "not found in a limited search", and nothing in the four papers contradicts it.
 
 ## 3.12.7 Threats to validity specific to this section
 

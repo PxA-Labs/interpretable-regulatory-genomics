@@ -63,7 +63,7 @@ Read through summarising fetchers, not yet verified against the full texts: a he
 
 ## 3.12.7 Threats to validity specific to this section
 
-1. **Pretraining overlap.** HyenaDNA and Caduceus were pretrained on hg38, and by the interval file chr19, 20 and 22 contain both training and held-out intervals while chr21 is training only; Mistral-DNA states no split. The outside-training-intervals analysis is a sensitivity check that depends on that file being the one used for the released checkpoints (unverified) and covers about 40 to 60% of matched test windows.
+1. **Pretraining overlap.** HyenaDNA and Caduceus were pretrained on hg38, and by the interval file chr19, 20 and 22 contain both training and held-out intervals while chr21 is training only; Mistral-DNA states no split. The outside-training-intervals analysis is a sensitivity check that depends on that file being the one used for the released checkpoints (unverified) and covers 2,472 of 6,514 (38%), 4,088 of 9,940 (41%) and 4,373 of 11,274 (39%) matched test windows in T cell, K562 and GM12878.
 2. **One run per setting.** One embedding extraction and one 32-trial search per feature set; training-seed variance is not in any interval. GPU XGBoost reproduced the stage 1 point estimates in 37c, which suggests low search noise but is not a seed study.
 3. **Window and cluster bootstraps** capture sampling of test windows and related-sequence clusters, not retraining variance.
 4. **Caduceus precision.** 180 of 256 pretrained Caduceus dimensions are nearly constant (standard deviation below 0.001, checked on T cell) and float16 storage is coarser than their variation; any signal there is lost.

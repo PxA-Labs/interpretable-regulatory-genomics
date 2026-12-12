@@ -11,6 +11,13 @@ import hashlib, json, os, subprocess, sys, time
 import numpy as np, pandas as pd, torch
 from huggingface_hub import HfApi, hf_hub_download
 
+def jload(p):
+    with open(p) as fh:
+        return json.load(fh)
+def jdump(o, p):
+    with open(p, "w") as fh:
+        json.dump(o, fh, indent=1)
+
 MODELS = {
     "hyenadna_small": dict(repo="LongSafari/hyenadna-small-32k-seqlen-hf", rev="8fe770c78eb13fe33bf81501612faeddf4d6f331", pip=[], bs=64),
     "caduceus_ph": dict(repo="kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16", rev="b0477522ac5d044ad03578aa724ec8e4bdbd405b",
@@ -43,7 +50,8 @@ dev = "cuda"
 model = model.to(dev).eval()
 print("model", name, variant, "params", sum(p.numel() for p in model.parameters()), "torch", torch.__version__, torch.cuda.get_device_name(0), flush=True)
 
-manifest = dict(l.split("  ")[::-1] for l in open(hf_hub_download(WIN, "MANIFEST.sha256", repo_type="dataset", token=tok_hf)).read().split("\n") if l)
+with open(hf_hub_download(WIN, "MANIFEST.sha256", repo_type="dataset", token=tok_hf)) as fh:
+    manifest = dict(l.split("  ")[::-1] for l in fh.read().split("\n") if l)
 have = set(api.list_repo_files(OUT, repo_type="dataset"))
 tag = f"{name}_{variant}" + (f"_limit{limit}" if limit else "")
 
@@ -53,7 +61,10 @@ for b in bios:
         print("skip (already uploaded)", key); continue
     fn = f"{b}_gc_matched.parquet"
     path = hf_hub_download(WIN, fn, repo_type="dataset", token=tok_hf)
-    assert hashlib.sha256(open(path, "rb").read()).hexdigest() == manifest[fn], "table hash differs from manifest"
+    with open(path, "rb") as fh:
+        got = hashlib.sha256(fh.read()).hexdigest()
+    if got != manifest[fn]:
+        raise SystemExit("table hash differs from manifest: " + fn)
     d = pd.read_parquet(path, columns=["id", "sequence"])
     seqs = d.sequence.tolist()[:limit]
     assert all(len(s) == 1000 for s in seqs)
@@ -79,7 +90,7 @@ for b in bios:
                 seconds=round(time.time() - t0, 1), peak_gpu_gib=round(torch.cuda.max_memory_allocated() / 2**30, 2), limit=limit,
                 id_sha256=hashlib.sha256("".join(d.id.astype(str).tolist()[:limit]).encode()).hexdigest(), pooling="mean over positions, mask aware, no special tokens",
                 torch=torch.__version__, gpu=torch.cuda.get_device_name(0), dtype="float16", f32_min=float(E.min()), f32_max=float(E.max()))
-    json.dump(meta, open(f"out/{key}.json", "w"), indent=1)
+    jdump(meta, f"out/{key}.json")
     for ext in ("npy", "json"):
         api.upload_file(path_or_fileobj=f"out/{key}.{ext}", path_in_repo=f"{key}.{ext}", repo_id=OUT, repo_type="dataset", commit_message=f"embeddings {key}")
     print("DONE", json.dumps(meta), flush=True)

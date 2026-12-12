@@ -7,6 +7,13 @@ Usage: python probe2.py BIOSAMPLE MODEL[,MODEL...]. Needs HF_TOKEN. Writes resul
 import json, os, sys, time
 import numpy as np, pandas as pd
 from huggingface_hub import HfApi, hf_hub_download
+
+def jload(p):
+    with open(p) as fh:
+        return json.load(fh)
+def jdump(o, p):
+    with open(p, "w") as fh:
+        json.dump(o, fh, indent=1)
 OUT, WIN = "PxALabs/irg-lm-embeddings", "PxALabs/irg-lm-windows"
 tokn = os.environ["HF_TOKEN"]; api = HfApi(token=tokn)
 SM = os.environ.get("PROBE_TRIALS")
@@ -21,8 +28,8 @@ def sample_xgb(rng):
 
 
 import xgboost as xgb
-from scipy.stats import rankdata
 from sklearn.linear_model import Ridge
+from scipy.stats import rankdata
 bio, models = sys.argv[1], sys.argv[2].split(",")
 
 LUT = np.full(256, 4, dtype=np.uint8)
@@ -129,6 +136,6 @@ for m in models:
               "G_c_minus_a_cluster": cluster_ci(Pa[2], Pc[2]), "G_c_minus_a_window": pair_ci(Pa[2], Pc[2]),
               "R_c_minus_crand_cluster": cluster_ci(Pr[2], Pc[2]), "G_c_minus_a_heldout_intervals_cluster": cluster_ci(Pa[2], Pc[2], HELD) if HELD.sum() > 200 and len(set(yte[MK][HELD])) == 2 else None, "crand_minus_a_cluster": cluster_ci(Pa[2], Pr[2])}
     print(m, json.dumps({k: rep[m][k] for k in rep[m] if k.startswith(("G_", "R_", "crand"))}), flush=True)
-    json.dump(rep, open(f"followup_{bio}.json", "w"), indent=1)
+    jdump(rep, f"followup_{bio}.json")
 api.upload_file(path_or_fileobj=f"followup_{bio}.json", path_in_repo=f"{PFX}followup_{bio}.json", repo_id=OUT, repo_type="dataset", commit_message=f"exploratory follow-up {bio}")
 print("DONE", bio, flush=True)

@@ -9,6 +9,13 @@ Primary: matched-test AUROC of C2 minus C1 with paired cluster-bootstrap 95% int
 import json, os, sys, time
 import numpy as np, pandas as pd
 from huggingface_hub import HfApi, hf_hub_download
+
+def jload(p):
+    with open(p) as fh:
+        return json.load(fh)
+def jdump(o, p):
+    with open(p, "w") as fh:
+        json.dump(o, fh, indent=1)
 OUT, WIN = "PxALabs/irg-lm-embeddings", "PxALabs/irg-lm-windows"
 tokn = os.environ["HF_TOKEN"]; api = HfApi(token=tokn)
 SM = os.environ.get("PROBE_TRIALS")
@@ -25,7 +32,6 @@ def sample_xgb(rng):
 
 import xgboost as xgb
 from scipy.stats import rankdata
-from sklearn.linear_model import Ridge
 bio = sys.argv[1]
 
 LUT = np.full(256, 4, dtype=np.uint8)
@@ -203,6 +209,6 @@ rep = {"biosample": bio, "n_clusters_matched_test": int(len(ucl)), "matched_test
        "C2_minus_C1_heldout_intervals_cluster": cluster_ci(s1, s2, HELD) if HELD.sum() > 200 and len(set(yte[MK][HELD])) == 2 else None,
        "per_gc_tercile_matched_auc": {k: [float(fast_auc(yte[MK][gct == t], SC[k][MK][gct == t])) for t in range(3)] for k in ("C1", "C2", "E1", "E2")}}
 print(json.dumps({k: rep[k] for k in ("matched_auc", "primary_C2_minus_C1_cluster", "C2_minus_C4_cluster", "C3_minus_C1_cluster", "C2_minus_C1_heldout_intervals_cluster")}), flush=True)
-json.dump(rep, open(f"stage2_{bio}.json", "w"), indent=1)
+jdump(rep, f"stage2_{bio}.json")
 api.upload_file(path_or_fileobj=f"stage2_{bio}.json", path_in_repo=f"{PFX}stage2_{bio}.json", repo_id=OUT, repo_type="dataset", commit_message=f"stage 2 results {bio}")
 print("DONE", bio, flush=True)

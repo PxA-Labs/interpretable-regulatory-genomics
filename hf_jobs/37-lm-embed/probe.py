@@ -11,6 +11,13 @@ Reported without a rule: ridge decodability of GC and CpG o/e from each embeddin
 import json, os, sys, time
 import numpy as np, pandas as pd
 from huggingface_hub import HfApi, hf_hub_download
+
+def jload(p):
+    with open(p) as fh:
+        return json.load(fh)
+def jdump(o, p):
+    with open(p, "w") as fh:
+        json.dump(o, fh, indent=1)
 OUT, WIN = "PxALabs/irg-lm-embeddings", "PxALabs/irg-lm-windows"
 tokn = os.environ["HF_TOKEN"]; api = HfApi(token=tokn)
 SM = os.environ.get("PROBE_TRIALS")  # smoke only: fewer trials, results written under results/smoke_
@@ -24,14 +31,14 @@ def sample_xgb(rng):
             "reg_alpha": loguni(rng, 1e-3, 10), "gamma": loguni(rng, 1e-3, 1.0)}
 
 def aggregate(models):
-    res = {b: json.load(open(hf_hub_download(OUT, f"{PFX}stage1b_{b}.json", repo_type="dataset", token=tokn))) for b in ("tcell", "k562", "gm12878")}
+    res = {b: jload(hf_hub_download(OUT, f"{PFX}stage1b_{b}.json", repo_type="dataset", token=tokn)) for b in ("tcell", "k562", "gm12878")}
     rows = {}
     for m in models:
         g_ok = sum(res[b][m]["gain_c_minus_a"]["lo"] > 0 for b in res)
         c_ok = sum(res[b][m]["control_b_minus_e"]["lo"] > 0 for b in res)
         rows[m] = {"biosamples_G_lower_bound_above_0": g_ok, "biosamples_control_lower_bound_above_0": c_ok, "verdict": "H1" if (g_ok >= 2 and c_ok >= 2) else "H0",
                    "detail": {b: {"G": res[b][m]["gain_c_minus_a"], "ctrl": res[b][m]["control_b_minus_e"]} for b in res}}
-    json.dump(rows, open("stage1b_verdict.json", "w"), indent=1); print(json.dumps(rows, indent=1))
+    jdump(rows, "stage1b_verdict.json"); print(json.dumps(rows, indent=1))
     api.upload_file(path_or_fileobj="stage1b_verdict.json", path_in_repo=f"{PFX}stage1b_verdict.json", repo_id=OUT, repo_type="dataset", commit_message="stage 1b verdict")
     sys.exit(0)
 
@@ -119,7 +126,7 @@ for m in models:
               "gain_c_minus_a": pair_ci(Pa[2], Pc[2]), "control_b_minus_e": pair_ci(Pe[2], Pb[2]),
               "decodability_pretrained": dec(Ep), "decodability_random": dec(Er)}
     print(m, json.dumps({k: rep[m][k] for k in ("gain_c_minus_a", "control_b_minus_e")}), flush=True)
-    json.dump(rep, open(f"stage1b_{bio}.json", "w"), indent=1)
-json.dump(rep, open(f"stage1b_{bio}.json", "w"), indent=1)
+    jdump(rep, f"stage1b_{bio}.json")
+jdump(rep, f"stage1b_{bio}.json")
 api.upload_file(path_or_fileobj=f"stage1b_{bio}.json", path_in_repo=f"{PFX}stage1b_{bio}.json", repo_id=OUT, repo_type="dataset", commit_message=f"stage 1b results {bio}")
 print("DONE", bio, flush=True)

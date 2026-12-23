@@ -1,0 +1,11 @@
+run_id: 20261224_irg-57-attribstability
+platform: Hugging Face Jobs (t4-small); script hf_jobs/57-attribstability/run.py (PR #212)
+kind: interpretation experiment (experiment 57); rules in docs/research/exp54_63_plans.md #57
+design: cross-seed stability of CNN gradient x input attributions (notebook-07 ShallowCNN seeds 0-2, strand-averaged) vs CIM exact per-motif contribution vectors (top-10 by |contribution|) on matched test windows
+verdicts:
+  R1 (CIM overlap exceeds CNN cross-seed Spearman by a bootstrap-positive margin, >= 2 of 3): PASS in all three - CIM overlap 1.00/1.00/0.90 vs CNN Spearman 0.377/0.364/0.365; differences +0.623/+0.636/+0.535, all CIs excluding 0
+  reported: every CIM top-10 entry is a named JASPAR-seeded motif (share 1.0); the CNN instability quantifies the accuracy-without-consistent-attributions warning from the novelty scan
+outputs: PxALabs/irg-cim-runs exp57_*.json (3)
+jobs: {tcell: 6b2c3dd5b (relaunched after transient registry-pull failure), k562: 6b2c3bbe, gm12878: 6b2c3bc2}
+cost_note: ~0.25 t4-hours
+writeup: docs/results/exp57_attribstability.md

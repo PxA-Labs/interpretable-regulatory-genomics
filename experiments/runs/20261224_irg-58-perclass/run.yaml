@@ -1,0 +1,10 @@
+run_id: 20261224_irg-58-perclass
+platform: Hugging Face Jobs (t4-small); script hf_jobs/58-perclass/run.py (PR #212)
+kind: interpretation experiment (experiment 58); reported with permutation nulls, no H rule
+design: inference only on the exp-39 CIM fleet; per-class (PLS/pELS/dELS) mean named motif contributions on matched test windows; classes attached by midpoint containment to the DATA_CARD-pinned cCRE files (verified 7,932/7,932 on K562); 1,000-draw class-permutation nulls per motif
+verdicts:
+  reported: PLS shows the SP/KLF GC-box signature (T cell: SP9 +3.33, Zbtb2 +3.56, KLF10 +1.07, KLF1 +0.99 among the largest); GM12878 exercises the pre-specified SPI1 case; matched class counts T cell PLS 910 / pELS 916 / dELS 1,136
+outputs: PxALabs/irg-cim-runs exp58_*.json (3)
+jobs: {tcell: 6b2c3bc7, k562: 6b2c3bc9, gm12878: 6b2c3bcb}
+cost_note: ~0.25 t4-hours
+writeup: docs/results/exp58_perclass.md

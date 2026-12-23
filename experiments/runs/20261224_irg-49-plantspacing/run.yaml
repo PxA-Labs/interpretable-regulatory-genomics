@@ -1,0 +1,11 @@
+run_id: 20261224_irg-49-plantspacing
+platform: Hugging Face Jobs (t4-small); script hf_jobs/49-plantspacing/probe.py (branch exp-scripts-42-63, merged PR #211)
+kind: model experiment (experiment 49); precommitted rules in docs/research/exp49_53_plans.md #49
+design: plant JASPAR motif pairs (GATA1::TAL1 via MA0091.2 substitution, JUN::FOS, SPI1::IRF8) at spacings 5/10/25/50/100/200 bp into GM12878 matched backgrounds (run-22 protocol); positives carry the pair, negatives the same motifs apart; presence gate as validity check
+verdicts:
+  R1 (pair-term contribution varies with spacing, bootstrap-positive slope): H0 - contribution exactly 0.0 at all spacings for all pairs and seeds (slope 0, CI [0,0]); the pair head is dead, not weak
+  reported: CNN solves short-gap spacing (AUC 0.72 at g=10, 0.90-1.00 at g=5) while CIM sits at chance; both at chance at g>=25; presence gate passes (CNN 1.00, CIM >= 0.994); paired 13-mer composition identical (~8e-4)
+outputs: PxALabs/irg-cim-runs exp49_*.json (22 files)
+jobs: {exp49-full: 6b2c3674} (2138s)
+cost_note: ~0.6 t4-hour
+writeup: docs/results/exp49_plantspacing.md

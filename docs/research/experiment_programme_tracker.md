@@ -32,10 +32,10 @@ Costs are estimates; actuals recorded when the run completes.
 | 62 | Multi-biosample CIM | `exp54_63_plans.md` #62 | running (smoke passed; Spi1 forced into pooled seeds, rank 86) | exp62-full x3 (seeds 0/1/2) | ~$1 | pending |
 | 63 | Hybrid CIM -> XGBoost | `exp54_63_plans.md` #63 | running (smoke passed; 6-mer vs 6-mer|z arms, 24-trial search) | exp63-full x9 (3 bios x seeds 0-2) | ~$2 | pending |
 
-| 64 | Mechanistic invariance tests (MIT-style) | `exp64_67_plans.md` #64 | pending launch | - | ~$2 | pending |
-| 65 | Negative-set contamination, three routes | `exp64_67_plans.md` #65 | pending launch | - | ~$1.5 | pending |
-| 66 | Sei/ChromBPNet under matched control | `exp64_67_plans.md` #66 | pending launch | - | ~$3 | pending |
-| 67 | Caduceus contextual-bias probe | `exp64_67_plans.md` #67 | pending launch | - | ~$0.5 | pending |
+| 64 | Mechanistic invariance tests (MIT-style) | `exp64_67_plans.md` #64 | **COMPLETE** (R1 FAIL: all 3 models in 3/3 biosamples; probes 0.10-0.43x of AT sensitivity, needed >3x) | 6b2c400a1/6b2c400c1/6b2c400fb (tcell/k562/gm12878) | **$0.46** (68 min) | pending |
+| 65 | Negative-set contamination, three routes | `exp64_67_plans.md` #65 | **COMPLETE** (routes quantified; largest route varies by model: iii-union/i-label/ii-8mer; route i removes 3.6-5.0% negs, +0.007..+0.012 AUROC) | 6b2c4016b/6b2c40181/6b2c401b1 (tcell/k562/gm12878) | **$0.48** (72 min) | pending |
+| 66 | Sei/ChromBPNet under matched control | `exp64_67_plans.md` #66 | **COMPLETE** (R1 Sei PASS 3/3: +0.055..+0.137 vs tuned XGB, all CIs > 0; R1 ChromBPNet FAIL 0/3; R2 gap <= 0.03 fails for all incl. XGB) | 6b2c40231/6b2c4026b/6b2c40281 (tcell/k562/gm12878) | **$0.78** (117 min) | pending |
+| 67 | Caduceus contextual-bias probe | `exp64_67_plans.md` #67 | **COMPLETE** (R1 H0 3/3: position-band R2 0.018-0.022 << 0.2; small CI-positive residual + gene-density signal reported; exp43 stack gains used the in-job proxy - exp43 full JSONs not yet on the Hub) | 6b2c44031/6b2c44061/6b2c4408 (tcell/k562/gm12878) | **$0.17** (25 min) | pending |
 
 Programme total (39-67): roughly $62 of GPU credit, inside the window that expires 2026-12-25.
 

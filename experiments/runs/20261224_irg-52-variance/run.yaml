@@ -1,0 +1,22 @@
+run_id: 20261224_irg-52-variance
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/52-variance/
+kind: stability analysis (experiment 52); precommitted design and rules in docs/research/exp49_53_plans.md #52
+design: 10-seed ShallowCNN (nf128 k15, notebook-07 protocol, per-biosample lr sweep) and 10-subsample-seed tuned XGBoost (90% train draws) per biosample on the matched sets; gap = CNN minus XGB matched AUROC per seed pair; Bouthillier-style decomposition into CNN init variance vs XGB data-resampling variance
+data: PxALabs/irg-lm-windows GC-matched tables; matched test sets 12422 (tcell) / 15863 (k562) / 11274 of 16600 (gm12878 matched subset)
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp52_{tcell,k562,gm12878}.json with per-seed AUCs, gaps, decomposition, intervals; smoke_exp52_tcell.json)
+jobs:
+  full: {tcell: 6b2c3648b24e6835cb6238a2 (1h33m), k562: 6b2c364a1ba84414f28d0cee (1h54m), gm12878: 6b2c364d1ba84414f28d0cf3 (1h47m)} - all COMPLETED
+  smoke: 6b2c357f (COMPLETED 41s) per tracker
+verdicts:
+  R1 (prior gap sign reproduced in >= 9 of 10 seed pairs = stable): NO biosample is stable.
+    tcell: prior sign negative (headline gap -0.006, XGB-tuned reference); reproduced 7/10 -> within seed noise.
+    k562: prior sign negative (headline -0.004); reproduced 7/10 -> within seed noise.
+    gm12878: prior sign positive (headline +0.007 to +0.012); reproduced 8/10 -> within seed noise.
+    The manuscript's single-seed headline CNN-vs-XGB gaps must be reported as seed-noise-scale.
+  Ensemble gaps (10-seed CNN ensemble minus 10-subsample XGB mean, matched AUROC, window bootstrap):
+    tcell +0.0044 [-0.0026, +0.0112]; k562 +0.0074 [+0.0022, +0.0125]; gm12878 +0.0157 [+0.0102, +0.0209].
+    Seed-averaging recovers a small positive CNN advantage in all three (CI-positive in K562 and GM12878), while the mean per-seed gap in K562 remains slightly negative - the advantage lives in the ensemble, not the average single run.
+  Decomposition (variance of the matched gap): CNN init variance 1.53e-5 / 0.97e-5 / 0.72e-5 vs XGB data-resampling variance 0.50e-5 / 0.44e-5 / 0.49e-5 (tcell/k562/gm12878) - CNN init noise is ~2-3x the XGB resampling noise and dominates the gap variance; predicted combined sd 0.0045 / 0.0038 / 0.0035 vs observed 0.0057 / 0.0039 / 0.0038.
+cost_note: 3 t4-small jobs, ~5.2 t4-hours, ~$2 of credits
+writeup: docs/results/exp52_variance.md

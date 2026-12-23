@@ -32,7 +32,12 @@ Costs are estimates; actuals recorded when the run completes.
 | 62 | Multi-biosample CIM | `exp54_63_plans.md` #62 | pending launch | - | ~$2 | pending |
 | 63 | Hybrid CIM -> XGBoost | `exp54_63_plans.md` #63 | pending launch | - | ~$1.5 | pending |
 
-Programme total (39-63): roughly $55 of GPU credit, inside the window that expires 2026-12-25.
+| 64 | Mechanistic invariance tests (MIT-style) | `exp64_67_plans.md` #64 | pending launch | - | ~$2 | pending |
+| 65 | Negative-set contamination, three routes | `exp64_67_plans.md` #65 | pending launch | - | ~$1.5 | pending |
+| 66 | Sei/ChromBPNet under matched control | `exp64_67_plans.md` #66 | pending launch | - | ~$3 | pending |
+| 67 | Caduceus contextual-bias probe | `exp64_67_plans.md` #67 | pending launch | - | ~$0.5 | pending |
+
+Programme total (39-67): roughly $62 of GPU credit, inside the window that expires 2026-12-25.
 
 ## Concurrency policy
 

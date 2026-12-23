@@ -1,0 +1,23 @@
+run_id: 20261213_irg-40-alphagenome
+platform: Hugging Face Jobs (CPU, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scoring scripts hf_jobs/40-ag/; AlphaGenome API via --secrets ALPHAGENOME_API_KEY
+kind: baseline evaluation (experiment 40); precommitted design and rules in docs/research/alphagenome_baseline_plan.md
+model: AlphaGenome (DeepMind, API inference; DNase track scores aggregated per window as ag_dnase_mean) - external, not trained by us
+baseline: tuned 6-mer XGBoost (xgb6_prob, 32-trial validation search), run in-job on the same split; paired window bootstrap B=2000 seed 0
+data: PxALabs/irg-lm-windows GC-matched tables (tcell, k562, gm12878), chromosome split as published; primary metric GC+CpG 8x8 matched test AUROC
+outputs:
+  scores: PxALabs/irg-alphagenome-scores (private; {bio}_scores.csv: id, label_binary, gc, ag_dnase_mean, xgb6_prob)
+jobs:
+  full: {tcell: 6b2bf15cb24e6835cb61d7d2 (3h51m), k562: 6b2bf17f1ba84414f28cb68b (5h4m), gm12878: 6b2bf1a1617f4e3f2b278def (6h1m)} - all COMPLETED
+  smoke: 6b2bed20b24e6835cb61d296 (13m47s, passed); 5 earlier probe jobs fixed API payload/interval issues
+rows_scored: tcell 12422, k562 15863, gm12878 16600 test windows
+verdicts:
+  R1 (beats tuned XGBoost at matched composition, lower 95% bound > 0 in >= 2 of 3): H1 in 3/3.
+    AG minus XGB matched AUROC = +0.208 [+0.198, +0.219] (tcell), +0.189 [+0.181, +0.198] (k562), +0.222 [+0.214, +0.231] (gm12878).
+    Matched AUROC: AG 0.954 / 0.957 / 0.980 vs XGB 0.746 / 0.768 / 0.757.
+  R2 (invariance gap <= 0.03 in all biosamples): PASS in 3/3 - the first score in this programme to pass.
+    AG full-minus-matched gaps: 0.024 (tcell), 0.015 (k562), 0.007 (gm12878); XGB gaps for comparison 0.145 / 0.102 / 0.087.
+  R3 (circularity caveat, no rule): AlphaGenome's pretraining overlaps our test chromosomes and the very ENCODE marks that define cCRE labels; scores may be partly circular. The API does not expose pretraining intervals, so the caveat is stated (same treatment as HyenaDNA/Caduceus in run 37).
+  R4 (probe, no rule): composition-only model (GC, CpG o/e, >=4-base run fraction) predicting the median-binarised AG score reaches AUROC 0.827 (tcell) / 0.761 (k562) / 0.718 (gm12878) on a shuffled held-out half (seed 0); ridge decodability of log-score R^2 0.373 / 0.234 / 0.152. AG's absolute score level is strongly composition-decodable even though its within-matched-set ranking is invariant (R2).
+deviations: R4 implemented as logistic on the median-binarised AG score (plan wording: "composition-only model on AlphaGenome's own scores"); repeat feature implemented as >=4-base run fraction; first R4 attempt used an unshuffled half-split and reported meaningless negative R^2 - recomputed with a shuffled split (seed 0) and both statistics reported.
+cost_note: API-bound CPU jobs, ~15h wall total, near-zero GPU credits; ~$0.5 of credits at most
+writeup: docs/results/alphagenome_baseline.md

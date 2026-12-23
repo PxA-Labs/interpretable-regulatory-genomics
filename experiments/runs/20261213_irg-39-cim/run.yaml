@@ -1,0 +1,18 @@
+run_id: 20261213_irg-39-cim
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/39-cim/train.py
+kind: model experiment (experiment 39); precommitted design and rules in docs/research/cim_model_plan.md
+model: CIM - 128 strand-symmetric motif filters of width 19 (64 JASPAR2024-seeded, seed-anchor penalty 1.0, selection from training rows only), per-sequence composition standardisation, exact logit decomposition (bias + 128 motif terms + 8 low-rank pair terms); ~10k parameters
+data: PxALabs/irg-lm-windows GC-matched tables (tcell, k562, gm12878), chromosome split as published; primary metric GC+CpG 8x8 matched test AUROC; seeds 0/1/2 for the main variant, seed 0 for ablations
+baseline: tuned 6-mer XGBoost (32-trial validation search as in stage-1b LM probes), run in-job on the same split, predictions saved for the paired bootstrap (B=2000, seed 0)
+outputs:
+  models: PxALabs/irg-cim-models (private; {bio}_{variant}_seed{seed}.safetensors + _meta.json with the JASPAR seed mapping)
+  results: PxALabs/irg-cim-runs (private; {bio}_{variant}_seed{seed}.json)
+jobs: {tcell: 6b2bea671ba84414f28cae80, k562: 6b2bea69b24e6835cb61cea2, gm12878: 6b2bea6cb24e6835cb61ceae} (each ran 5 trainings sequentially; --timeout 4h)
+smoke: 256-row smoke run completed first (job 6b2bdffbb24e6835cb61bce8); four earlier submit attempts fixed image package gaps, an axis-order bug, a numpy/tensor call bug and a non-contiguous safetensors buffer before the full run
+verdicts:
+  R1 (beats tuned XGBoost at matched composition, lower bootstrap bound > 0 in >= 2 of 3): H0 in all three (T cell -0.0429 [-0.0528,-0.0334], K562 -0.0675 [-0.0757,-0.0591], GM12878 -0.0431 [-0.0512,-0.0351])
+  R2 (invariance gap <= 0.03): FAIL (gaps 0.163 / 0.122 / 0.091)
+  R3 (seed Pearson >= 0.7 and B-lymphoid enrichment in GM12878): PASS (0.998-0.999; SPI1/PU.1 among GM12878 top contributors, absent from K562)
+  R4 (ablations, seed 0): standardisation slightly hurts matched AUROC (+0.003/+0.005/+0.015 for nostd) and does not reduce the gap; pairwise head neutral
+cost_note: 3 jobs x ~90 min t4-small wall (much of it the XGBoost search); well under $2 of the credits
+writeup: docs/results/cim_model.md

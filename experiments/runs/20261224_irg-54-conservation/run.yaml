@@ -1,0 +1,11 @@
+run_id: 20261224_irg-54-conservation
+platform: Hugging Face Jobs (t4-small); script hf_jobs/54-conservation/train.py (PR #212)
+kind: model experiment (experiment 54); rules in docs/research/exp54_63_plans.md #54
+design: attach per-window phyloP (pinned UCSC bigWig, size-verified; train/val fetched fresh, test from the irg-conservation-phylop cache); arm A = normal training, arm B = each window's 100 highest-phyloP bases replaced by composition-preserving permutation; ShallowCNN + CIM, seeds 0/1/2; identical reduced epoch budgets in both arms
+verdicts:
+  R1 (masked-model drop, bootstrap-positive = models use conserved signal): PASS in 3/3 for both families - CNN -0.066..-0.094, CIM -0.043..-0.082, all CIs excluding 0; first attribution of a matched-set signal component to conserved bases
+  R2 (reported): matched AUROC by conservation tercile is non-monotone (middle highest) - conservation is not a difficulty axis
+outputs: PxALabs/irg-cim-runs exp54_*.json + {bio}_exp54_cons_attach.parquet
+jobs: exp54-full x3 (tcell 6b2c3bab1, k562 6b2c3badb, gm12878 6b2c3baf1)
+cost_note: ~2.7 t4-hours
+writeup: docs/results/exp54_conservation.md

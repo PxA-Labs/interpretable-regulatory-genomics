@@ -313,6 +313,7 @@ def get_checkpoint(fname):
 # ---------- CIM-2: load exp-46 model or train in-job (exp-46 recipe) ----------
 cim2_file = f"{bio}_cim2_full_seed0.safetensors" if not SMOKE else f"{bio}_cim2_full_seed0_smoke.safetensors"
 cim2_path, cim2_src = get_checkpoint(cim2_file)
+CIM2_INJOB = None  # set by the in-job training branch below
 SH = None
 if cim2_path is None:
     print(f"CIM-2 checkpoint absent; training in-job (exp-46 recipe, K={K_SHUF})", flush=True)
@@ -364,7 +365,7 @@ if cim2_path is None:
             patience += 1
             if patience >= PATIENCE_CIM2: break
     m2.load_state_dict(best_state)
-    MODELS["cim2"] = m2  # the in-job-trained CIM-2 is the cim2 variant's backbone
+    CIM2_INJOB = m2  # wired into MODELS below, once the dict exists
     tag = f"{bio}_cim2_full_seed0" + ("_smoke" if SMOKE else "")
     save_file({k: v.contiguous() for k, v in best_state.items()}, "cim2.safetensors")
     api.upload_file(path_or_fileobj="cim2.safetensors", path_in_repo=f"{tag}.safetensors",
@@ -394,15 +395,18 @@ MODELS = {}
 for variant in ("full", "nostd"):
     MODELS[variant] = load_cim39(variant)
 if cim2_path is not None:
-    MODELS["cim2"] = None  # loaded lazily below (needs SH)
+    pass  # loaded below (needs SH)
 if SH is None:  # shuffles needed for cim2 features even when the model is loaded
     ts = time.time()
     SH = dinuc_shuffle(XI, K_SHUF, SHUF_ITERS, SHUF_ATTEMPTS, SHUF_SEED)
     print(f"shuffles generated in {time.time()-ts:.0f}s", flush=True)
-if MODELS.get("cim2", "x") is None:
+if cim2_path is not None:
     m2 = CIM2().cuda()
     m2.load_state_dict(load_file(cim2_path))
     MODELS["cim2"] = m2
+else:
+    assert CIM2_INJOB is not None, "in-job CIM-2 missing"
+    MODELS["cim2"] = CIM2_INJOB
 
 
 def features_of(variant, idx_np, bs=1024):

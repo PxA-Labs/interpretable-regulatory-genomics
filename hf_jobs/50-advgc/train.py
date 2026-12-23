@@ -319,14 +319,21 @@ if cim2_path is None:
     ts = time.time()
     SH = dinuc_shuffle(XI, K_SHUF, SHUF_ITERS, SHUF_ATTEMPTS, SHUF_SEED)
     # exactness check: overlapping-dinucleotide counts must be identical for every shuffle
+    # (chunked over rows: the full one-hot of all shuffles is ~14 GB for the big biosamples)
     with torch.no_grad():
-        xt = torch.from_numpy(XI).cuda().long()
-        xoh = OHC[xt][..., :4]                      # (N, L, 4)
-        orig = torch.einsum("blc,bld->bcd", xoh[:, :-1], xoh[:, 1:])   # (N, 4, 4)
-        shoh = OHC[SH.long()][..., :4]              # (N, K, L, 4)
-        shd = torch.einsum("bklc,bkld->bkcd", shoh[:, :, :-1], shoh[:, :, 1:])  # (N, K, 4, 4)
-        assert (orig.unsqueeze(1) == shd).all(), "dinucleotide preservation violated"
-        same = (SH.long() == xt.unsqueeze(1)).float().mean().item()
+        ok, same, tot = [], 0, 0
+        for c0 in range(0, len(XI), 1024):
+            sl = slice(c0, c0 + 1024)
+            xt_c = torch.from_numpy(XI[sl]).cuda().long()           # (R, L)
+            xoh = OHC[xt_c][..., :4]                                 # (R, L, 4)
+            orig = torch.einsum("blc,bld->bcd", xoh[:, :-1], xoh[:, 1:])
+            shoh = OHC[SH[sl].long()][..., :4]                       # (R, K, L, 4)
+            shd = torch.einsum("bklc,bkld->bkcd", shoh[:, :, :-1], shoh[:, :, 1:])
+            ok.append((orig.unsqueeze(1) == shd).all(dim=(2, 3)).cpu())
+            same += (SH[sl].long() == xt_c.unsqueeze(1)).sum().item()
+            tot += SH[sl].numel()
+        assert torch.cat(ok).all(), "dinucleotide preservation violated"
+        same = same / tot
     print(f"shuffles exact-checked in {time.time()-ts:.0f}s; frac positions unchanged vs original {same:.3f}", flush=True)
     torch.manual_seed(0); np.random.seed(0)
     m2 = CIM2().cuda()

@@ -7,7 +7,7 @@ Costs are estimates; actuals recorded when the run completes.
 | Exp | Short name | Rules doc | Status | Jobs (HF) | Est. cost | Results doc |
 |---|---|---|---|---|---|---|
 | 39 | CIM: composition-invariant motif-syntax model | `cim_model_plan.md` | **COMPLETE** (R1 H0, R2 FAIL, R3 PASS) | tcell/k562/gm12878 full2 COMPLETED | ~$1.5 | `docs/results/cim_model.md` |
-| 40 | AlphaGenome under shortcut control | `alphagenome_baseline_plan.md` | running (API scored; XGB phase) | ag40-full x3 | ~$0.5 | pending |
+| 40 | AlphaGenome under shortcut control | `alphagenome_baseline_plan.md` | **COMPLETE** (R1 H1 3/3, R2 PASS 3/3 - first to clear the invariance bar; R4 probe: score level composition-decodable 0.72-0.83 AUROC) | ag40-full x3 COMPLETED (tcell 6b2bf15cb, k562 6b2bf17f1, gm12878 6b2bf1a16) | ~$0.5 actual (API-bound CPU) | `docs/results/alphagenome_baseline.md` |
 | 41 | Mini multi-track supervision | `minitrack_plan.md` | training (labels done, md5-verified) | exp41-train x3 | ~$3 | pending |
 | 42 | Full learning-curve grid (W4.4) | `learningcurves_full_plan.md` | running (smoke passed) | grid42-full x3 | ~$12 | pending |
 | 43 | Caduceus + CNN stack/residual | `caduceus_cnn_plan.md` | running | exp43-full x3 | ~$2.5 | pending |

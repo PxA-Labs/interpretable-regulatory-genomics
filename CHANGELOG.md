@@ -122,6 +122,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - feat: stage 0 smoke for DNA language-model probes (notebook 35) ([#196](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/196)) by @purvanshjoshi on 2026-12-12
 
 
+- docs: experiments 64-67 complete: MIT-style probes, contamination, pretrained baselines (Sei), context bias - run records, write-ups, registry rows ([#215](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/215)) by @purvanshjoshi on 2026-12-24
+
+- docs: experiments 53, 54, 56, 59 complete: adversarial negative mining, conservation-conditional evaluation, functional overlay, planted-motif calibration ([#217](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/217)) by @purvanshjoshi on 2026-12-24
+
+- docs: experiment 40 AlphaGenome baseline - R1 H1 3/3, R2 PASS 3/3 (first score to clear the invariance bar), R4 composition-decodability probe ([#219](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/219)) by @purvanshjoshi on 2026-12-24
+
+- docs: experiment 48 cross-cell AlphaGenome conditioning - R1 H1 3/3, conditioning survives composition control ([#221](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/221)) by @purvanshjoshi on 2026-12-24
+
+- docs: experiment 52 10-seed variance decomposition - no stable headline gap, ensembles recover a small edge ([#223](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/223)) by @purvanshjoshi on 2026-12-24
+
 - docs: experiment results - 49, 51, 55, 57, 58, 62 ([#213](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/213)) by @purvanshjoshi on 2026-12-23
 
 - docs: restore the 48-hour acknowledgement commitment in SECURITY.md ([#202](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/202)) by @purvanshjoshi on 2026-12-12

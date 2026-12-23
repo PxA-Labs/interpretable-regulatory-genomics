@@ -27,10 +27,10 @@ Costs are estimates; actuals recorded when the run completes.
 | 57 | Attribution stability across seeds | `exp54_63_plans.md` #57 | pending launch | - | ~$1.5 | pending |
 | 58 | Per-class CIM decomposition | `exp54_63_plans.md` #58 | pending launch | - | ~$0.5 | pending |
 | 59 | Planted-motif calibration for CIM | `exp54_63_plans.md` #59 | pending launch | - | ~$2 | pending |
-| 60 | Small-scale SSL test | `exp54_63_plans.md` #60 | pending launch | - | ~$3 | pending |
-| 61 | Long-context (2/4 kb) test | `exp54_63_plans.md` #61 | pending launch | - | ~$3 | pending |
-| 62 | Multi-biosample CIM | `exp54_63_plans.md` #62 | pending launch | - | ~$2 | pending |
-| 63 | Hybrid CIM -> XGBoost | `exp54_63_plans.md` #63 | pending launch | - | ~$1.5 | pending |
+| 60 | Small-scale SSL test | `exp54_63_plans.md` #60 | running (smoke passed; ssl/random/shuffled x 3 seeds) | exp60-full x27 (queued/running) | ~$2 | pending |
+| 61 | Long-context (2/4 kb) test | `exp54_63_plans.md` #61 | running (smoke passed; hg38 chromFa tarball pinned, midsection match 1.0) | exp61-full x3 (tcell/k562/gm12878) | ~$1.5 | pending |
+| 62 | Multi-biosample CIM | `exp54_63_plans.md` #62 | running (smoke passed; Spi1 forced into pooled seeds, rank 86) | exp62-full x3 (seeds 0/1/2) | ~$1 | pending |
+| 63 | Hybrid CIM -> XGBoost | `exp54_63_plans.md` #63 | running (smoke passed; 6-mer vs 6-mer|z arms, 24-trial search) | exp63-full x9 (3 bios x seeds 0-2) | ~$2 | pending |
 
 | 64 | Mechanistic invariance tests (MIT-style) | `exp64_67_plans.md` #64 | pending launch | - | ~$2 | pending |
 | 65 | Negative-set contamination, three routes | `exp64_67_plans.md` #65 | pending launch | - | ~$1.5 | pending |

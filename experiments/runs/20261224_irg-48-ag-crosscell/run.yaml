@@ -1,0 +1,20 @@
+run_id: 20261224_irg-48-ag-crosscell
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/48-ag-crosscell/; AlphaGenome API via --secrets ALPHAGENOME_API_KEY
+kind: baseline evaluation (experiment 48); precommitted design and rules in docs/research/exp46_48_plans.md #48
+model: AlphaGenome (DeepMind, API) scored with each biosample's test windows under all three DNase ontology terms (CL:0000900 T cell, EFO:0002067 K562, EFO:0002784 GM12878); within = own-cell term, cross_* = other-cell terms; xgb6_prob cached from exp 40
+data: same matched test windows as exp 40 (tcell 12422, k562 15863, gm12878 16600); d1_flag = run 19 D1 (cCRE in exactly one biosample)
+outputs:
+  scores: PxALabs/irg-alphagenome-scores (private; {bio}_crosscell_scores.csv: id, label_binary, gc, ag_* per-term scores, within, cross_*, xgb6_prob, d1_flag)
+jobs:
+  full: {tcell: 6b2c371db24e6835cb623a68 (1h23m), k562: 6b2c371fb24e6835cb623a6a (1h45m), gm12878: 6b2c3721b24e6835cb623a70 (1h50m)} - all COMPLETED
+  smoke: 6b2c35981ba84414f28d0b75 (passed); two earlier smokes failed on API payload issues and were fixed before the fleet
+verdicts:
+  R1 (within-cell beats best cross-cell, bootstrap-positive margin in >= 2 of 3): H1 in 3/3.
+    Margins: tcell +0.0061 [+0.0040, +0.0084], k562 +0.0614 [+0.0573, +0.0657], gm12878 +0.1203 [+0.1152, +0.1251] (paired window bootstrap B=2000 seed 0).
+    Within AUROC 0.978/0.972/0.986; best cross AUROC 0.972 (GM12878 term on T cell windows) / 0.911 / 0.866.
+    Cell-type conditioning survives composition control - but cross-cell scores stay high (0.83-0.97), so AG's accessibility prediction is mostly cell-agnostic at this scale; conditioning adds +0.006 to +0.12.
+  D1 specificity contrast (reported): on run-19 D1 windows (cCRE in exactly one biosample) the within-minus-best-cross contrast exceeds the non-D1 contrast in 3/3 (tcell 0.382 vs 0.322, k562 0.410 vs -0.224, gm12878 0.193 vs -0.508): conditioning concentrates exactly where specificity is expected.
+  R2 (rank agreement with run 19, reported): pairwise confusability ordering agrees with run 19's zero-shot models - GM12878-vs-T most confusable under both (AG mean gap 0.079; run 19 AUROC 0.662), K562-vs-T least (AG 0.101; run 19 0.768); rank agreement +1.0 over 3 pairs (weak, n=3).
+deviations: variant scoring part (b) skipped per plan fallback ("else skip (b) and record it") - no rsID overlap table available in-job; R2 implemented as ordering agreement over the three biosample pairs rather than a per-window correlation (run 19 per-window scores not redistributed).
+cost_note: 3 t4-small jobs ~4.6h wall total, ~$2.1 of credits (API-bound)
+writeup: docs/results/exp48_crosscell.md

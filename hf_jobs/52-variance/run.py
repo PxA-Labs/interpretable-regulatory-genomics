@@ -227,7 +227,6 @@ t0 = time.time()
 KM = kmer_features(XI)
 dtr_full = xgb.QuantileDMatrix(KM[tr_idx], Y[tr_idx], max_bin=128)
 dva2 = xgb.QuantileDMatrix(KM[va_idx], Y[va_idx], ref=dtr_full, max_bin=128)
-dte2 = xgb.QuantileDMatrix(KM[te_idx], ref=dtr_full, max_bin=128)
 srng = np.random.default_rng(2301); best = (None, None, None)
 
 
@@ -254,10 +253,12 @@ for s in SEEDS:
     t0 = time.time()
     sub = np.random.default_rng(1000 + s).choice(tr_idx, size=max(int(len(tr_idx) * SUB_FRAC), 2), replace=False)
     dtrs = xgb.QuantileDMatrix(KM[sub], Y[sub], max_bin=128)
+    dva_s = xgb.QuantileDMatrix(KM[va_idx], Y[va_idx], ref=dtrs, max_bin=128)  # must ref THIS training set
+    dte_s = xgb.QuantileDMatrix(KM[te_idx], ref=dtrs, max_bin=128)
     p = {"objective": "binary:logistic", "eval_metric": "auc", "tree_method": "hist", "device": "cuda",
          "seed": 1000 + s, "max_bin": 128, **best[2]}
-    bst = xgb.train(p, dtrs, num_boost_round=1500, evals=[(dva2, "val")], early_stopping_rounds=40, verbose_eval=False)
-    pte = bst.predict(dte2, iteration_range=(0, int(bst.best_iteration) + 1))
+    bst = xgb.train(p, dtrs, num_boost_round=1500, evals=[(dva_s, "val")], early_stopping_rounds=40, verbose_eval=False)
+    pte = bst.predict(dte_s, iteration_range=(0, int(bst.best_iteration) + 1))
     xgb_pte[s] = pte.astype(np.float32)
     xgb_rows[s] = {"val_auc": float(bst.best_score), "full_auc": fast_auc(yte, pte),
                    "matched_auc": fast_auc(yte[MK], pte[MK]), "n_train_rows": int(len(sub)),

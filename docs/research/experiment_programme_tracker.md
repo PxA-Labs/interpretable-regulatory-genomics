@@ -13,9 +13,9 @@ Costs are estimates; actuals recorded when the run completes.
 | 43 | Caduceus + CNN stack/residual | `caduceus_cnn_plan.md` | running | exp43-full x3 | ~$2.5 | pending |
 | 44 | Cluster-control redraws | `cluster_redraws_plan.md` | queued/running | exp44-full x3 | ~$1.5 | pending |
 | 45 | Shuffle-ladder multi-seed | `shuffle_seeds_plan.md` | running (smoke passed; full fleet queued) | exp45-smoke 6b2c3145 (COMPLETED 46s); exp45-full: tcell 6b2c3298, k562 6b2c329b, gm12878 6b2c329d | ~$1.3 | pending |
-| 46 | CIM-2 shuffle-null standardisation | `exp46_48_plans.md` #46 | pending launch | - | ~$4 | pending |
-| 47 | Fine-tuned vs frozen Caduceus | `exp46_48_plans.md` #47 | pending launch | - | ~$5 | pending |
-| 48 | Cross-cell AlphaGenome conditioning | `exp46_48_plans.md` #48 | pending launch | - | ~$3 | pending |
+| 46 | CIM-2 shuffle-null standardisation | `exp46_48_plans.md` #46 | running (smoke passed; full runs launched) | cim2-full x3: 6b2c3150b (tcell), 6b2c3153b (k562), 6b2c31561 (gm12878) | ~$4 | pending |
+| 47 | Fine-tuned vs frozen Caduceus | `exp46_48_plans.md` #47 | running (smoke passed; wave-1 launched: 4 arms/lrs x seed 0; wave-2 = winner x seeds 1/2 after validation selection) | ft-full x3: 6b2c3430b (tcell), 6b2c3432b (k562), 6b2c3434b (gm12878) | ~$5 | pending |
+| 48 | Cross-cell AlphaGenome conditioning | `exp46_48_plans.md` #48 | running (smoke passed; full runs launched) | ag48-full x3: 6b2c371db (tcell), 6b2c371fb (k562), 6b2c3721b (gm12878) | ~$3 | pending |
 | 49 | Planted-spacing grammar probe | `exp49_53_plans.md` #49 | running (smoke passed; full queued) | exp49-smoke 6b2c34b3b (COMPLETED 99s); exp49-full 6b2c3674 | ~$1.5 | pending  |
 | 50 | Adversarial GC recovery from CIM features | `exp49_53_plans.md` #50 | running (smoke passed; full fleet queued) | exp50-smoke 6b2c34bc (COMPLETED 29s); exp50-full: tcell 6b2c3618, k562 6b2c361b, gm12878 6b2c361f | ~$1 | pending  |
 | 51 | Weak-label (DNase-peak) scaling | `exp49_53_plans.md` #51 | running (smoke passed; full fleet queued) | exp51-smoke 6b2c34c1 (COMPLETED 105s); exp51-full x9: tcell 1x 6b2c362c / 3x 6b2c362e / 10x 6b2c3631, k562 1x 6b2c3633 / 3x 6b2c3636 / 10x 6b2c363a, gm12878 1x 6b2c363c / 3x 6b2c363f / 10x 6b2c3642 | ~$3 | pending  |

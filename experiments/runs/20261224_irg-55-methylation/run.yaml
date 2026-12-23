@@ -1,0 +1,11 @@
+run_id: 20261224_irg-55-methylation
+platform: Hugging Face Jobs (t4-small); script hf_jobs/55-methylation/run.py (PR #212)
+kind: evaluation experiment (experiment 55); rules in docs/research/exp54_63_plans.md #55
+design: attach per-window mean CpG methylation from verified WGBS accessions (ENCSR765JPC K562, ENCSR890UQO GM12878; md5s verified against docs/data/w43_sources.md, abort-on-mismatch); triple-match GC x CpG o/e x methylation (6x6x6) on the same valid pool as the 6x6 double reference; re-score XGB6/ShallowCNN/CIM from published saved weights (no retraining)
+verdicts:
+  R1 (>= 90% of double-matched AUROC retained, >= 2 of 3 biosamples): H1 on both available biosamples - all three families in both keep >= 90%; deltas -0.032/-0.035/-0.038 (K562) and -0.074/-0.073/-0.066 (GM12878), all CIs excluding 0
+  documented: T cell skipped - no verified WGBS accession exists (run 28); positives hypomethylated vs negatives inside GC+CpG-matched subsets (mean M 0.13-0.19 vs 0.46-0.57)
+outputs: PxALabs/irg-cim-runs exp55_{k562,gm12878}.json + {bio}_exp55_meth.parquet
+jobs: {k562: 6b2c3bb21, gm12878: 6b2c3bb41} (~7 min each)
+cost_note: ~0.2 t4-hours
+writeup: docs/results/exp55_methylation.md

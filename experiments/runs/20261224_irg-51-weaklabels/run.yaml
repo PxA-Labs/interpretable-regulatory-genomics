@@ -1,0 +1,12 @@
+run_id: 20261224_irg-51-weaklabels
+platform: Hugging Face Jobs (t4-small); script hf_jobs/51-weaklabels/build_and_train.py (PR #211)
+kind: model experiment (experiment 51); rules in docs/research/exp49_53_plans.md #51
+design: additive weak-label scaling - benchmark train + disjoint DNase-peak-summit weak positives (pinned experiments), volumes 1x/3x/10x target; negatives GC+CpG 8x8 matched to the weak pool; eval on the original cCRE matched test sets; leak-free (train chromosomes only)
+verdicts:
+  R1 (matched AUROC rises with volume, interval excluding 0): H0 - only T cell XGB gains (+0.012 at 2.75x), all other cells flat or slightly down
+  R2 (reported): full-minus-matched gap does not shrink with volume
+  volume shortfall documented by the jobs: achieved 2.75x (T cell) / 1.45x (GM12878) / 1.12x (K562); all 10x cells identity-skipped (K562 weak pool = 4,968 windows); the H0 is bounded by the achieved range
+outputs: PxALabs/irg-cim-runs exp51_*.json (9 cells)
+jobs: exp51-full x9 (tcell 6b2c362c/6b2c362e/6b2c3631, k562 6b2c3633/6b2c3636/6b2c363a, gm12878 6b2c363c/6b2c363f/6b2c3642; several relaunched after transient registry-pull failures, zero cost)
+cost_note: ~2.6 t4-hours
+writeup: docs/results/exp51_weaklabels.md

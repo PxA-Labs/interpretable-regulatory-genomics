@@ -20,7 +20,7 @@ Inputs mounted read-only: /input/win (PxALabs/irg-lm-windows), /input/emb (PxALa
   /input/clusters (PxALabs/irg-cluster-assignments).
 Outputs: one JSON -> PxALabs/irg-cim-runs as {bio}_cadstack.json; seed-0 CNN safetensors -> PxALabs/irg-cim-models.
 """
-import json, os, subprocess, sys, time
+import gc as _gcm, json, os, subprocess, sys, time
 
 for _att in range(3):  # transient PyPI read timeouts happen on the cluster
     r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub", "pandas", "numpy", "torch", "xgboost", "pyarrow", "scikit-learn", "scipy", "safetensors"], capture_output=True, text=True)
@@ -44,7 +44,9 @@ PFX = "smoke_" if SMOKE else ""
 SEEDS = [0, 1, 2]
 BATCH, EPOCHS, PATIENCE, LR, WD, KW = 256, 60, 8, 1e-3, 0.01, 15
 NT, XCAP, XES, B = (2 if SMOKE else 24), 1500, 40, (100 if SMOKE else 2000)
-NF_CAND = [32] if SMOKE else [32, 64, 128, 256]
+NF_PIN = os.environ.get("EXP43_NF")  # optional: pin E2 n_filters (validation-selected) and skip the nf tuning pass
+NF_CAND = [int(NF_PIN)] if NF_PIN else ([32] if SMOKE else [32, 64, 128, 256])
+XGB_DEV = "cuda"
 CNN_EPOCHS = 3 if SMOKE else EPOCHS
 CNN_PATIENCE = 2 if SMOKE else PATIENCE
 N_FOLDS = 5
@@ -169,10 +171,16 @@ print("fold chrom blocks:", [["f%d" % gi] + list(g) for gi, g in enumerate(group
 
 
 # ---------- XGBoost experts (search protocol verbatim from the templates) ----------
+def free_gpu():  # xgboost device=cuda needs the GPU; torch's caching allocator must be drained first
+    _gcm.collect(); torch.cuda.empty_cache(); torch.cuda.ipc_collect()
+    print(f"gpu mem after free: {torch.cuda.memory_allocated()/1e9:.2f}GB alloc, {torch.cuda.memory_reserved()/1e9:.2f}GB reserved", flush=True)
+
+
 def loguni(rg, lo, hi): return float(np.exp(rg.uniform(np.log(lo), np.log(hi))))
 
 
 def xgb_search(X, name):
+    global XGB_DEV
     dtr = xgb.QuantileDMatrix(X[tr], Y[tr], max_bin=128)
     dva = xgb.QuantileDMatrix(X[va], Y[va], ref=dtr, max_bin=128)
     dte = xgb.QuantileDMatrix(X[te], ref=dtr, max_bin=128)
@@ -182,8 +190,13 @@ def xgb_search(X, name):
              "subsample": float(rng.uniform(0.5, 1.0)), "colsample_bytree": loguni(rng, 0.05, 0.6),
              "min_child_weight": loguni(rng, 1, 30), "reg_lambda": loguni(rng, 0.5, 100),
              "reg_alpha": loguni(rng, 1e-3, 10), "gamma": loguni(rng, 1e-3, 1.0)}
-        p = {"objective": "binary:logistic", "eval_metric": "auc", "tree_method": "hist", "device": "cuda", "seed": 1000 + i, "max_bin": 128, **c}
-        bst = xgb.train(p, dtr, num_boost_round=XCAP, evals=[(dva, "val")], early_stopping_rounds=XES, verbose_eval=False)
+        p = {"objective": "binary:logistic", "eval_metric": "auc", "tree_method": "hist", "device": XGB_DEV, "seed": 1000 + i, "max_bin": 128, **c}
+        try:
+            bst = xgb.train(p, dtr, num_boost_round=XCAP, evals=[(dva, "val")], early_stopping_rounds=XES, verbose_eval=False)
+        except xgb.core.XGBoostError as e:  # CUDA OOM fallback: the hist algorithm is identical on CPU
+            print(f"  {name}: xgb cuda failed ({str(e)[:120]}); falling back to device=cpu", flush=True)
+            XGB_DEV = "cpu"; p["device"] = "cpu"
+            bst = xgb.train(p, dtr, num_boost_round=XCAP, evals=[(dva, "val")], early_stopping_rounds=XES, verbose_eval=False)
         if bst.best_score > best[0]:
             bi = int(bst.best_iteration) + 1
             best = (float(bst.best_score), i, p, (bst.predict(dva, iteration_range=(0, bi)), bst.predict(dte, iteration_range=(0, bi))))
@@ -192,10 +205,16 @@ def xgb_search(X, name):
 
 
 def xgb_fit(X, params, fit_rows, pred_rows_list, seed):
-    p = dict(params); p["seed"] = seed
+    global XGB_DEV
+    p = dict(params); p["seed"] = seed; p["device"] = XGB_DEV
     dtr = xgb.QuantileDMatrix(X[fit_rows], Y[fit_rows], max_bin=128)
     dva = xgb.QuantileDMatrix(X[va_idx], Y[va_idx], ref=dtr, max_bin=128)
-    bst = xgb.train(p, dtr, num_boost_round=XCAP, evals=[(dva, "val")], early_stopping_rounds=XES, verbose_eval=False)
+    try:
+        bst = xgb.train(p, dtr, num_boost_round=XCAP, evals=[(dva, "val")], early_stopping_rounds=XES, verbose_eval=False)
+    except xgb.core.XGBoostError:
+        print("  xgb fit: cuda failed; falling back to device=cpu", flush=True)
+        XGB_DEV = "cpu"; p["device"] = "cpu"
+        bst = xgb.train(p, dtr, num_boost_round=XCAP, evals=[(dva, "val")], early_stopping_rounds=XES, verbose_eval=False)
     bi = int(bst.best_iteration) + 1
     dmats = []
     for pr in pred_rows_list:
@@ -293,14 +312,18 @@ def train_cnn(nf, seed, fit_rows, target_rows, mode):
 
 
 # E2: tune n_filters on validation (seed 0), OOF folds at seed 0, final per-seed val/test preds
-print("E2: tuning n_filters on validation", flush=True)
-nf_scores = {}
-for nf in NF_CAND:
-    v, _, _ = train_cnn(nf, 0, tr_idx, None, "clf")
-    nf_scores[nf] = v
-    print(f"  nf={nf}: val AUC {v:.4f}", flush=True)
-NF_BEST = max(nf_scores, key=nf_scores.get)
-print("E2 tuned: nf =", NF_BEST, flush=True)
+if NF_PIN:
+    NF_BEST = int(NF_PIN); nf_scores = {}
+    print(f"E2 n_filters pinned to {NF_BEST} (validation-selected in a prior identical-code run)", flush=True)
+else:
+    print("E2: tuning n_filters on validation", flush=True)
+    nf_scores = {}
+    for nf in NF_CAND:
+        v, _, _ = train_cnn(nf, 0, tr_idx, None, "clf")
+        nf_scores[nf] = v
+        print(f"  nf={nf}: val AUC {v:.4f}", flush=True)
+    NF_BEST = max(nf_scores, key=nf_scores.get)
+    print("E2 tuned: nf =", NF_BEST, flush=True)
 
 e2_oof = np.full(len(d), np.nan, dtype=np.float32)
 for f in range(N_FOLDS):
@@ -318,6 +341,7 @@ for sd in SEEDS:
     if sd == 0:
         save_file({k: v2.contiguous() for k, v2 in state.items()}, "e2_cnn.safetensors")
     print(f"  E2 seed {sd}: val {v:.4f} matched {E2['per_seed'][sd]['matched_auc']:.4f}", flush=True)
+mdl = None; free_gpu()  # hand the GPU to xgboost
 
 # ---------- run the XGBoost experts ----------
 print("E1: tuned 6-mer XGBoost", flush=True)
@@ -374,6 +398,7 @@ for sd in SEEDS:
     if sd == 0:
         save_file({k: v2.contiguous() for k, v2 in state.items()}, "res_cnn.safetensors")
     print(f"  residual CNN seed {sd}: val MSE {-v:.5f}", flush=True)
+mdl = None; free_gpu()
 
 # C2 + residual CNN: logistic on [C2 val prob, residual CNN val prob] fitted on validation, applied to test
 c2plus = {}
@@ -398,7 +423,7 @@ res = {"biosample": bio, "smoke": SMOKE, "seeds": SEEDS,
        "experts": {
            "e1_kmer6": {"val_auc": E1["val_auc"], "search_trial": E1["trial"],
                         "per_seed": {str(sd): {"matched_auc": E1["per_seed"][sd]["matched_auc"], "full_auc": E1["per_seed"][sd]["full_auc"]} for sd in SEEDS}},
-           "e2_cnn": {"nf": int(NF_BEST), "nf_val_auc": {str(k): v for k, v in nf_scores.items()},
+           "e2_cnn": {"nf": int(NF_BEST), "nf_pinned": bool(NF_PIN), "nf_val_auc": {str(k): v for k, v in nf_scores.items()},
                       "per_seed": {str(sd): {"val_auc": E2["per_seed"][sd]["val_auc"], "matched_auc": E2["per_seed"][sd]["matched_auc"], "full_auc": E2["per_seed"][sd]["full_auc"]} for sd in SEEDS}},
            "e3_caduceus_pretrained": {"val_auc": E3["val_auc"], "search_trial": E3["trial"], "emb_dim": int(EMB_P.shape[1]),
                                       "per_seed": {str(sd): {"matched_auc": E3["per_seed"][sd]["matched_auc"], "full_auc": E3["per_seed"][sd]["full_auc"]} for sd in SEEDS}},

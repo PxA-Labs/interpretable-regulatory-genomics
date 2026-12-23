@@ -1,0 +1,11 @@
+run_id: 20261224_irg-59-calibration
+platform: Hugging Face Jobs (t4-small); script hf_jobs/59-calibration/run.py (PR #212)
+kind: calibration experiment (experiment 59); calibration curve with permutation nulls, no H rule
+design: plant 10 JASPAR library motifs into GC-matched backgrounds at strength {0.5,1,2,4} x prevalence {5%,20%,50%} x seeds 0-2 (+3 rate-0 nulls); train CIM per cell (exp-20 planting protocol, exp-39 recipe with epochs 15/patience 3); detection = planted-motif AUC vs 95th percentile of a 1000-draw carriage-permutation null
+findings:
+  full 12-cell grid passes everywhere: >= 7.3/10 motifs at strength 0.5 (all rates), 9-10/10 at strength 1, 10/10 at strength >= 2 - CIM's seed-anchored interpretation is sensitive even at the weakest planted cell; strengthens the reading of exp 39's R3 pass
+  deviation (documented): seed augmentation (strict top-54 + the 10 library motifs; the strict rule never ranks planted motifs in the top 64, best 141/868), strict-selection fraction reported per cell
+outputs: PxALabs/irg-cim-runs exp59_result.json
+jobs: {exp59-full: 6b2c3b} 
+cost_note: ~1.5 t4-hours
+writeup: docs/results/exp59_calibration.md

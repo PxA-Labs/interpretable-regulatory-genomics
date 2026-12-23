@@ -1,0 +1,11 @@
+run_id: 20261224_irg-56-functional
+platform: Hugging Face Jobs (t4-small); script hf_jobs/56-functional/score.py (PR #212)
+kind: validation experiment (experiment 56); reported with bootstrap orderings, no H rule
+design: score run 24's STARR-seq significant windows (chr19-22, 10,243) and CRISPRi hit windows with tuned XGB, ShallowCNN, CIM and fresh AlphaGenome DNase calls (~10.5k, ~9.1k/h); lists reproduced from the run-24 records (sanity Spearman 0.915)
+findings:
+  STARR AUROC: XGB 0.662 [0.644, 0.680] > CNN 0.649 > AlphaGenome 0.630 ~ CIM 0.626 (overlapping intervals except XGB-vs-CIM); Spearman: AlphaGenome 0.279 > XGB 0.268 > CNN 0.249 > CIM 0.204
+  CRISPRi AUPRC 0.036-0.052 vs prevalence 0.040 - no model beats the base rate materially (reproduces run 24's H0 with two more families + a pretrained predictor)
+outputs: PxALabs/irg-cim-runs exp56_result.json + exp56_windows.parquet
+jobs: {exp56-full: 6b2c3bb9b}
+cost_note: ~0.7 t4-hours
+writeup: docs/results/exp56_functional.md

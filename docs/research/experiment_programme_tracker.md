@@ -12,7 +12,7 @@ Costs are estimates; actuals recorded when the run completes.
 | 42 | Full learning-curve grid (W4.4) | `learningcurves_full_plan.md` | running (smoke passed) | grid42-full x3 | ~$12 | pending |
 | 43 | Caduceus + CNN stack/residual | `caduceus_cnn_plan.md` | running | exp43-full x3 | ~$2.5 | pending |
 | 44 | Cluster-control redraws | `cluster_redraws_plan.md` | queued/running | exp44-full x3 | ~$1.5 | pending |
-| 45 | Shuffle-ladder multi-seed | `shuffle_seeds_plan.md` | building | - | ~$1.5 | pending |
+| 45 | Shuffle-ladder multi-seed | `shuffle_seeds_plan.md` | running (smoke passed; full fleet queued) | exp45-smoke 6b2c3145 (COMPLETED 46s); exp45-full: tcell 6b2c3298, k562 6b2c329b, gm12878 6b2c329d | ~$1.3 | pending |
 | 46 | CIM-2 shuffle-null standardisation | `exp46_48_plans.md` #46 | pending launch | - | ~$4 | pending |
 | 47 | Fine-tuned vs frozen Caduceus | `exp46_48_plans.md` #47 | pending launch | - | ~$5 | pending |
 | 48 | Cross-cell AlphaGenome conditioning | `exp46_48_plans.md` #48 | pending launch | - | ~$3 | pending |

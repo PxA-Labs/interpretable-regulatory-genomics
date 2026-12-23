@@ -16,11 +16,11 @@ Costs are estimates; actuals recorded when the run completes.
 | 46 | CIM-2 shuffle-null standardisation | `exp46_48_plans.md` #46 | pending launch | - | ~$4 | pending |
 | 47 | Fine-tuned vs frozen Caduceus | `exp46_48_plans.md` #47 | pending launch | - | ~$5 | pending |
 | 48 | Cross-cell AlphaGenome conditioning | `exp46_48_plans.md` #48 | pending launch | - | ~$3 | pending |
-| 49 | Planted-spacing grammar probe | `exp49_53_plans.md` #49 | pending launch | - | ~$1.5 | pending |
-| 50 | Adversarial GC recovery from CIM features | `exp49_53_plans.md` #50 | pending launch | - | ~$1 | pending |
-| 51 | Weak-label (DNase-peak) scaling | `exp49_53_plans.md` #51 | pending launch | - | ~$3 | pending |
-| 52 | 10-seed variance decomposition | `exp49_53_plans.md` #52 | pending launch | - | ~$2 | pending |
-| 53 | Adversarial negative mining | `exp49_53_plans.md` #53 | pending launch | - | ~$3 | pending |
+| 49 | Planted-spacing grammar probe | `exp49_53_plans.md` #49 | running (smoke passed; full queued) | exp49-smoke 6b2c34b3b (COMPLETED 99s); exp49-full 6b2c3674 | ~$1.5 | pending  |
+| 50 | Adversarial GC recovery from CIM features | `exp49_53_plans.md` #50 | running (smoke passed; full fleet queued) | exp50-smoke 6b2c34bc (COMPLETED 29s); exp50-full: tcell 6b2c3618, k562 6b2c361b, gm12878 6b2c361f | ~$1 | pending  |
+| 51 | Weak-label (DNase-peak) scaling | `exp49_53_plans.md` #51 | running (smoke passed; full fleet queued) | exp51-smoke 6b2c34c1 (COMPLETED 105s); exp51-full x9: tcell 1x 6b2c362c / 3x 6b2c362e / 10x 6b2c3631, k562 1x 6b2c3633 / 3x 6b2c3636 / 10x 6b2c363a, gm12878 1x 6b2c363c / 3x 6b2c363f / 10x 6b2c3642 | ~$3 | pending  |
+| 52 | 10-seed variance decomposition | `exp49_53_plans.md` #52 | running (smoke passed; full fleet queued) | exp52-smoke 6b2c357f (COMPLETED 41s); exp52-full: tcell 6b2c3648, k562 6b2c364a, gm12878 6b2c364d | ~$2 | pending  |
+| 53 | Adversarial negative mining | `exp49_53_plans.md` #53 | running (both smokes passed; stage-1 fleet queued, stage-2 follows each stage-1) | exp53-smoke s1 6b2c34cb (COMPLETED 50s) + s2 6b2c3597 (COMPLETED 43s); exp53-s1 x9: tcell 6b2c364f/6b2c3651/6b2c3654, k562 6b2c3656/6b2c365a/6b2c365c, gm12878 6b2c365e/6b2c3660/6b2c3663; s2 x9 launched as each s1 lands | ~$3 | pending  |
 | 54 | Conservation-conditional evaluation | `exp54_63_plans.md` #54 | pending launch | - | ~$2 | pending |
 | 55 | Methylation-conditioned matching | `exp54_63_plans.md` #55 | pending launch | - | ~$1.5 | pending |
 | 56 | STARR/CRISPRi functional overlay | `exp54_63_plans.md` #56 | pending launch | - | ~$1.5 | pending |

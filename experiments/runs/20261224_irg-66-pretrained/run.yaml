@@ -1,0 +1,12 @@
+run_id: 20261224_irg-66-pretrained
+platform: Hugging Face Jobs (t4-small); script hf_jobs/66-pretrained/score.py (this PR)
+kind: evaluation (experiment 66); rules in docs/research/exp64_67_plans.md #66
+design: score the cCRE test windows with pretrained Sei (Zenodo 4906997, md5-verified; 21,907 chromatin profiles; biosample-matched DNase track groups, group-mean primary) and ChromBPNet published DNase models (all 3 biosamples: ENCSR889ONK / ENCSR000EOT / ENCSR000EMT, nobias h5, sha recorded); context flanks from UCSC hg38 FASTA (sha256 recorded); tuned-XGB paired bootstrap as in exp 40
+verdicts:
+  R1 (matched AUROC beats tuned XGBoost, lower bound > 0, >= 2 of 3): Sei PASS 3/3 (+0.137/+0.055/+0.091, all lower bounds above 0; max-score variant +0.086 to +0.144); ChromBPNet 0/3 (-0.021 to -0.066, CIs below 0)
+  R2 (full-minus-matched gap <= 0.03): FAIL for every score including tuned XGBoost itself (Sei 0.037-0.052; XGB 0.12-0.16)
+  reported: composition decodability Sei 0.72-0.82, ChromBPNet 0.80-0.88; Sei is the first predictor in this benchmark to beat tuned XGBoost at matched composition - raises the benchmark's observed ceiling
+outputs: PxALabs/irg-cim-runs pretrained66_*.json; per-window scores PxALabs/irg-pretrained-scores; external caches PxALabs/irg-ext-cache
+jobs: {tcell: 6b2c4023, k562: 6b2c4026, gm12878: 6b2c4028}
+cost_note: ~$0.8
+writeup: docs/results/exp66_pretrained.md

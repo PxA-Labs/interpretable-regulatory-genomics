@@ -1,0 +1,11 @@
+run_id: 20261224_irg-67-contextbias
+platform: Hugging Face Jobs (t4-small); script hf_jobs/67-contextbias/probe.py (this PR)
+kind: evaluation (experiment 67); rules in docs/research/exp64_67_plans.md #67
+design: ridge-decode 25 Mb position bands and UCSC refGene gene density from the cached Caduceus pretrained vs random embeddings; residual position decodability after a composition model; part (c) via the precommitted in-job proxy stack (exp 43 not yet on the Hub at run time; method flagged in every JSON)
+verdicts:
+  R1 (position-band decodability R^2 > 0.2 with pretrained >> random): H0 in 3/3 - R^2 0.018-0.022 pretrained vs 0.013 random (difference CI-positive but tiny, +0.005)
+  reported: gene density decodes at R^2 0.156-0.171 (pretrained) vs 0.116-0.124 (random) - a real but small contextual signal, below R1 scope, worth a manuscript caveat; re-run part (c) against exp 43's real numbers when they land
+outputs: PxALabs/irg-cim-runs contextbias67_*.json
+jobs: {tcell: 6b2c4403, k562: 6b2c4406, gm12878: 6b2c4408}
+cost_note: ~$0.2
+writeup: docs/results/exp67_contextbias.md

@@ -32,10 +32,10 @@ Costs are estimates; actuals recorded when the run completes.
 | 62 | Multi-biosample CIM | `exp54_63_plans.md` #62 | pending launch | - | ~$2 | pending |
 | 63 | Hybrid CIM -> XGBoost | `exp54_63_plans.md` #63 | pending launch | - | ~$1.5 | pending |
 
-| 64 | Mechanistic invariance tests (MIT-style) | `exp64_67_plans.md` #64 | pending launch | - | ~$2 | pending |
-| 65 | Negative-set contamination, three routes | `exp64_67_plans.md` #65 | pending launch | - | ~$1.5 | pending |
-| 66 | Sei/ChromBPNet under matched control | `exp64_67_plans.md` #66 | pending launch | - | ~$3 | pending |
-| 67 | Caduceus contextual-bias probe | `exp64_67_plans.md` #67 | pending launch | - | ~$0.5 | pending |
+| 64 | MIT-style mechanistic invariance | `exp64_67_plans.md` #64 | **COMPLETE: R1 FAIL** for all 3 models in 3/3 biosamples (probe/AT ratios 0.10-0.43 vs the 3x bar) - composition, not positional logic, moves every model | exp64-full x3 | ~$0.5 actual | `docs/results/exp64_mit.md` |
+| 65 | Negative-set contamination, three routes | `exp64_67_plans.md` #65 | **COMPLETE** (route i: 3.6-5.0% flagged, +0.007-0.012 AUROC; route ii/iii flag ~49%/48%, largest route varies by model) | exp65-full x3 | ~$0.5 actual | `docs/results/exp65_contamination.md` |
+| 66 | Sei/ChromBPNet under matched control | `exp64_67_plans.md` #66 | **COMPLETE: Sei R1 PASS 3/3** (+0.055/+0.137/+0.091 matched vs tuned XGB); ChromBPNet R1 0/3 (-0.021 to -0.066); R2 gap FAIL for all scores incl. XGB | exp66-full x3 | ~$0.8 actual | `docs/results/exp66_pretrained.md` |
+| 67 | Caduceus contextual-bias probe | `exp64_67_plans.md` #67 | **COMPLETE: R1 H0 3/3** (position-band R2 0.018-0.022 << 0.2; gene density real but small, R2 0.16-0.17) | exp67-full x3 | ~$0.2 actual | `docs/results/exp67_contextbias.md` |
 
 Programme total (39-67): roughly $62 of GPU credit, inside the window that expires 2026-12-25.
 

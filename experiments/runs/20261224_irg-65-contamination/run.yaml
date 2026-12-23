@@ -1,0 +1,14 @@
+run_id: 20261224_irg-65-contamination
+platform: Hugging Face Jobs (t4-small); script hf_jobs/65-contamination/routes.py (this PR)
+kind: evaluation (experiment 65); reported with B=2000 intervals, no H rule
+design: three contamination routes on the GC-matched negatives - (i) cross-biosample cCRE label overlap, (ii) 8-mer spectrum similarity to positives, (iii) annotation leakage (cCRE registry union, DNase peaks, repeat >= 0.4) - with per-route AUROC deltas for tuned XGB, ShallowCNN, CIM
+findings:
+  route (i): 3.6-5.0% of test negatives flagged; removal +0.007 to +0.012 matched AUROC (mostly CI-positive)
+  route (ii): ~49% flagged; matched set collapses to 244-376 rows; deltas unstable
+  route (iii): ~48% union, driven by the V4 cCRE sub-route (42-45%); DNase 1.2-8.0%; repeat >= 0.4 in 14-20%
+  largest route varies by model - quote the per-route table in the manuscript threats section
+  deviation: pinned DNase experiments publish bed.gz not narrowPeak (used as closest faithful variant, md5-pinned)
+outputs: PxALabs/irg-cim-runs contamination65_*.json
+jobs: {tcell: 6b2c4016b, k562: 6b2c4018, gm12878: 6b2c401b1}
+cost_note: ~$0.5
+writeup: docs/results/exp65_contamination.md

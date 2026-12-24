@@ -167,6 +167,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: correction to cluster_control_w33.md per experiment 44 ([#249](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/249)) by @purvanshjoshi on 2026-12-24
 
-### Documentation
+
+- feat: experiment 68 seed ensembles ([#260](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/260)) by @purvanshjoshi on 2026-12-24
 
 - docs: remove duplicate changelog entry for PR #253 ([#257](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/257)) by @purvanshjoshi on 2026-12-24

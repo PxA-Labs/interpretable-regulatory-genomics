@@ -73,3 +73,20 @@ Model ordering within the stratified split (CNN minus XGBoost, full test set): S
 - Test sets still differ in cluster-size mix, GC and repeat content (above), so the residual gap cannot be assigned to a cause by this design.
 - The threshold 0.02 and the "2 of 3 biosamples for both models" rule are conventions we set; two cells sit within 0.001 of the threshold, so the verdict is sensitive to it.
 - Only the small result tables and log are committed. Per-window predictions, stratified assignments and model weights are in the Kaggle kernel output; kernel `irg-31b-push-cluster-control-to-hf` pushed 33 files (21 models, 12 result files, prefixed `control_`) to the public repo `PxALabs/irg-clustered-resplit-models` on 2026-12-05. Read-back of the file list was checked; hashes were not compared against the Kaggle outputs; `MANIFEST.sha256` was extended afterwards using the Hub's own SHA-256 metadata and small-file downloads.
+
+
+## Correction (2026-12-24, experiment 44)
+
+Experiment 44 (`docs/results/exp44_cluster_redraws.md`, run
+`experiments/runs/20261224_irg-44-cluster-redraws/`) redrew the cluster assignment five
+times per biosample (randomised greedy tie-breaks, taus 0.15/0.20/0.30, both models
+retrained per draw) and found the residual gap of this run is an assignment artefact:
+zero of 15 draws anywhere have a CI excluding 0, and the sign flips across draws
+(means -0.005 to -0.023 vs this run's +0.016 to +0.028). The mechanism is documented in
+`PxALabs/irg-cim-runs/exp44_tcell_repro31.json`: the stratification matches only size
+and positive count, leaving the label-cluster-size mix free - greedy families that pack
+the test split with non-singletons make it easy (AUROC 0.905), singleton-heavy families
+make it hard (0.864), reproducing the original +0.028. This run's specific assignment
+could not be reproduced exactly (its J normalisation is undocumented). The claim above
+therefore holds "under the original assignment" only, as this run's own limitations
+section anticipated.

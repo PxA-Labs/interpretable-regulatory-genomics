@@ -1,0 +1,23 @@
+run_id: 20261224_irg-41-minitrack
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/41-minitrack/ (labels.py, train.py)
+kind: model experiment (experiment 41, "mini-AlphaGenome"); precommitted design and rules in docs/research/minitrack_plan.md
+model: compact CNN - ShallowCNN trunk (128 filters width 15, global max-pool) with per-track heads; arms: single-task (cCRE head only) vs multi-task (cCRE head + 5 ENCODE track heads) vs permuted-track control (track targets shuffled across windows within split, seed 0); 3 seeds x 3 biosamples for the main arms
+data: PxALabs/irg-lm-windows GC-matched tables; track labels built in-job from ENCODE bigWigs (DNase, H3K4me3, H3K4me1, H3K27ac, H3K27me3; per-window means over the same 1kb windows, log1p, per-track standardised) -> PxALabs/irg-multitrack-labels ({bio}_tracklabels.parquet, private)
+outputs:
+  results: PxALabs/irg-cim-runs (private; {bio}_{single,multi}_seed{0,1,2}.json and {bio}_permuted_seed0.json: val/full/matched AUROC and full-minus-matched gap per arm-seed; aggregates only, no per-window scores)
+  labels: PxALabs/irg-multitrack-labels (private)
+jobs:
+  labels: exp41-labels x3 (tcell 3m38s, k562 3m14s, gm12878 3m4s)
+  train: exp41-train x3 COMPLETED (tcell 37m12s, k562 43m50s, gm12878 50m46s); first submission (6b2c2427/6b2c2429/6b2c242b) canceled and resubmitted after the labels revision; smoke 6b2c23f4 passed
+verdicts:
+  R1 (multi minus single matched AUROC > 0 in >= 2 of 3, paired bootstrap): H0 in 3/3 by point estimate.
+    Seed-mean differences: tcell -0.0029 (single 0.7501 +/- 0.0015 vs multi 0.7472 +/- 0.0050), k562 -0.0049 (0.7683 +/- 0.0036 vs 0.7634 +/- 0.0043), gm12878 +0.0006 (0.7552 +/- 0.0034 vs 0.7558 +/- 0.0010).
+    Every difference is at or below the seed noise scale (exp 52: sub-0.01 single-seed gaps under-resolve); none approaches a CI-positive gain.
+  R2 (the actual question - multi's full-minus-matched gap smaller than single's by >= 0.02, CI excluding 0, in >= 2 of 3): FAIL in 3/3.
+    Gap differences (single minus multi): tcell -0.0021 (multi gap 0.1387 vs single 0.1366), k562 -0.0018 (0.0987 vs 0.0969), gm12878 +0.0018 (0.0811 vs 0.0829) - all an order of magnitude below the 0.02 bar, sign-inconsistent.
+    Multi-track supervision does not reduce composition reliance at this scale.
+  R4 (permuted-track control, seed 0): permuted performs on par with or better than both arms (matched 0.7495 tcell / 0.7720 k562 / 0.7524 gm12878 vs single means 0.7501 / 0.7683 / 0.7552) - consistent with the tiny arm differences being regularisation noise, not track information.
+  R3 (mechanism probe): not computed - the job saved aggregates only; the composition-only probe and JASPAR FDR match would need per-window predictions (recorded as a gap for a follow-up).
+deviations: the paired window bootstrap (B=2000) could not be run because per-window predictions were not persisted; R1/R2 assessed on seed means with seed SDs (ddof=1). Labels job md5-verified per the plan.
+cost_note: labels x3 (~0.2 t4-h) + train x3 (~2.2 t4-h), ~$3 of credits
+writeup: docs/results/exp41_minitrack.md

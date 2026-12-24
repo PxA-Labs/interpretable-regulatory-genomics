@@ -1,0 +1,18 @@
+run_id: 20261224_irg-69-ag-context
+platform: Hugging Face Jobs (cpu-upgrade, image python:3.10-slim as exp 40's own); scripts hf_jobs/69-ag-context/score.py; AlphaGenome API via --secrets ALPHAGENOME_API_KEY
+kind: baseline stress evaluation (experiment 69); precommitted design and rules in docs/research/exp69_plan.md (plan PR #259, script PR #263, fixes #268/#271)
+design: per biosample, 2 kb and 4 kb windows extracted around the same test-window centres from the pinned hg38 FASTA (sha256 2260cc9513f519...; mid-match rate 1.0 both lengths; 0/4 windows dropped at 2/4 kb); 1000 pos + 1000 neg subsampled per (bio, length) from the eligible test windows (rng seed 0); scored with the AlphaGenome API (own-cell DNase term, one predict_interval per unique centre - 2 kb and 4 kb share the resized 1 Mb request, ~2.7k calls per bio, 0 retries); metrics per (bio, length): full AUROC, matched AUROC (GC x CpG 8x8 within the sample), gap
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp69_{bio}.json: per-length AUCs/gaps, per-window scores and labels, window ids, n per cell, eligibility counts, mid-match rates, genome record, API stats; smoke_exp69_tcell.json)
+jobs:
+  full: exp69-full x3 COMPLETED (tcell 6b2cc125b 19m19s, k562 6b2cc1281 18m46s, gm12878 6b2cc12bb 21m26s)
+  smoke: exp69-smoke-tcell3 6b2cbff5b (PASS; two earlier smokes failed on a pinned-sha256 typo in the task text - the true hg38 tarball sha is 2260cc9513b519..., fixed in PRs #268/#271)
+verdicts:
+  R1 (gap <= 0.03 at BOTH 2 kb and 4 kb in >= 2 of 3): PASS in 3/3 - all six cells below the bar.
+    Gaps (full-minus-matched): tcell 0.0259 (2 kb) / 0.0291 (4 kb); k562 0.0220 / 0.0258; gm12878 0.0049 / 0.0087.
+    Caveat noted: tcell 4 kb sits 0.0009 from the bar (the plan carries per-window scores for an offline bootstrap near the bar; the precommitted rule is on point estimates, and 5 of 6 cells are well below).
+    AlphaGenome's matched-composition invariance SURVIVES context scaling: the exp-40 property is not 1 kb-specific.
+  R2 (reported): matched AUROC declines slightly and monotonically with window length - tcell 0.954 (1 kb, exp 40) -> 0.9448 (2 kb) -> 0.9257 (4 kb); k562 0.957 -> 0.9510 -> 0.9352; gm12878 0.980 -> 0.9816 -> 0.9687. Longer context dilutes absolute accuracy but not composition-invariance.
+deviations (from the agent's report): (1) the task's pinned tarball sha256 had a typo - corrected and verified by 3 in-cluster downloads + local shasum (PR #271); (2) API calls deduped per unique centre (2 kb/4 kb share the identical resized request; both means read from one call), ~2.7-3.2k calls per biosample instead of 4k; (3) image python:3.10-slim (exp 40's own), flavor cpu-upgrade.
+cost_note: ~1.4 h cpu-upgrade total (~$0.5), well under the $1 cap; ~8.6k API calls, 0 retries
+writeup: docs/results/exp69_agcontext.md

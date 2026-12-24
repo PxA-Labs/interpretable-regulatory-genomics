@@ -193,3 +193,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Documentation
 
 - docs: update CHANGELOG.md with PRs 259-271 ([#273](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/273)) by @purvanshjoshi on 2026-12-24
+- docs: experiments 69 AG context scaling and 70 hybrid scaling curve ([#275](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/275)) by @purvanshjoshi on 2026-12-24

@@ -158,3 +158,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: update CHANGELOG.md with PR #233 ([#239](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/239)) by @purvanshjoshi on 2026-12-24
 - docs: experiment 43 Caduceus+CNN stack and residual ([#241](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/241)) by @purvanshjoshi on 2026-12-24
+
+
+### Documentation
+
+- docs: programme synthesis (experiments 39-67) ([#251](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/251)) by @purvanshjoshi on 2026-12-24

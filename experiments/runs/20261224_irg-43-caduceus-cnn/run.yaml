@@ -1,0 +1,16 @@
+run_id: 20261224_irg-43-caduceus-cnn
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/43-caduceus/stack.py
+kind: stacking experiment (experiment 43); precommitted design and rules in docs/research/caduceus_cnn_plan.md
+design: three experts per biosample - e1 tuned 6-mer XGBoost, e2 ShallowCNN (nf 256, 3 seeds), e3 Caduceus frozen-embedding XGBoost (run 37 cached embeddings); logistic stacks C1 {e1,e2} and C2 {e1,e2,e3} with chrom-block-fold coefficients; residual CNN (nf 256) on C2's held-out-fold residuals, Platt-scaled and stacked as C2 + residual; random-Caduceus-embedding control for R3; paired window bootstrap B=2000 seed 0 on the matched test subset
+outputs:
+  results: PxALabs/irg-cim-runs (private; {bio}_cadstack.json with per-expert, per-stack and per-seed matched/full AUROCs and the R1/R2/R3 bootstraps)
+jobs: exp43-full2 x3 COMPLETED (tcell 1h40m, k562 2h1m, gm12878 2h20m; first fleet hit transient errors and was relaunched as full2; smoke passed)
+verdicts:
+  R1 (stack {e1,e2,e3} beats best single expert on matched AUROC, bootstrap-positive in >= 2 of 3): H0 - 1/3.
+    Best single expert is the CNN (e2) in every biosample. Stack minus best single: tcell +0.0014 [-0.0042, +0.0070], k562 +0.0018 [-0.0042, +0.0075], gm12878 +0.0063 [+0.0016, +0.0109]. The Caduceus embedding adds nothing on top of k-mer + CNN at matched composition (consistent with run 38's H0).
+  R2 (C2 + residual CNN beats C2, lower-bound-positive in >= 2 of 3): PASS 3/3 - all 9 (bio, seed) bootstraps CI-positive.
+    Margins: tcell +0.0187/+0.0197/+0.0210, k562 +0.0188/+0.0167/+0.0136, gm12878 +0.0178/+0.0171/+0.0152 (each lo >= +0.0087). Seed-mean matched AUROC: C2 0.7589/0.7804/0.7763 -> C2+residual 0.7771/0.7962/0.7953.
+    The CNN trained on the stack's residuals carries signal the embedding stack lacks - the CNN and the Caduceus stack have complementary residuals.
+  R3 (random-embedding control must not meet R1): holds - random-stack minus best single +0.0028 [-0.0019, +0.0075] / -0.0012 [-0.0062, +0.0039] / +0.0029 [-0.0008, +0.0065], none CI-positive. R1's H0 is not a capacity artefact and R2's gain is CNN signal, not capacity.
+cost_note: 3 t4-small jobs ~5 t4-hours total (~$3 of credits; the failed first fleet cost ~2 t4-h)
+writeup: docs/results/exp43_cadstack.md

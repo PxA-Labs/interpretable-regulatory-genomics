@@ -8,7 +8,7 @@ Costs are estimates; actuals recorded when the run completes.
 |---|---|---|---|---|---|---|
 | 39 | CIM: composition-invariant motif-syntax model | `cim_model_plan.md` | **COMPLETE** (R1 H0, R2 FAIL, R3 PASS) | tcell/k562/gm12878 full2 COMPLETED | ~$1.5 | `docs/results/cim_model.md` |
 | 40 | AlphaGenome under shortcut control | `alphagenome_baseline_plan.md` | **COMPLETE** (R1 H1 3/3, R2 PASS 3/3 - first to clear the invariance bar; R4 probe: score level composition-decodable 0.72-0.83 AUROC) | ag40-full x3 COMPLETED (tcell 6b2bf15cb, k562 6b2bf17f1, gm12878 6b2bf1a16) | ~$0.5 actual (API-bound CPU) | `docs/results/alphagenome_baseline.md` |
-| 41 | Mini multi-track supervision | `minitrack_plan.md` | **fleet COMPLETED** (labels x3 + train x3; tcell 37m, k562 44m, gm12878 51m) - docs pending next cycle | exp41-train x3 COMPLETED (3 superseded duplicates canceled) | ~$3 | pending |
+| 41 | Mini multi-track supervision | `minitrack_plan.md` | **COMPLETE** (R1 H0 3/3, R2 FAIL 3/3: multi-track supervision does not reduce composition reliance at this scale; permuted control on par - regularisation noise) | labels x3 (3-4m each) + exp41-train x3 COMPLETED (tcell 37m, k562 44m, gm12878 51m) | ~$3 (2.4 t4-h) | `docs/results/exp41_minitrack.md` |
 | 42 | Full learning-curve grid (W4.4) | `learningcurves_full_plan.md` | **fleet COMPLETED** (tcell 1h58m, k562 2h35m, gm12878 2h40m) - docs pending next cycle | grid42-full x3 COMPLETED | ~$12 | pending |
 | 43 | Caduceus + CNN stack/residual | `caduceus_cnn_plan.md` | running | exp43-full x3 | ~$2.5 | pending |
 | 44 | Cluster-control redraws | `cluster_redraws_plan.md` | queued/running | exp44-full x3 | ~$1.5 | pending |

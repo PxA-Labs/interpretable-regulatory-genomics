@@ -52,7 +52,7 @@ api = HfApi(token=tokn)
 RUNS_REPO = "PxALabs/irg-cim-runs"
 TERMS = {"tcell": "CL:0000900", "k562": "EFO:0002067", "gm12878": "EFO:0002784"}
 URL = "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chromFa.tar.gz"
-SHA = "2260cc9513f5194156fe7066bf9bac7d2ee598ab391b0651ad511bfe9d720a11"
+SHA = "2260cc9513b5194156fe7066bf9bac7d2ee598ab391b0651ad511bfe9d720a11"
 NSAMPLE = 1000  # per class per (biosample, length) in the full run
 
 bio = sys.argv[1]

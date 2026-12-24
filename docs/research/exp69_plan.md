@@ -22,7 +22,8 @@ at the lengths where the rest of the benchmark fails it.
 - **Windows:** 2 kb and 4 kb sequences around the SAME element centres `c0 = (start+end)//2`,
   extracted from the pinned hg38 chromFa tarball
   `https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chromFa.tar.gz`
-  (983,726,049 bytes, sha256 `2260cc9513f5194156fe7066bf9bac7d2ee598ab391b0651ad511bfe9d720a11`),
+  (983,726,049 bytes, sha256 `2260cc9513b5194156fe7066bf9bac7d2ee598ab391b0651ad511bfe9d720a11`,
+  as recorded by exp 61's jobs and re-computed on this run's downloads),
   exactly as exp 61's `hf_jobs/61-longcontext/run.py`: centre-extension, per-length drop if the
   interval leaves the chromosome or > 5% of bases are N (<= 100 of 2000; <= 200 of 4000), and the
   mid-match check that the 1 kb core of every extracted window equals the parquet sequence,

@@ -194,3 +194,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: update CHANGELOG.md with PRs 259-271 ([#273](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/273)) by @purvanshjoshi on 2026-12-24
 - docs: experiments 69 AG context scaling and 70 hybrid scaling curve ([#275](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/275)) by @purvanshjoshi on 2026-12-24
+
+
+### Documentation
+
+- docs: experiment 68 seed ensembles under the matched protocol ([#277](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/277)) by @purvanshjoshi on 2026-12-24

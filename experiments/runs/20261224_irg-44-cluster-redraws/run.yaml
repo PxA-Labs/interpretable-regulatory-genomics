@@ -1,0 +1,17 @@
+run_id: 20261224_irg-44-cluster-redraws
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/44-cluster/redraws.py
+kind: stability analysis (experiment 44); precommitted design and rules in docs/research/cluster_redraws_plan.md; stress-tests run 31's W3.3 cluster-control residual
+design: 5 independent cluster re-assignments (draw seeds 0-4, greedy tie-breaks randomised per draw) x taus {0.15, 0.2, 0.3} x 3 biosamples; per draw, chromosome-matched size and positive-rate-constrained cluster split; XGBoost (run-26 config) and ShallowCNN (nf128 k15) RETRAINED per draw on the re-partitioned windows (original W3.3 protocol); residual = chromosome split minus cluster split, full-test AUROC, bootstrap 500; seeds 0/1/2 per model
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp44_{bio}_clusterredraws.json with 15 draws per biosample, per-draw gaps/CIs, chromosome baseline AUCs, r1 aggregates, and the protocol + deviations block)
+jobs:
+  v2 fleet: exp44-v2 x3 COMPLETED (tcell 3h3m, k562 4h1m, gm12878 4h45m) - the primary per-draw-retraining protocol
+  first fleet: exp44-full x3 COMPLETED (16-22m) - the train-once re-scoring shortcut; superseded by v2 (its test set is ~70% chromosome-train windows, dominated by train-set membership; reported as the secondary 'rescored' gap in the JSONs)
+verdicts:
+  R1 (residual gap CI-positive in ALL draws, in >= 2 of 3 biosamples, both models): FAIL - zero of 15 draws have a CI excluding 0, in every biosample and both models.
+    Residual gaps across the 15 draws (mean +/- sd, positive draws): XGB -0.0114 +/- 0.0116 (T cell, 4/15 positive), -0.0054 +/- 0.0063 (K562, 3/15), -0.0170 +/- 0.0232 (GM12878, 5/15); CNN -0.0145 +/- 0.0199 (T cell, 5/15), -0.0106 +/- 0.0125 (K562, 5/15), -0.0225 +/- 0.0236 (GM12878, 5/15). The sign flips across draws in every (biosample, model) cell.
+    Per the precommitted rule: the residual is an assignment artefact and the manuscript claim (run 31: 36-54% of the chromosome-minus-cluster gap survives a cluster resplit, +0.016 to +0.028, all intervals above zero) must be weakened to "under the original assignment".
+  R2 (reported): the single-draw estimate of run 31 was missing an uncertainty of roughly +/- 0.01-0.02 AUROC (draw SDs 0.006-0.024 across biosamples and models) - larger than the claimed residual itself.
+deviations (from the JSON protocol block): tau 0.30 used instead of the planned 0.25 (cluster assignments only provide 0.1/0.15/0.2/0.3/0.5); primary gap retrains per draw (original W3.3 protocol) with the train-once re-scoring shortcut reported as the secondary 'rescored' gap; greedy tie-breaks randomised per draw seed (a deterministic greedy degenerates - J=0 before the local search, giving 5 identical draws); clusters > 5% of windows enumerated over the three splits before the greedy
+cost_note: v2 fleet ~11.8 t4-h (~$4.7) + first fleet ~1 t4-h (~$0.4); ~$5.1 total
+writeup: docs/results/exp44_cluster_redraws.md

@@ -1,0 +1,22 @@
+run_id: 20261224_irg-46-cim2
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/46-cim2/
+kind: model experiment (experiment 46, CIM round 2); precommitted design and rules in docs/research/exp46_48_plans.md #46
+model: CIM-2 = CIM (exp 39) with shuffle-null standardisation - each motif score standardised against K=8 dinucleotide-preserving shuffles of the SAME sequence (GPU edge-join shuffle, exact dinucleotide preservation): z_m = (max s_m - mean_k max s_m^shuffle) / (std_k + eps); same seeds/arms/eval as exp 39; K=4 ablation (seed 0); models uploaded to PxALabs/irg-cim-models under the standard names
+data: PxALabs/irg-lm-windows GC-matched tables; matched (GC+CpG 8x8) test AUROC; seeds 0/1/2; tuned 6-mer XGBoost baseline in-job; exp-39 models as the round-1 comparison
+outputs:
+  results: PxALabs/irg-cim-runs (private; {bio}_cim2_full_seed{0,1,2}.json and {bio}_cim2_k4_seed0.json with matched/full AUROC, gaps, r1/r2 bootstraps, seed-filter correlations, top motifs)
+  models: PxALabs/irg-cim-models (private; CIM-2 safetensors under the exp-46 names; also used by exp 50, which trained the tcell CIM-2 in-job before this fleet landed)
+jobs:
+  full: cim2-full2 x3 COMPLETED (tcell 2h17m, k562 3h13m, gm12878 3h29m)
+  failures: first fleet cim2-full: tcell ERROR after 51m (XGBoost GPU OOM after training), k562/gm12878 CANCELED; fix (free torch cache before the XGB search) and relaunch as full2; ~1.75 t4-h lost
+verdicts:
+  R1 (beats tuned XGBoost at matched composition, CI-positive in >= 2 of 3): H0 in 3/3.
+    CIM-2 minus XGB: -0.0458 [-0.0582, -0.0324] (T cell), -0.0899 [-0.1005, -0.0794] (K562), -0.0581 [-0.0683, -0.0487] (GM12878) - worse than CIM's own -0.04..-0.07 (round 39), because the shuffle null removes usable signal along with composition.
+  R2 (the round-2 question - gap <= 0.03 in all, and >= 0.05 smaller than CIM's with CI excluding 0): FAIL on the bar, PASS on the comparison - the precommitted finding applies.
+    Gaps: 0.0983 (T cell), 0.0677 (K562), 0.0366 (GM12878) - all above the 0.03 bar; but all are 0.053-0.064 smaller than CIM's exp-39 gaps (CI-positive in all three: e.g. T cell +0.0644 [+0.0567, +0.0716]).
+    By the plan's precommitted language: motif-level composition invariance is NOT achievable by score standardisation at all - a real same-sequence shuffle null cuts the gap by half or more and still leaves it 3-10x above the bar.
+  R3 (seed stability): PASS - seed-filter Pearson 0.997-0.998 in every biosample and seed; top-motif contributions recorded per seed (JASPAR MA IDs in the JSONs).
+  K=4 ablation (seed 0): fewer shuffles weaken both signal and standardisation - matched AUROC drops 0.024-0.035 vs K=8 (0.6717/0.6472/0.6592), gaps 0.072/0.058/0.031.
+  Cross-reference: exp 50's adversary shows CIM-2's features give essentially no GC away under adversarial pressure (adv R^2 <= 0.04) while classification is preserved - the channel shrinks, the gap does not close.
+cost_note: 3 t4-small jobs ~9 t4-h (~$3.6) + ~1.75 t4-h failed first fleet (~$0.7); ~$4.3 total
+writeup: docs/results/exp46_cim2.md

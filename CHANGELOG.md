@@ -149,3 +149,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: experiments 61 long-context and 63 hybrid CIM->XGBoost ([#237](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/237)) by @purvanshjoshi on 2026-12-24
 - docs: experiment 47 fine-tuned vs frozen Caduceus ([#235](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/235)) by @purvanshjoshi on 2026-12-24
+
+
+### Documentation
+
+- docs: experiment 43 Caduceus+CNN stack and residual ([#241](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/241)) by @purvanshjoshi on 2026-12-24

@@ -188,3 +188,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+
+
+### Documentation
+
+- docs: update CHANGELOG.md with PRs 259-271 ([#273](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/273)) by @purvanshjoshi on 2026-12-24

@@ -1,0 +1,23 @@
+run_id: 20261224_irg-47-caduceus-ft
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/47-caduceus-ft/
+kind: fine-tuning experiment (experiment 47); precommitted design and rules in docs/research/exp46_48_plans.md #47
+model: Caduceus-ph seqlen131k d256 L16 (kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16, revision b0477522...), mean-pool -> linear head; arms: adapter (head + last layer unfrozen, 482,817 trainable of 7.73M) and full fine-tune, lr 1e-4 / 3e-5, batch 8, <=10 epochs, early stop patience 5 on val AUROC; wave-1 = 4 arms/lrs x seed 0, validation-selected; wave-2 = winner x seeds 1/2
+selection: tcell winner adapter/1e-4; k562 and gm12878 winner full/1e-4
+baselines: frozen-embedding XGBoost (run 37 protocol, 24-trial search) and tuned 6-mer XGBoost, run in-job on the same split
+data: PxALabs/irg-lm-windows GC-matched tables; matched test sets (tcell 6514 of 12422 test, etc.); paired window bootstrap B=2000 seed 0 on seed-0 files
+outputs:
+  results: PxALabs/irg-cim-runs (private; {bio}_ft_{arm}_lr{lr}_seed{seed}.json with matched/full AUROC, invariance gap, baselines, r1 margins on seed-0 files; {bio}_ft_baselines.json)
+jobs:
+  wave-1: 6b2c3430b (tcell), 6b2c3432b (k562), 6b2c3434b (gm12878) - 12 runs
+  wave-2: 6b2c45231 (tcell 57m), 6b2c4525b (k562 60m), 6b2c45281 (gm12878 1h4m) - all COMPLETED
+verdicts:
+  R1 (fine-tuned beats frozen at matched composition, bootstrap-positive in >= 2 of 3): H0 in 3/3.
+    tcell (adapter 1e-4): ft matched 0.6646 +/- 0.0009 vs frozen 0.7054; margin -0.0403 [-0.0466, -0.0334] - fine-tuning actively HURTS.
+    k562 (full 1e-4): 0.7222 +/- 0.013 vs frozen 0.7343; margin -0.0004 [-0.0066, +0.0056] - tie.
+    gm12878 (full 1e-4): 0.6998 +/- 0.0068 vs frozen 0.7196; margin -0.0275 [-0.0332, -0.0215] - hurts.
+    Fine-tuned Caduceus also loses to tuned 6-mer XGBoost everywhere (e.g. tcell -0.076 [-0.085, -0.066]).
+  R2 (full-minus-matched gap <= 0.03): FAIL 3/3. Gaps: 0.193 (tcell), 0.115 (k562), 0.113 (gm12878) - fine-tuning drives the model toward composition, not away (frozen-embedding XGB gap for comparison ~0.17 tcell).
+  R3 (leakage): moot - there is no gain to attribute; the per-window pretraining-overlap map is not published and not derivable, so the non-overlap test cannot be run (caveat recorded as in run 37: Caduceus pretrained on hg38 incl. chr19-22).
+deviations: wave-2 result JSONs carry aggregates only (no per-window scores), so the paired bootstrap is available on seed 0 only; seed spread reported from seeds 1/2. Validation selection used a 2048-window val subsample (rng 12345).
+cost_note: ~18 short fine-tunes + in-job baselines, ~2.2 t4-h actual (~$2.2)
+writeup: docs/results/exp47_caduceus_ft.md

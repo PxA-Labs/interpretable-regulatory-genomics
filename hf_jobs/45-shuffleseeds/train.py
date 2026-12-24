@@ -197,7 +197,7 @@ print("shuffle tests passed", flush=True)
 
 # ---------- ladder levels: the matched test windows, destroyed as in run 14 ----------
 midx = np.where(MK)[0]
-orig = [seqs[i] for i in midx]
+orig = [seqs[i] for i in np.where(te)[0][midx]]  # midx is test-subset-relative; seqs is the full table
 rng = np.random.default_rng(1234)  # one stream per biosample, consumed kmer6 then block100 (run-14 style)
 s6 = [kshuffle(s, 6, rng) for s in orig]
 sb = [block_shuffle(s, 100, rng) for s in orig]

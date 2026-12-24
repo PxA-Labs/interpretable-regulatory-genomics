@@ -1,0 +1,19 @@
+run_id: 20261224_irg-70-hybridscale
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/70-hybridscale/run.py
+kind: scaling experiment (experiment 70); precommitted design and rules in docs/research/exp70_plan.md (plan PR #264, script PR #265)
+design: exp 63's two arms - XGBoost on 6-mer features (4096) vs on [6-mer | CIM z-features] (4224) - at train fractions {1, 3, 10, 30, 100}% (stratified class-balanced subsample of the train split, rng per fraction/seed; val/test always full); per (biosample, fraction, arm): 24-trial search on seed 0 (identical rng(2301) draws per arm), then refits of the selected config on seeds 0/1/2; z-features from the seed-0 CIM (exp 39 model) computed once per biosample; paired window bootstrap B=2000 seed 0 on the matched test subset for hybrid-minus-kmer per (bio, fraction)
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp70_{bio}.json: per (fraction, arm) search configs, per-seed refit AUCs, bootstrap margins, exp63 seed-0 reference check; smoke_exp70_tcell.json)
+jobs:
+  full: exp70-full x3 COMPLETED (tcell 6b2cbabf1 37m47s, k562 6b2cbac2b 48m15s, gm12878 6b2cbac4b 1h03m)
+  smoke: exp70-smoke-tcell 6b2cb9921 (1m27s, PASS)
+verdicts:
+  R1 (hybrid-minus-kmer paired-bootstrap lower bound > 0 at EVERY fraction in >= 2 of 3): PASS in 3/3 - CI-positive at every one of the 15 (biosample, fraction) cells.
+    Seed-0 margins by fraction {1, 3, 10, 30, 100}%: tcell +0.0506 / +0.0420 / +0.0330 / +0.0188 / +0.0156; k562 +0.0291 / +0.0136 / +0.0130 / +0.0135 / +0.0073; gm12878 +0.0529 / +0.0346 / +0.0197 / +0.0176 / +0.0143.
+    Seed spread confirms (margins across seeds 0/1/2: 1% +0.027..+0.056, 100% +0.006..+0.018 - always positive).
+    The CIM-feature edge is volume-robust: it never disappears, at any volume, in any biosample.
+  R2 (precommitted trajectory rule, delta = margin(100%) - margin(1%)): SHRINKS in all three biosamples: tcell -0.035, k562 -0.022, gm12878 -0.039. The named-motif features help most in the low-data regime - at 1% of the training data the hybrid edge is +0.029..+0.053, three to four times its full-volume size (+0.007..+0.016).
+  Consistency check: the (100%, seed 0) cells reproduce exp 63's seed-0 matched AUROCs to 4 decimals in all three biosamples (e.g. tcell kmer 0.7413 / hybrid 0.7569).
+deviations (from the agent's report): (1) plan and script merged as two separate PRs (#264/#265), both before any full run; (2) z-features use the seed-0 CIM for every cell (compute-once design; seeds 1/2 vary subsample + booster seed only); (3) the search does not re-predict on test - refits produce all reported predictions.
+cost_note: ~2.5 t4-hours total (~$1.3), well under the $4 cap
+writeup: docs/results/exp70_hybridscale.md

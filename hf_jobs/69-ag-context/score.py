@@ -14,7 +14,8 @@ PxALabs/irg-cim-runs, both lengths in one JSON per biosample.
 
 Windows: the test-split rows of {bio}_gc_matched.parquet, extended around the same centres
 c0 = (start+end)//2 to 2 kb [c0-1000, c0+1000) and 4 kb [c0-2000, c0+2000), extracted from the
-pinned hg38 chromFa tarball exactly as exp 61's hf_jobs/61-longcontext/run.py (centre-extension;
+pinned hg38 chromFa tarball (sha256-verified download, 3 attempts) exactly as exp 61's
+hf_jobs/61-longcontext/run.py (centre-extension;
 per-length drop if the interval leaves the chromosome or > 5% of bases are N; the 1 kb core of
 every extracted window must equal the parquet sequence, asserted at rate 1.0). PER (biosample,
 length): nsample positives + nsample negatives drawn from the scored-eligible test windows with
@@ -121,21 +122,28 @@ print(bio, "test rows", N, "pos", int(Y.sum()), "term", term, flush=True)
 dl = {"url": URL}
 t0 = time.time()
 path = "/tmp/hg38.chromFa.tar.gz"
+sha_ok = False
 for att in range(3):
     try:
         urllib.request.urlretrieve(URL, path)
-        break
     except Exception as e:
         print("download attempt", att, "failed:", e, flush=True)
-        if att == 2: raise
+    else:
+        dl["bytes"] = int(os.path.getsize(path))
+        h = hashlib.sha256()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 22), b""): h.update(chunk)
+        dl["sha256"] = h.hexdigest()
+        print("downloaded", dl["bytes"], "bytes, sha256", dl["sha256"], "attempt", att, flush=True)
+        if dl["sha256"] == SHA:
+            sha_ok = True
+            break
+        print("sha256 mismatch on attempt", att, "- retrying download", flush=True)
+    if att < 2:
         time.sleep(10)
 dl["seconds"] = round(time.time() - t0, 1)
-h = hashlib.sha256()
-with open(path, "rb") as fh:
-    for chunk in iter(lambda: fh.read(1 << 22), b""): h.update(chunk)
-dl["bytes"] = int(os.path.getsize(path)); dl["sha256"] = h.hexdigest()
-assert dl["sha256"] == SHA, f"genome sha256 mismatch: {dl['sha256']}"
-print("downloaded", dl["bytes"], "bytes in", dl["seconds"], "s", flush=True)
+assert sha_ok, f"genome sha256 mismatch after 3 attempts: got {dl.get('sha256')} ({dl.get('bytes')} bytes)"
+print("download ok:", dl["bytes"], "bytes in", dl["seconds"], "s", flush=True)
 
 # ---------- extract 2 kb / 4 kb around the same centres (exp 61 protocol) ----------
 need = sorted(set(CHROMS.tolist()))

@@ -138,5 +138,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 - docs: tracker refresh - fleet completions and job IDs ([#229](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/229)) by @purvanshjoshi on 2026-12-24
+- docs: experiment 50 adversarial GC recovery ([#227](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/227)) by @purvanshjoshi on 2026-12-24
 
 - docs: update CHANGELOG.md with PRs 215-223 ([#225](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/225)) by @purvanshjoshi on 2026-12-23

@@ -1,0 +1,19 @@
+run_id: 20261224_irg-68-ensembles
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/68-ensembles/train.py
+kind: configuration experiment (experiment 68); precommitted design and rules in docs/research/exp68_plan.md (plan + script PR #260, merged before any full run)
+design: 10 ShallowCNN seeds (nf128 k15, notebook-07 protocol, lr 0.003 as in exp 52) per biosample + tuned 6-mer XGBoost (32-trial search, best trial's model, exp 63 pattern); ensemble = arithmetic mean of the 10 seeds' per-window test probabilities; per-window probs saved per seed (exp 52 saved aggregates only - the gap this experiment fills); paired window bootstrap B=2000 seed 0 on the matched test subset; matched counts 6514/9940/11274 = exp 52's
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp68_{bio}.json: per-seed matched/full, ensemble matched/full/gap, bootstraps, xgb matched, per-window test probabilities per seed, invariance block; smoke_exp68_tcell.json)
+jobs:
+  full: exp68-full x3 COMPLETED (tcell 6b2cbb091 1.06h, k562 6b2cbb0c1 1.24h, gm12878 6b2cbb0eb 1.27h; ~3.7 t4-h total)
+  smoke: exp68-smoke-tcell 6b2cb92bb (PASS; --timeout 1h for cost safety)
+verdicts:
+  R1 (ensemble beats best single seed - precommitted as oracle argmax matched AUROC - bootstrap-positive in >= 2 of 3): PASS 2/3.
+    Margins (lo): tcell -0.0004 (misses by 0.0004), k562 +0.0061, gm12878 +0.0086. Secondary (ensemble minus validation-best seed, the deployable comparison): 3/3 positive, lo +0.0025/+0.0073/+0.0086 - an oracle-peek penalty, not an ensemble failure.
+  R2 (ensemble beats tuned XGBoost, bootstrap-positive in >= 2 of 3): PASS 3/3.
+    Margins (lo): +0.0022 (tcell), +0.0047 (k562), +0.0135 (gm12878). Headline matched AUROC: ensemble 0.7501 / 0.7794 / 0.7743 vs XGB 0.7407 / 0.7694 / 0.7550.
+    The ensemble is the first CNN-side configuration with CI-positive wins over tuned XGBoost in all three biosamples - exp 52's single seeds never achieved this (their gaps were seed-noise).
+  R3 (reported): ensemble invariance gap is essentially the single-seed mean, slightly below in all three (0.1448 vs 0.1460, 0.0980 vs 0.0997, 0.0807 vs 0.0817; each within the seed min-max) - seed-averaging buys accuracy, not invariance.
+deviations (from the agent's report): smoke --timeout 1h (cost safety); best single seed precommitted as oracle argmax with val-best reported secondary; XGB = best trial's model (no subsample refits); plan + script in one PR; no model uploads - per-window probabilities saved instead, as the plan requires.
+cost_note: ~3.7 t4-hours total (~$1.5), within the $3 cap
+writeup: docs/results/exp68_ensembles.md

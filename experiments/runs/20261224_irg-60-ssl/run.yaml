@@ -1,0 +1,16 @@
+run_id: 20261224_irg-60-ssl
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/60-ssl/
+kind: pretraining control experiment (experiment 60); precommitted design and rules in docs/research/exp54_63_plans.md #60
+design: small CNN trunk pretrained by masked-language-model (masked cross-entropy, mask rate 0.1, <=20 epochs) on 100k unlabeled genome windows from train chromosomes only (52,988 real windows + 47,012 splice recombinants, per the pool record; heldout masked accuracy ~0.32), then fine-tuned for the cCRE task; controls: random-init trunk and a trunk pretrained on composition-matched SHUFFLED windows; 3 arms x 3 seeds x 3 biosamples (27 cells planned)
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp60_{bio}_{ssl,random,shuffled}_seed{seed}.json with val/full/matched AUROC, gap, pretraining pool and heldout diagnostics)
+jobs: exp60-full x26 COMPLETED (6-15m each; one cell (gm12878, shuffled, seed 0) lost to a transient error and not rerun - noted below); smoke passed
+verdicts:
+  R1 (SSL trunk beats random-init at matched AUROC, bootstrap-positive in >= 2 of 3): H0 in 3/3.
+    SSL minus random seed-mean matched AUROC: -0.0036 (T cell), -0.0021 (K562), -0.0017 (GM12878) - the SSL trunk is slightly WORSE than random init everywhere, at the seed-noise scale (seed SDs 0.0005-0.005).
+    Small-scale masked-LM pretraining on 100k windows does not help the composition-controlled cCRE task.
+  R2 (shuffled-pretrain control): no gain exists for the control to recover - shuffled minus random: -0.0038 (T cell), -0.0022 (K562), +0.0004 (GM12878, seeds 1/2 only). Both pretrain variants are indistinguishable from random init; the verdict is "no pretraining effect at this scale", not "composition learning".
+  Heldout masked accuracy ~0.32 (T cell) - the pretraining task itself barely learned, consistent with 100k windows being far too small for a useful genomic LM.
+deviations: one cell (gm12878, shuffled, seed 0) failed transiently and was not rerun - the GM12878 shuffled mean uses seeds 1/2; per-window predictions not persisted, so margins are assessed on seed means +/- SDs as elsewhere in the programme.
+cost_note: 26 t4-small jobs, ~4 t4-hours total, ~$2 of credits
+writeup: docs/results/exp60_ssl.md

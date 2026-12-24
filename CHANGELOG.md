@@ -143,7 +143,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: update CHANGELOG.md with PRs 215-223 ([#225](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/225)) by @purvanshjoshi on 2026-12-23
 
-### Documentation
+
+- docs: experiments 44 cluster redraws and 46 CIM-2 shuffle-null ([#247](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/247)) by @purvanshjoshi on 2026-12-24
 
 - docs: experiment 41 mini multi-track (mini-AlphaGenome) - R1 H0 3/3, R2 FAIL 3/3 ([#233](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/233)) by @purvanshjoshi on 2026-12-24
 

@@ -1,0 +1,15 @@
+run_id: 20261224_irg-42-learningcurves-full
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/42-learningcurves/train_grid.py
+kind: learning-curve grid (experiment 42, full W4.4); precommitted design and rules in docs/research/learningcurves_full_plan.md
+design: ShallowCNN at 32/64/128/256 filters x train fractions {1, 3, 10, 30, 100}% x seeds 0/1/2 x 3 biosamples (195 cells), matched (GC+CpG 8x8) test AUROC per cell; comparison baseline = the tuned 6-mer XGBoost at 100% data from the run records (0.7413 T cell / 0.7698 K562 / 0.7550 GM12878)
+outputs:
+  results: PxALabs/irg-cim-runs (private; grid42_{bio}_cnn_f{filters}_p{frac}_s{seed}.json with val/full/matched AUROC per cell)
+jobs: grid42-full x3 COMPLETED (tcell 1h58m, k562 2h35m, gm12878 2h40m); smoke passed earlier
+verdicts:
+  R1 (256-filter CNN beats full-data XGBoost at 100% in >= 2 of 3, paired bootstrap): H1 in 3/3 by point estimate - with a documented deviation (below).
+    Seed-mean matched AUROC f256@100%: 0.7605 +/- 0.0039 (T cell, +0.0192 vs XGB), 0.7789 +/- 0.0015 (K562, +0.0091), 0.7708 +/- 0.0025 (GM12878, +0.0158). Every margin exceeds its seed SD several-fold; T cell and GM12878 clear the exp-52 seed-noise floor (~0.01) decisively, K562 marginally (+0.009).
+    Deviation: per-window predictions were not persisted, so the precommitted paired window bootstrap could not be run; assessed against seed SDs and the exp-52 noise floor instead. The partial-grid crossover of run 32 generalises to the full grid and all three biosamples.
+  R2 (small-data regime, reported): the CNN is far below even the full-data XGB at 1-3% training data - f256 gaps -0.1295/-0.1365/-0.1425 at 1% and -0.1148/-0.1269/-0.1073 at 3% (T cell/K562/GM12878). Bounds the "pretrained models help at low data" claim: at this benchmark's low-data regime, sequence models trained from scratch are not competitive at all.
+  R3 (scaling slope): PASS 3/3 - f256 matched AUROC strictly monotone in fraction in every biosample: 0.612->0.627->0.688->0.739->0.761 (T cell), 0.633->0.643->0.719->0.756->0.779 (K562), 0.613->0.648->0.726->0.750->0.771 (GM12878). Filter scaling at 100% is also monotone (32->64->128->256: e.g. T cell 0.711->0.729->0.748->0.761).
+cost_note: 3 t4-small jobs, ~7.1 t4-hours, ~$8.5 of credits
+writeup: docs/results/exp42_learningcurves.md

@@ -170,3 +170,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Documentation
 
 - docs: remove duplicate changelog entry for PR #253 ([#257](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/257)) by @purvanshjoshi on 2026-12-24
+
+### Added
+
+- feat: experiment 69 AlphaGenome context-scaling invariance plan ([#259](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/259)) by @purvanshjoshi on 2026-12-24

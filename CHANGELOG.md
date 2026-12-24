@@ -153,6 +153,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 - docs: experiment 60 small-scale SSL test ([#245](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/245)) by @purvanshjoshi on 2026-12-24
+- docs: experiment 42 full learning-curve grid ([#243](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/243)) by @purvanshjoshi on 2026-12-24
 
 - docs: update CHANGELOG.md with PR #233 ([#239](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/239)) by @purvanshjoshi on 2026-12-24
 - docs: experiment 43 Caduceus+CNN stack and residual ([#241](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/241)) by @purvanshjoshi on 2026-12-24

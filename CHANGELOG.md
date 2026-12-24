@@ -169,4 +169,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Documentation
 
+- docs: precommitted plan for experiment 69 (AlphaGenome invariance under 2/4 kb context scaling) ([#259](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/259)) by @purvanshjoshi on 2026-12-24
+
+- feat: experiment 68 seed ensembles under the matched protocol (plan + script) ([#260](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/260)) by @purvanshjoshi on 2026-12-24
+
+- feat: experiment 69 AlphaGenome context-scaling scoring script (2kb/4kb windows) ([#263](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/263)) by @purvanshjoshi on 2026-12-24
+
+- docs: precommitted hybrid scaling-curve plan for experiment 70 ([#264](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/264)) by @purvanshjoshi on 2026-12-24
+
+- feat: experiment 70 hybrid scaling-curve job script ([#265](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/265)) by @purvanshjoshi on 2026-12-24
+
+- fix(exp69): verify genome sha256 per download attempt with retry before asserting ([#268](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/268)) by @purvanshjoshi on 2026-12-24
+
+- fix(exp69): correct the pinned genome sha256 ([#271](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/271)) by @purvanshjoshi on 2026-12-24
+
 - docs: remove duplicate changelog entry for PR #253 ([#257](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/257)) by @purvanshjoshi on 2026-12-24

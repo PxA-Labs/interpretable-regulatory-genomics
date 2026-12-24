@@ -1,0 +1,14 @@
+run_id: 20261224_irg-63-hybrid
+platform: Hugging Face Jobs (t4-small, image pytorch/pytorch:2.2.0-cuda12.1-cudnn8-devel, user namespace); scripts hf_jobs/63-hybrid/
+kind: feature-contribution experiment (experiment 63); precommitted design and rules in docs/research/exp54_63_plans.md #63
+design: XGBoost on [6-mer features | CIM z-features (128)] vs 6-mer alone, same 24-trial search per arm, seeds 0/1/2, 3 biosamples; CIM features from the exp-39 models (rank-8 pair head, seed 0); paired window bootstrap B=2000 seed 0 on the matched test subset
+outputs:
+  results: PxALabs/irg-cim-runs (private; exp63_{bio}_seed{seed}.json with per-arm configs, matched AUROCs and the r1 bootstrap)
+jobs: exp63-full x9 COMPLETED (3 bios x 3 seeds; two transient-failure reruns 6b2c535e1/6b2c535fb landed; runtimes 20-35m each); smoke passed earlier
+verdicts:
+  R1 (hybrid beats 6-mer XGBoost at matched AUROC, bootstrap-positive in >= 2 of 3): H1 in 3/3 - CI-positive in ALL 9 (biosample, seed) cells.
+    Margins (hybrid minus k-mer): tcell +0.0156 [+0.0094, +0.0214] / +0.0180 [+0.0118, +0.0237] / +0.0201 [+0.0141, +0.0260]; k562 +0.0073 [+0.0032, +0.0117] / +0.0068 [+0.0026, +0.0114] / +0.0056 [+0.0016, +0.0101]; gm12878 +0.0143 [+0.0096, +0.0188] / +0.0162 [+0.0116, +0.0207] / +0.0169 [+0.0122, +0.0216].
+    Seed-mean margins: +0.0179 (T cell), +0.0066 (K562), +0.0158 (GM12878).
+  Reading: CIM's named motif features carry signal that tuned 6-mers do not subsume - the first demonstration in the programme that the interpretable model's features ADD value when combined with the strong baseline (exp 39's CIM alone loses to XGBoost; as hybrid columns its z-features lift XGBoost in every cell).
+cost_note: 9 t4-small jobs, ~4 t4-hours total, ~$2 of credits
+writeup: docs/results/exp63_hybrid.md

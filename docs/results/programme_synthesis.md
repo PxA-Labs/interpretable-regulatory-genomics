@@ -127,6 +127,12 @@ OOMs/failed fleets, all diagnosed in the tracker). All 195+ result JSONs, 276 mo
 files and 4 README'd result repos are on the Hub (private). Job IDs, runtimes and
 actual costs per experiment: `docs/research/experiment_programme_tracker.md`.
 
-*Experiment 45 (shuffle-ladder multi-seed) is being rerun with the fixed script; its
-original outputs were invalid (coordinate bug, diagnosed and corrected - see its tracker
-row). This synthesis will be updated when it lands.*
+*Experiment 45 (shuffle-ladder multi-seed) completed its approved rerun after the
+original fleet's coordinate bug was diagnosed and fixed: R1 PASS in 3/3 biosamples,
+every seed - the CNN loses 14-25% of its above-chance matched signal to
+k-mer-count-preserving shuffles while tuned XGBoost loses exactly 0%, so the
+"arrangement, not composition" claim holds with seed uncertainty removed, and the
+CNN's matched edge over k-mers is entirely arrangement signal (at kmer6 it falls below
+the XGBoost baseline). This closes the ladder result the invariance thread was
+missing: the beyond-composition signal the matched protocol measures is
+arrangement-shaped.*

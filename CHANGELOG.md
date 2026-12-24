@@ -167,7 +167,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - docs: correction to cluster_control_w33.md per experiment 44 ([#249](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/249)) by @purvanshjoshi on 2026-12-24
 
-### Documentation
 
 - docs: precommitted plan for experiment 69 (AlphaGenome invariance under 2/4 kb context scaling) ([#259](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/259)) by @purvanshjoshi on 2026-12-24
 
@@ -184,3 +183,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - fix(exp69): correct the pinned genome sha256 ([#271](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/271)) by @purvanshjoshi on 2026-12-24
 
 - docs: remove duplicate changelog entry for PR #253 ([#257](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/257)) by @purvanshjoshi on 2026-12-24
+- fix(exp69): correct pinned genome sha256 constant ([#271](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/271)) by @purvanshjoshi on 2026-12-24
+
+
+### Added
+

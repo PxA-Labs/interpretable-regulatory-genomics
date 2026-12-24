@@ -168,3 +168,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - docs: experiment 45 shuffle-ladder rerun - R1 PASS 3/3 every seed, arrangement claim holds ([#253](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/253)) by @purvanshjoshi on 2026-12-24
 
 - docs: correction to cluster_control_w33.md per experiment 44 ([#249](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/249)) by @purvanshjoshi on 2026-12-24
+
+### Documentation
+
+- docs: update CHANGELOG.md with PRs 251 and 253 ([#255](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/255)) by @purvanshjoshi on 2026-12-24

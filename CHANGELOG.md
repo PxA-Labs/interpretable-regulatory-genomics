@@ -109,7 +109,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - docs: manuscript draft section on the language-model work (3.12) ([#198](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/198)) by @purvanshjoshi on 2026-12-12
 
 - docs: tidy security policy and note credential handling (SECURITY.md) ([#158](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/158)) by @purvanshjoshi on 2026-12-09
-### Documentation
+
+- fix(exp45): ladder coordinate bug - wrong windows scored ([#231](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/231)) by @purvanshjoshi on 2026-12-24
 
 - docs: add purpose line, attribution and consistent lists (CODE_OF_CONDUCT.md) ([#157](https://github.com/PxA-Labs/interpretable-regulatory-genomics/pull/157)) by @purvanshjoshi on 2026-12-09
 
